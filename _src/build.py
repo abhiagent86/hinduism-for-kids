@@ -1,0 +1,33 @@
+"""Build every page of the site into the repository root. Run: python3 _src/build.py"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import art, lib
+import importlib
+
+MODULES = ["p_home", "p_beliefs", "p_gods", "p_stories", "p_life", "p_sites", "p_play"]
+
+def write_assets():
+    a = os.path.join(lib.ROOT_OUT, "assets")
+    os.makedirs(a, exist_ok=True)
+    open(os.path.join(a, "toran.svg"), "w").write(art.toran_tile())
+    open(os.path.join(a, "lotus-mark.svg"), "w").write(art.lotus_mark())
+    open(os.path.join(a, "favicon.svg"), "w").write(art.favicon())
+
+def main(only=None):
+    write_assets()
+    built = []
+    for m in MODULES:
+        if only and m not in only:
+            continue
+        try:
+            mod = importlib.import_module(m)
+        except ModuleNotFoundError as e:
+            if e.name == m:
+                print("skip", m); continue
+            raise
+        built += mod.build()
+    print(len(built), "pages")
+    for b in built: print(" ", b)
+
+if __name__ == "__main__":
+    main(sys.argv[1:] or None)

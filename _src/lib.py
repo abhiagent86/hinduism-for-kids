@@ -1,0 +1,167 @@
+"""Page template and small HTML helpers shared by every page."""
+import os, html, urllib.parse
+import art
+from imgs import IMGS, CREDITS
+
+ROOT_OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# (menu label, either a path or a list of (label, path, hint))
+MENUS = [
+    ("Core Beliefs", [
+        ("Big Ideas", "big-ideas/", "What Hindus believe, in simple words"),
+        ("Sacred Texts", "sacred-texts/", "The Vedas, the epics and more"),
+        ("Bhagavad Gita", "gita/", "12 verses for young minds"),
+        ("Symbols", "symbols/", "Om, lotus, tilak and more"),
+    ]),
+    ("Gods and Goddesses", "gods/"),
+    ("Stories", "stories/"),
+    ("Day to Day Life", [
+        ("Daily Puja and Prayers", "daily-puja/", "Home mandir, puja and mantras"),
+        ("Festivals", "festivals/", "12 festivals with 2027 dates"),
+        ("Life's Special Moments", "samskaras/", "The 16 samskaras"),
+        ("Values to Live By", "values/", "Eight ways to live well"),
+    ]),
+    ("Sacred Sites", [
+        ("Inside a Mandir", "mandir/", "What to do in a temple"),
+        ("Holy Places", "holy-places/", "Pilgrimage map of North India"),
+    ]),
+    ("Play", [
+        ("Quizzes", "quiz/", "Test yourself, two levels"),
+        ("Be the Pandit-ji", "pandit-ji/", "Lead a puja or havan"),
+        ("Who Am I?", "who-am-i/", "Guess the god from clues"),
+    ]),
+]
+
+EMBLEMS = {
+    "Core Beliefs": lambda: art.om(),
+    "Gods and Goddesses": lambda: art.lotus("hl"),
+    "Stories": lambda: art.scroll("hs"),
+    "Day to Day Life": lambda: art.diya("hd"),
+    "Sacred Sites": lambda: art.temple("ht"),
+    "Play": lambda: art.conch("hc"),
+    "Home": lambda: art.diya("hh"),
+}
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+def rel(root, path):
+    return root + path
+
+def nav(root, current_path, current_menu):
+    items = []
+    for label, target in MENUS:
+        cur = ' class="current"' if label == current_menu else ""
+        if isinstance(target, str):
+            aria = ' aria-current="page"' if target == current_path else ""
+            items.append(f'<li{cur}><a class="top" href="{root}{target}"{aria}>{esc(label)}</a></li>')
+        else:
+            subs = []
+            for sl, sp, hint in target:
+                aria = ' aria-current="page"' if sp == current_path else ""
+                subs.append(f'<li><a href="{root}{sp}"{aria}>{esc(sl)}<span class="hint">{esc(hint)}</span></a></li>')
+            items.append(f'<li{cur}><details><summary>{esc(label)}</summary><ul class="sub">{"".join(subs)}</ul></details></li>')
+    brand_svg = art.diya("nv", "")
+    return f'''<nav class="site-nav" aria-label="Main"><div class="nav-in">
+<a class="brand" href="{root}">{brand_svg}Hinduism <span>for Kids</span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menus">Menu</button>
+<ul class="menus" id="menus">{"".join(items)}</ul></div></nav>'''
+
+def subnav(root, current_path, current_menu):
+    for label, target in MENUS:
+        if label == current_menu and not isinstance(target, str):
+            cur_attr = ' aria-current="page"'
+            links = "".join(
+                f'<li><a href="{root}{sp}"{cur_attr if sp == current_path else ""}>{esc(sl)}</a></li>'
+                for sl, sp, _ in target)
+            return f'<ul class="subnav" aria-label="{esc(label)}">{links}</ul>'
+    return ""
+
+FOOT = '''<footer class="site-foot"><div class="in">
+<p><b>Hinduism for Kids</b> · for children aged 6 to 15 and their families · written with a North Indian focus.</p>
+<p>Hindu families follow many traditions, and the same festival or prayer can look different from home to home. When in doubt, ask your parents, grandparents or your family pandit.</p>
+<p>Paintings and photos come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; each one is credited under the picture. Drawings on this site are original.</p>
+<p><a href="{root}">Home</a> · <a href="{root}stories/">Stories</a> · <a href="{root}quiz/">Quizzes</a> · <a href="https://github.com/abhiagent86/hinduism-for-kids">Source on GitHub</a></p>
+</div></footer>'''
+
+def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=(), emblem=None):
+    depth = path.count("/")
+    root = "../" * depth
+    emb = (emblem or EMBLEMS.get(menu, EMBLEMS["Home"]))()
+    emb = emb.replace("<svg ", '<svg class="emblem" ', 1)
+    scr = "".join(f'<script src="{root}assets/{s}" defer></script>' for s in scripts)
+    full_title = "Hinduism for Kids" if not path else f"{title} · Hinduism for Kids"
+    doc = f'''<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(full_title)}</title>
+<meta name="description" content="{esc(desc or lede)}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+{nav(root, path, menu)}
+<header class="hero"><div class="toran" aria-hidden="true"></div><div class="hero-in"><div>
+<p class="kicker">{kicker or esc(menu)}</p><h1>{h1 or esc(title)}</h1><p class="lede">{lede}</p></div>{emb}
+{subnav(root, path, menu)}</div></header>
+<main id="main" class="wrap">
+{body.replace("{root}", root)}
+</main>
+{FOOT.replace("{root}", root)}
+<script src="{root}assets/site.js" defer></script>{scr}
+</body>
+</html>
+'''
+    out_dir = os.path.join(ROOT_OUT, path)
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(doc)
+    return os.path.join(path, "index.html")
+
+# ---------- content helpers ----------
+def img_url(key, width=640):
+    name = IMGS[key].replace(" ", "_")
+    return "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(name, safe="_-.,()'") + f"?width={width}"
+
+def file_url(key):
+    name = IMGS[key].replace(" ", "_")
+    return "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(name, safe="_-.,()'")
+
+def fig(key, caption, cls="", width=640, alt=None):
+    credit, lic = CREDITS[key]
+    alt = alt or caption.split(".")[0]
+    return (f'<figure class="real {cls}"><img src="{img_url(key, width)}" alt="{esc(alt)}" loading="lazy" '
+            f'onerror="this.closest(\'figure\').hidden=true"><figcaption>{caption} '
+            f'<a href="{file_url(key)}">{esc(credit)}, {esc(lic)}</a></figcaption></figure>')
+
+def deeper(inner, label="Go deeper"):
+    return (f'<details class="deeper"><summary>{label} <span class="age">ages 10–15</span></summary>'
+            f'<div class="body">{inner}</div></details>')
+
+def tryit(inner, head="Try this at home"):
+    return f'<div class="callout try"><b class="h">{head}</b>{inner}</div>'
+
+def families(inner, head="Families do this differently"):
+    return f'<div class="callout families"><b class="h">{head}</b>{inner}</div>'
+
+def safety(inner, head="Stay safe"):
+    return f'<div class="callout safety"><b class="h">{head}</b>{inner}</div>'
+
+def verse(ref, sa, tr, mean, extra=""):
+    sa_html = "<br>".join(esc(x) for x in sa.split("\n"))
+    tr_html = "<br>".join(esc(x) for x in tr.split("\n"))
+    return (f'<div class="verse"><p class="ref">{ref}</p><p class="sa" lang="sa">{sa_html}</p>'
+            f'<p class="tr">{tr_html}</p><p class="mean">{mean}</p>{extra}</div>')
+
+def teaches(points, head="What this story teaches"):
+    lis = "".join(f"<li>{p}</li>" for p in points)
+    return f'<div class="teaches"><h4>{head}</h4><ul class="ticks">{lis}</ul></div>'
+
+def section(id_, title, inner, intro=""):
+    i = f'<p class="intro">{intro}</p>' if intro else ""
+    return f'<section class="section" id="{id_}"><h2>{title}</h2>{i}{inner}</section>'
