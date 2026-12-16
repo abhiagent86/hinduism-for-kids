@@ -47,12 +47,12 @@
 <div class="game card" id="quiz-app" aria-live="polite">
   <div class="screen" data-screen="start">
     <h2>Choose your quiz</h2>
-    <p>Pick a topic, then a level. Each quiz has 10 questions; the Grand Quiz has 15 from every topic. Score 8 out of 10 or better to win a badge.</p>
-    <div class="choice-grid" id="quiz-topics"></div>
+    <p>First choose your level, then tap a topic to start. Each quiz has 10 questions; the Grand Quiz has 15 from every topic. Score 8 out of 10 or better to win a badge.</p>
     <div class="level-row" role="radiogroup" aria-label="Level">
       <button type="button" class="level on" data-level="easy" aria-pressed="true">Easy <small>ages 6–9</small></button>
       <button type="button" class="level" data-level="challenge" aria-pressed="false">Challenge <small>ages 10–15</small></button>
     </div>
+    <div class="choice-grid" id="quiz-topics"></div>
   </div>
   <div class="screen" data-screen="play" hidden>
     <div class="qbar"><span id="q-topic"></span><span id="q-count"></span><span id="q-score"></span></div>
