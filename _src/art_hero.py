@@ -74,12 +74,12 @@ def _embers():
                    for x, y, r, d, t in [(210, 452, 1.8, 0, 7), (520, 470, 1.4, 2.2, 8), (760, 448, 2, 4.1, 7.5), (1010, 476, 1.6, 1.1, 9), (1290, 458, 1.8, 3.3, 8),
                                          (360, 488, 1.3, 5.2, 9), (880, 492, 1.5, 6.4, 8.5), (1180, 500, 1.4, 0.7, 7)])
 
-def sky():
+def sky(moon=True):
     """Stars, a crescent moon and a shooting star, over the CSS twilight gradient."""
     return (f'<svg class="hh-sky" viewBox="0 0 {W} 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">'
             '<defs><radialGradient id="hh-moon"><stop offset="0" stop-color="#fff6d8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient></defs>'
             + _stars() +
-            '<circle cx="1310" cy="160" r="56" fill="url(#hh-moon)"/><path d="M1324 132 A30 30 0 1 0 1330 186 A24 24 0 1 1 1324 132Z" fill="#fff3c8"/>'
+            ('<circle cx="1310" cy="160" r="56" fill="url(#hh-moon)"/><path d="M1324 132 A30 30 0 1 0 1330 186 A24 24 0 1 1 1324 132Z" fill="#fff3c8"/>' if moon else '') +
             '<path class="shoot" d="M900 60 l-90 36" stroke="#fff6d8" stroke-width="2.2" stroke-linecap="round"/>'
             '</svg>')
 
@@ -119,3 +119,42 @@ def mandala():
             + '<circle r="58" fill="#2a1450" fill-opacity=".55" stroke="#ffd56b" stroke-width="2.4"/>'
             + '<text class="om" x="0" y="26" text-anchor="middle">ॐ</text>'
             '</svg>')
+
+
+def skyline_tile():
+    """A 720 x 120 strip of distant temples and ghats that repeats seamlessly along the bottom of inner-page banners."""
+    near, far = "#1b1030", "#3a1e4f"
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 120">',
+           '<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a2a5a"/><stop offset="1" stop-color="#2a1747"/></linearGradient></defs>',
+           f'<g fill="{far}" opacity=".9">']
+    for x, w, h in [(70, 36, 58), (250, 30, 46), (430, 40, 64), (610, 32, 50)]:
+        out.append(_shikhara(x, 100, w, h, flag=False))
+    out.append(f'<rect x="0" y="84" width="720" height="18"/></g><g fill="{near}">')
+    for x, y, wd in [(0, 86, 60), (120, 80, 90), (300, 88, 70), (470, 78, 100), (640, 86, 80)]:
+        out.append(f'<rect x="{x}" y="{y}" width="{wd}" height="{104-y}"/>')
+        for k in range(int(wd // 22)):
+            out.append(f'<rect x="{x+7+k*22}" y="{y+6}" width="5" height="7" rx="2" fill="#ffb84d" opacity=".85"/>')
+    for x, w, h in [(160, 40, 78), (360, 30, 56), (530, 46, 88), (690, 34, 60)]:
+        out.append(_shikhara(x, 96, w, h).replace('stroke="#1b1030"', f'stroke="{near}"'))
+    for x in (40, 250, 440, 600):
+        out.append(_dome(x, 86, 26, 16).replace('stroke="#1b1030"', f'stroke="{near}"'))
+    out.append('</g><rect x="0" y="104" width="720" height="16" fill="url(#w)"/>'
+               '<path d="M40 110 h40 M220 114 h60 M420 109 h50 M600 113 h40" stroke="#ffcf8a" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>')
+    return "".join(out)
+
+def ring():
+    """A small turning mandala to set behind each page's emblem."""
+    def petals(n, r, pl, pw, cls, op):
+        p = []
+        for k in range(n):
+            a = 360 * k / n
+            p.append(f'<path transform="rotate({a:.2f})" d="M0 {-r} C{pw} {-r-pl*0.35:.1f} {pw*0.6:.1f} {-r-pl*0.85:.1f} 0 {-r-pl} C{-pw*0.6:.1f} {-r-pl*0.85:.1f} {-pw} {-r-pl*0.35:.1f} 0 {-r}Z"/>')
+        return f'<g class="{cls}" fill="#ffcf6b" fill-opacity="{op}" stroke="#ffd56b" stroke-width="1.6">' + "".join(p) + "</g>"
+    dots = "".join(f'<circle cx="{132*math.cos(2*math.pi*k/30):.1f}" cy="{132*math.sin(2*math.pi*k/30):.1f}" r="2.6"/>' for k in range(30))
+    return ('<svg class="hh-ring" viewBox="-200 -200 400 400" aria-hidden="true" focusable="false">'
+            '<defs><radialGradient id="hh-ring-aura"><stop offset="0" stop-color="#ffe9a3" stop-opacity=".75"/><stop offset=".5" stop-color="#ffb627" stop-opacity=".28"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient></defs>'
+            '<circle r="196" fill="url(#hh-ring-aura)" class="aura"/>'
+            + petals(28, 146, 40, 12, "r1", .12)
+            + f'<g class="r2" fill="#ffd56b">{dots}</g>'
+            + petals(14, 104, 26, 14, "r3", .18)
+            + '<circle r="102" fill="#24134a" fill-opacity=".55" stroke="#ffd56b" stroke-width="2.4"/></svg>')

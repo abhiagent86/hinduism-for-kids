@@ -128,6 +128,41 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){.home-hero *{animation:none!important}.home-hero .ember,.home-hero .shoot{display:none}}
 @media print{.hh-sky,.hh-bank,.hh-mandala{display:none}.home-hero{min-height:0;background:none}.home-hero h1 span{color:var(--maroon);background:none}}
 
+/* ---------- Inner-page banners: a smaller dusk sky for every section ---------- */
+.hero.dusk{--d1:#120c33;--d2:#2a1656;--d3:#4b1d63;background:radial-gradient(ellipse 70% 60% at 50% 100%,rgba(255,140,60,.42),transparent 70%),linear-gradient(180deg,var(--d1) 0%,var(--d2) 48%,var(--d3) 100%);color:#fff3d6}
+.hero.dusk.hm-core-beliefs{--d1:#120c33;--d2:#2a1656;--d3:#4f1d6b}
+.hero.dusk.hm-gods-and-goddesses{--d1:#140a2e;--d2:#3a1450;--d3:#7e1f56}
+.hero.dusk.hm-stories{--d1:#0b1038;--d2:#1f2a66;--d3:#40397f}
+.hero.dusk.hm-day-to-day-life{--d1:#1a0f33;--d2:#521a55;--d3:#a3394a}
+.hero.dusk.hm-sacred-sites{--d1:#08142e;--d2:#143a66;--d3:#33508a}
+.hero.dusk.hm-play{--d1:#1a0b38;--d2:#4a1670;--d3:#912b7c}
+.hero.dusk .toran{position:relative;z-index:2}
+.hh-sky.small{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero.dusk .skyline{position:absolute;left:0;right:0;bottom:0;height:78px;background:url("skyline.svg") repeat-x bottom left/468px 78px;z-index:0;opacity:.95}
+.hero.dusk .hero-in{position:relative;z-index:1;padding:4px 18px 92px}
+.hero.dusk .kicker{color:#ffcf6b}
+.hero.dusk h1{text-shadow:0 0 16px rgba(255,190,90,.45),0 2px 0 rgba(0,0,0,.25)}
+.hero.dusk .lede{color:#fbe9ff}
+.hero.dusk .subnav a{background:rgba(20,10,46,.35);border-color:rgba(255,213,107,.6);backdrop-filter:blur(2px)}
+.hero.dusk .subnav a[aria-current="page"]{background:var(--marigold);color:var(--maroon-deep)}
+.emblem-wrap{position:relative;width:170px;height:170px;display:grid;place-items:center}
+.emblem-wrap .hh-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.emblem-wrap .emblem{position:relative;width:104px;height:104px;filter:drop-shadow(0 0 14px rgba(255,200,100,.55)) drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.hh-ring .r1,.hh-ring .r2,.hh-ring .r3,.hh-ring .aura{transform-origin:0 0}
+.hh-ring .r1{animation:hh-spin 120s linear infinite}
+.hh-ring .r2{animation:hh-spin 80s linear infinite reverse}
+.hh-ring .r3{animation:hh-spin 60s linear infinite reverse}
+.hh-ring .aura{animation:hh-breathe 6s ease-in-out infinite}
+.hero.dusk .tw{animation:hh-twinkle 3.6s ease-in-out infinite alternate}
+.hero.dusk .shoot{opacity:0;animation:hh-shoot 13s ease-in infinite 4s}
+@media (max-width:620px){
+  .hero.dusk .hero-in{padding-bottom:62px}
+  .hero.dusk .skyline{height:50px;background-size:300px 50px}
+  .hero-in .emblem-wrap{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hero.dusk *{animation:none!important}.hero.dusk .shoot{display:none}}
+@media print{.hh-sky,.skyline,.hh-ring{display:none}.hero.dusk{background:none;color:var(--ink)}.hero.dusk .lede{color:var(--ink)}}
+
 /* ---------- Layout ---------- */
 .wrap{max-width:1000px;margin:0 auto;padding:30px 18px 60px}
 .section{margin:0 0 44px}

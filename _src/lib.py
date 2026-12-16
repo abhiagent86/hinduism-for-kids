@@ -131,6 +131,14 @@ def read_block(path):
             f'<button class="btn alt qd-btn" type="button" aria-pressed="false">✓ I\'ve read this page</button></div>'
             f'<p class="qd-next"></p></section>')
 
+import art_hero as _ah
+_SKY = _ah.sky(moon=False).replace('class="hh-sky"', 'class="hh-sky small"', 1)
+_RING = _ah.ring()
+
+def slug(t):
+    import re
+    return re.sub(r"[^a-z]+", "-", t.lower()).strip("-")
+
 def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=(), emblem=None, hero=None):
     depth = path.count("/")
     root = "../" * depth
@@ -155,8 +163,8 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 {nav(root, path, menu)}
-{hero or f'''<header class="hero"><div class="toran" aria-hidden="true"></div><div class="hero-in"><div>
-<p class="kicker">{kicker or esc(menu)}</p><h1>{h1 or esc(title)}</h1><p class="lede">{lede}</p></div>{emb}
+{hero or f'''<header class="hero dusk hm-{slug(menu)}"><div class="toran" aria-hidden="true"></div>{_SKY}<div class="skyline" aria-hidden="true"></div><div class="hero-in"><div>
+<p class="kicker">{kicker or esc(menu)}</p><h1>{h1 or esc(title)}</h1><p class="lede">{lede}</p></div><div class="emblem-wrap">{_RING}{emb}</div>
 {subnav(root, path, menu)}</div></header>'''}
 <main id="main" class="wrap">
 {body.replace("{root}", root).replace("assets/games.css", "assets/games.css?v=" + V)}

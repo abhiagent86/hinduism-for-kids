@@ -10,6 +10,8 @@ def write_assets():
     a = os.path.join(lib.ROOT_OUT, "assets")
     os.makedirs(a, exist_ok=True)
     open(os.path.join(a, "toran.svg"), "w").write(art.toran_tile())
+    import art_hero
+    open(os.path.join(a, "skyline.svg"), "w").write(art_hero.skyline_tile())
     open(os.path.join(a, "lotus-mark.svg"), "w").write(art.lotus_mark())
     open(os.path.join(a, "favicon.svg"), "w").write(art.favicon())
     import art_gods
