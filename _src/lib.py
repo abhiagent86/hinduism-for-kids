@@ -113,6 +113,7 @@ def subnav(root, current_path, current_menu):
 
 FOOT = '''<footer class="site-foot"><div class="in">
 <p><b>Hinduism for Kids</b> · for children aged 6 to 15 and their families · written with a North Indian focus.</p>
+<p class="byline">Presented by <b>Abhinav Singhal</b></p>
 <p>Hindu families follow many traditions, and the same festival or prayer can look different from home to home. When in doubt, ask your parents, grandparents or your family pandit.</p>
 <p>Paintings and photos come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; each one is credited under the picture. Drawings on this site are original.</p>
 <p><a href="{root}">Home</a> · <a href="{root}stories/">Stories</a> · <a href="{root}quiz/">Quizzes</a> · <a href="https://github.com/abhiagent86/hinduism-for-kids">Source on GitHub</a></p>
@@ -142,6 +143,7 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc or lede)}">
+<meta name="author" content="Abhinav Singhal">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/style.css?v={V}">

@@ -160,6 +160,7 @@ figure.real figcaption a{color:var(--ink-soft)}
 .site-foot .in{max-width:1000px;margin:0 auto;display:grid;gap:10px}
 .site-foot a{color:var(--marigold)}
 .site-foot p{margin:0}
+.site-foot .byline{font-family:var(--font-display);font-size:1.05rem;color:#fff3dc}.site-foot .byline b{color:var(--marigold)}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 1rem var(--font-display);padding:10px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--maroon);color:#fff3d6;text-decoration:none;box-shadow:0 3px 0 var(--maroon-deep)}
