@@ -200,6 +200,19 @@ def fig(key, caption, cls="", width=640, alt=None):
             f'onerror="HFKimg(this)"><figcaption>{caption} '
             f'<a href="{file_url(key)}">{esc(credit)}, {esc(lic)}</a></figcaption></figure>')
 
+NAMES = {"ganesha": "Ganesha", "shiva": "Shiva", "parvati": "Parvati", "vishnu": "Vishnu", "lakshmi": "Lakshmi", "brahma": "Brahma",
+         "saraswati": "Saraswati", "rama": "Rama", "sita": "Sita", "hanuman": "Hanuman", "krishna": "Krishna", "radha": "Radha",
+         "durga": "Durga", "kali": "Kali", "ganga": "Ganga Maa"}
+
+def drawn(id_, caption="", cls=""):
+    cap = f"<figcaption>{caption}</figcaption>" if caption else ""
+    return (f'<figure class="drawn {cls}"><img src="{{root}}assets/gods/{id_}.svg" width="300" height="360" '
+            f'alt="A drawing of {NAMES[id_]}" loading="lazy">{cap}</figure>')
+
+def cast(ids, note=""):
+    figs = "".join(f'<figure class="drawn"><img src="{{root}}assets/gods/{i}.svg" width="300" height="360" alt="A drawing of {NAMES[i]}" loading="lazy"><figcaption>{NAMES[i]}</figcaption></figure>' for i in ids)
+    return f'<div class="cast cast-{len(ids)}">{figs}</div>'
+
 def deeper(inner, label="Go deeper"):
     return (f'<details class="deeper"><summary>{label} <span class="age">ages 10–15</span></summary>'
             f'<div class="body">{inner}</div></details>')

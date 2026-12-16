@@ -306,7 +306,7 @@ def whoami():
         id_, name, dev, img = d[0], d[1], d[2], d[3]
         st = d[12]
         story, sym, fest = CLUES[id_]
-        deities.append({"id": id_, "name": name, "dev": dev, "img": img_url(img, 330), "story": story, "symbol": sym, "festival": fest,
+        deities.append({"id": id_, "name": name, "dev": dev, "img": f"{root}assets/gods/{id_}.svg", "story": story, "symbol": sym, "festival": fest,
                         "read": [[t, f"{root}stories/{s}/"] for s, t in st], "card": f"{root}gods/#{id_}", "confuse": CONFUSE[id_]})
     body = f'''<link rel="stylesheet" href="{root}assets/games.css">
 <div class="game card" id="who-app" aria-live="polite">

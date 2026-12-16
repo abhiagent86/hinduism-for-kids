@@ -12,6 +12,10 @@ def write_assets():
     open(os.path.join(a, "toran.svg"), "w").write(art.toran_tile())
     open(os.path.join(a, "lotus-mark.svg"), "w").write(art.lotus_mark())
     open(os.path.join(a, "favicon.svg"), "w").write(art.favicon())
+    import art_gods
+    os.makedirs(os.path.join(a, "gods"), exist_ok=True)
+    for k, f in art_gods.PORTRAITS.items():
+        open(os.path.join(a, "gods", k + ".svg"), "w").write(f())
 
 def main(only=None):
     write_assets()

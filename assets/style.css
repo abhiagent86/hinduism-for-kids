@@ -264,3 +264,13 @@ table.plain tr:last-child td{border-bottom:0}
 .cert-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:10px 0}
 .cert-controls input{font:700 1.05rem var(--font-body);padding:10px 14px;border-radius:12px;border:2px solid var(--sand);min-width:240px}
 @media print{body.print-cert *{visibility:hidden}body.print-cert .cert-card,body.print-cert .cert-card *{visibility:visible}body.print-cert .cert-card{position:fixed;left:0;right:0;top:20mm;margin:0 auto}}
+
+/* ---------- Drawn portraits ---------- */
+figure.drawn{margin:0 0 14px;text-align:center}
+figure.drawn img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 10px 24px -14px rgba(85,18,28,.55)}
+figure.drawn figcaption{font:700 .9rem var(--font-display);color:var(--maroon);margin-top:6px}
+.cast{display:grid;gap:10px;margin:0 0 14px}
+.cast-1{grid-template-columns:1fr}.cast-2{grid-template-columns:1fr 1fr}.cast-3{grid-template-columns:1fr 1fr 1fr}
+.cast figure.drawn{margin:0}.cast figure.drawn img{border-radius:16px}
+.float-fig .cast-1{max-width:280px;margin-left:auto}
+@media (max-width:640px){.float-fig .cast{max-width:360px;margin:0 auto 14px}}

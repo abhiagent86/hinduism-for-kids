@@ -1,5 +1,5 @@
 """Stories: a library page and fifteen story pages."""
-from lib import page, fig, deeper, tryit, families, teaches, section, esc
+from lib import page, fig, deeper, tryit, families, teaches, section, esc, cast
 import art
 
 M = "Stories"
@@ -49,10 +49,12 @@ RAMAYANA_CHAPTERS = [
   "Rama was crowned king, with Sita beside him. He ruled so fairly and kindly that people still use the words <b>Ram Rajya</b>, “Rama's rule”, to describe a perfect, happy kingdom.")),
 ]
 
+CH_CAST = {1: ['rama', 'sita'], 2: ['rama', 'sita'], 3: ['sita'], 4: ['rama', 'hanuman'], 5: ['hanuman', 'sita'], 6: ['rama', 'hanuman'], 7: ['rama', 'sita', 'hanuman']}
+
 def ramayana_body():
     chapters = []
     for i, (title, img, cap, text) in enumerate(RAMAYANA_CHAPTERS, 1):
-        chapters.append(f'<section class="chapter" id="ch{i}"><h2>{title}</h2><div class="clearfix"><div class="float-fig">{fig(img, cap, "contain", 520)}</div>{text}</div></section>')
+        chapters.append(f'<section class="chapter" id="ch{i}"><h2>{title}</h2><div class="clearfix"><div class="float-fig">{cast(CH_CAST[i])}</div>{text}</div></section>')
     toc = '<ul class="toc">' + "".join(f'<li><a href="#ch{i}">{t.split(": ")[0]}</a></li>' for i, (t, *_ ) in enumerate(RAMAYANA_CHAPTERS, 1)) + '</ul>'
     return toc + "".join(chapters)
 
@@ -254,11 +256,15 @@ add(slug="nachiketa", title="Nachiketa and the god of death", dev="नचिक�
            "The chariot image in the Katha Upanishad later inspired the Bhagavad Gita, where Krishna literally drives Arjuna's chariot. A famous line from this Upanishad, “Arise, awake, and stop not until the goal is reached”, became Swami Vivekananda's best-known motto."),
     source="Katha Upanishad")
 
+STORY_CAST = {'krishna-vrindavan': ['krishna', 'radha'], 'krishna-sudama': ['krishna'], 'mahabharata': ['krishna'], 'prahlad-holika': ['vishnu'], 'durga-mahishasura': ['durga', 'kali'], 'ganesha-birth': ['parvati', 'ganesha', 'shiva'], 'ganesha-race': ['ganesha', 'parvati', 'shiva'], 'ganga-to-earth': ['ganga', 'shiva'], 'churning-ocean': ['vishnu', 'lakshmi', 'shiva'], 'parvati-shiva': ['parvati', 'shiva'], 'dhruva': ['vishnu'], 'ramayana': ['rama', 'sita', 'hanuman']}
+
 def story_page(i, s):
     prev_s = STORIES[i - 1] if i > 0 else None
     next_s = STORIES[i + 1] if i < len(STORIES) - 1 else None
     top = ""
-    if s["img"]:
+    if s["slug"] in STORY_CAST and s["slug"] != "ramayana":
+        top = f'<div class="float-fig">{cast(STORY_CAST[s["slug"]])}</div>'
+    elif s["img"]:
         top = f'<div class="float-fig">{fig(s["img"], s["cap"], "contain", 560)}</div>'
     links = " ".join(f'<a class="pill" href="{h}">{l}</a>' for l, h in s["links"])
     nav = '<nav class="story-nav">'
@@ -280,11 +286,13 @@ def story_page(i, s):
 def library():
     cards = []
     for s in STORIES:
-        im = s["img"] or "ram7"
         from lib import img_url
-        cards.append(f'''<li><a href="{root}stories/{s["slug"]}/"><img class="thumb" src="{img_url(im, 400)}" alt="" loading="lazy" onerror="HFKimg(this)">
+        sc = STORY_CAST.get(s["slug"])
+        src = f"{root}assets/gods/{sc[0]}.svg" if sc else img_url(s["img"], 400)
+        cls = "thumb drawn-thumb" if sc else "thumb"
+        cards.append(f'''<li><a href="{root}stories/{s["slug"]}/"><img class="{cls}" src="{src}" alt="" loading="lazy" onerror="HFKimg(this)">
 <span class="t">{s["title"]}</span><span class="d">{s["short"]}</span><span class="go">Read · ages {s["age"]}</span></a></li>''')
-    body = f'''<style>.tiles .thumb{{width:calc(100% + 32px);margin:-16px -16px 8px;height:150px;object-fit:cover;border-radius:16px 16px 0 0;background:#f4e4c4}}</style>
+    body = f'''<style>.tiles .thumb{{width:calc(100% + 32px);margin:-16px -16px 8px;height:170px;object-fit:cover;border-radius:16px 16px 0 0;background:#f4e4c4}}.tiles .drawn-thumb{{object-position:50% 22%}}</style>
 <p class="intro">Fifteen of the best-loved Hindu stories, retold simply. Each one ends with what it teaches, links to the festival or place it belongs to, and a blue “Go deeper” box for older readers.</p>
 <ul class="tiles">{"".join(cards)}</ul>
 {tryit('<p>After you read a story, tell it back to someone in your own words, or act it out with your family. Then try <a href="{root}who-am-i/">Who Am I?</a>, where every clue comes from these stories.</p>')}'''

@@ -489,7 +489,7 @@ def brahma():
                     f'<path d="M126 141 Q136 133 146 141 Q136 146 126 141Z" fill="#fff" stroke="{INK}" stroke-width="1.6"/><circle cx="137" cy="140" r="3" fill="{INK}"/>'
                     f'{crown_tall(u+str(fl), 106, 56).replace("url(#"+u+str(fl)+"gold)", "url(#"+u+"gold)")}</g></g>')
     body = male_cloth("#e0552a") + necklaces(long=True)
-    return portrait(u, outer="#7a3b16", inner="#fff1d0", glow="#ffcf6b", skin=skin, behind_head="".join(side),
+    return portrait(u, outer="#7a3b16", inner="#fff1d0", glow="#ffcf6b", skin=skin, behind_head="".join(side), hair_col="#e8e4dc",
                     arms_back=[(L_BACK, "fist"), (R_BACK, "fist")], objects_back=o_book(58, 196, 1.0) + o_mala(240, 192, 1.0),
                     body=body, face_kw={"beard": beard}, forehead=male_hairline("#d9d2c5") + tilak_v(108),
                     head_top=crown_tall(u, 106, 62),

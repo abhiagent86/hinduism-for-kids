@@ -1,5 +1,5 @@
 """Core Beliefs: Big Ideas, Sacred Texts, Bhagavad Gita, Symbols."""
-from lib import page, fig, deeper, tryit, families, verse, section, esc
+from lib import page, fig, deeper, tryit, families, verse, section, esc, drawn
 import art
 
 M = "Core Beliefs"
@@ -26,6 +26,37 @@ ELEMENTS_HTML = '''<style>.el-grid{display:grid;grid-template-columns:repeat(5,1
 .el h3{font-size:1.15rem;margin:0}.el .en{font:800 .8rem var(--font-display);text-transform:uppercase;letter-spacing:.08em;color:var(--vermilion)}
 .el p{font-size:.9rem;margin:6px 0 0;text-align:left}</style>''' + "".join(
     f'<div class="el">{_EL_SVG[k]}<span class="en">{en}</span><h3>{n} <span class="dev">{d}</span></h3><p>{t}</p></div>' for k, n, d, en, t in _ELEMENTS)
+
+
+_ASH_SVG = {
+ "student": '<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="24" r="12" fill="#c98b5e"/><path d="M60 8 l4 -6 l-4 2 l-4 -2Z" fill="#3b2a22"/><path d="M38 80 C38 52 48 40 60 40 C72 40 82 52 82 80Z" fill="#ffcf3f"/><rect x="34" y="58" width="52" height="20" rx="3" fill="#7a3b16"/><rect x="37" y="61" width="46" height="14" rx="2" fill="#f7e3b5"/><path d="M42 66 h14 M42 70 h20 M64 66 h12" stroke="#7a4a1c" stroke-width="1.2"/><path d="M60 61 V75" stroke="#d9381e" stroke-width="2"/></svg>',
+ "householder": '<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 44 L60 14 L100 44Z" fill="#d9381e"/><rect x="28" y="44" width="64" height="40" fill="#f2c27f"/><rect x="54" y="58" width="12" height="26" rx="6" fill="#7a2c0c"/><circle cx="40" cy="58" r="5" fill="#ffb627"/><circle cx="80" cy="58" r="5" fill="#ffb627"/><path d="M28 44 Q60 54 92 44" stroke="#3f7d3a" stroke-width="3" fill="none"/>' + "".join(f'<circle cx="{34+k*9}" cy="{47+abs(k-3)*-1+3}" r="2.6" fill="#ff7a3d"/>' for k in range(7)) + '</svg>',
+ "forest": '<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 84 L34 30 L54 84Z" fill="#3f7d3a"/><path d="M70 84 L92 22 L114 84Z" fill="#2f6a2c"/><path d="M40 84 V60 L58 46 L76 60 V84Z" fill="#c98e45"/><path d="M36 62 L58 42 L80 62" stroke="#7a4a1c" stroke-width="4" fill="none"/><rect x="52" y="66" width="12" height="18" rx="5" fill="#55121c"/><circle cx="96" cy="16" r="8" fill="#ffd23f"/></svg>',
+ "renouncer": '<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M40 6 V86" stroke="#7a4a1c" stroke-width="4" stroke-linecap="round"/><path d="M40 6 l10 4 l-10 4Z" fill="#f28c28"/><circle cx="70" cy="24" r="11" fill="#c98b5e"/><path d="M52 84 C52 54 60 40 70 40 C80 40 88 54 88 84Z" fill="#f28c28"/><path d="M58 50 C66 62 76 62 84 50" stroke="#7a3b16" stroke-width="2" fill="none" stroke-dasharray="2 3"/><path d="M92 64 q10 0 10 10 q0 10 -10 10 q-10 0 -10 -10 q0 -10 10 -10Z" fill="#8a5a2b"/><path d="M92 64 v-6 h6" stroke="#8a5a2b" stroke-width="2" fill="none"/></svg>',
+}
+_ASHRAMAS = [
+ ("student", "Brahmacharya", "ब्रह्मचर्य", "The student", "Childhood to about 25",
+  "Learn from your teachers, build good habits, respect your parents and teachers, and practise self-control. This is the stage you are in right now!",
+  "Focus: learning and dharma"),
+ ("householder", "Grihastha", "गृहस्थ", "The householder", "About 25 to 50",
+  "Marry, work honestly, raise a family, look after parents, welcome guests and give to people in need. Householders support everyone else.",
+  "Focus: dharma, artha and kama"),
+ ("forest", "Vanaprastha", "वानप्रस्थ", "The forest dweller", "About 50 to 75",
+  "Hand over the busy work to the next generation, spend more time on prayer and study, and guide younger people, as many grandparents do. Long ago, people moved to a quiet hut in the forest.",
+  "Focus: wisdom and service"),
+ ("renouncer", "Sannyasa", "संन्यास", "The renouncer", "About 75 onwards",
+  "Give up possessions and worldly ties to focus fully on God. Sannyasis often wear saffron and travel from place to place. Few people do this formally today.",
+  "Focus: moksha"),
+]
+ASHRAMA_HTML = """<style>.ash-path{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 16px;position:relative}
+@media (max-width:820px){.ash-path{grid-template-columns:repeat(2,1fr)}}@media (max-width:480px){.ash-path{grid-template-columns:1fr}}
+.ash{background:#fff;border:2px solid var(--sand);border-radius:18px;padding:12px 14px;position:relative}
+.ash svg{display:block;width:100%;max-width:150px;height:90px;margin:0 auto 6px}
+.ash .n{position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:50%;background:var(--maroon);color:#fff;display:grid;place-items:center;font:800 .9rem var(--font-display)}
+.ash h3{font-size:1.2rem;margin:0}.ash .en{font:800 .78rem var(--font-display);text-transform:uppercase;letter-spacing:.08em;color:var(--vermilion)}
+.ash .age{display:inline-block;margin:4px 0 6px 0}.ash p{font-size:.93rem;margin:0 0 6px}.ash .focus{font:700 .82rem var(--font-display);color:var(--peacock-deep)}</style>""" + "".join(
+    f'<div class="ash"><span class="n">{i}</span>{_ASH_SVG[k]}<span class="en">{en}</span><h3>{n} <span class="dev">{d}</span></h3><span class="age">{a}</span><p>{t}</p><span class="focus">{f}</span></div>'
+    for i, (k, n, d, en, a, t, f) in enumerate(_ASHRAMAS, 1))
 
 def big_ideas():
     ideas = []
@@ -87,17 +118,25 @@ def big_ideas():
 <div class="card"><span class="tag">3</span><h3>Kama <span class="dev">काम</span></h3><p>Enjoying the good things of life: music, art, food, friendship and love.</p></div>
 <div class="card"><span class="tag">4</span><h3>Moksha <span class="dev">मोक्ष</span></h3><p>Freedom and peace with God, the highest goal of all.</p></div>
 </div>
-{deeper('''<p>Traditional texts also describe four stages of life, the <b>ashramas</b>: <b>brahmacharya</b> (student), <b>grihastha</b> (householder with a family and work), <b>vanaprastha</b> (stepping back from work and guiding others) and <b>sannyasa</b> (giving up possessions to focus on God). Few people follow these stages strictly today, but the idea that each part of life has its own purpose is still important. You can read about the ceremonies that mark these stages on <a href="{root}samskaras/">Life's Special Moments</a>.</p>''')}'''))
+<p>Hindu texts also divide a whole life into four stages, the <a href="#ashramas">ashramas</a>, each with its own focus.</p>'''))
+
+
+    ideas.append(section("ashramas", 'The four stages of life: ashramas', f'''
+<p>Hindu tradition divides a long life into four stages called <b>ashramas</b> <span class="dev">(आश्रम)</span>. Each stage has its own job, a bit like the seasons of a year. The old texts imagine a life of about 100 years, split into four parts of about 25 years each.</p>
+<div class="ash-path">{ASHRAMA_HTML}</div>
+{tryit("<p>Draw your family as a little chart of the four stages. Who is a student? Who is a householder? Are any grandparents in the third stage? Ask them what they enjoy most about it.</p>", "Map your family")}
+{deeper('''<p>The ages are only a traditional guide, and very few people follow the stages strictly today. But the idea is still useful: each part of life has its own duties and joys, and it is good to move gracefully from one to the next.</p>
+<p>The householder stage, <b>grihastha</b>, is often called the most important, because householders feed, support and look after everyone else: children, elders, guests, teachers and people in need. The stages also match the <a href="#goals">four goals of life</a>: learning dharma as a student, artha and kama as a householder, and turning more and more towards moksha in the last two stages. The <a href="{root}samskaras/">samskaras</a> mark the doors between the stages, such as the sacred thread at the start of student life and the wedding at the start of family life.</p>''')}'''))
 
     ideas.append(section("many-forms", 'Why so many gods and goddesses?', f'''
 <p>People are sometimes surprised that Hindus pray to so many gods and goddesses. Most Hindus explain it like this: God is one, but God can be known in many ways.</p>
 <p>Think of your mother. To you she is “Mum”. To your grandparents she is a daughter. To her pupils she might be “Miss”. She is one person with many roles. In the same way, Vishnu shows God as the protector, Saraswati shows God as wisdom, and Ganesha shows God as the one who clears the way. You can meet them all on the <a href="{root}gods/">Gods and Goddesses</a> page.</p>
 {families("<p>Hindu families are wonderfully varied. Some pray mostly to Krishna or Rama, some to Shiva, and some to the Goddess. Many keep pictures of several deities in their home mandir. Ask your family which forms of God are special to them, and why.</p>")}'''))
 
-    toc = '<ul class="toc">' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in [("brahman","Brahman"),("atman","Atman"),("elements","Five elements"),("dharma","Dharma"),("karma","Karma"),("samsara","Samsara"),("moksha","Moksha"),("goals","Four goals"),("many-forms","Many forms")]) + '</ul>'
+    toc = '<ul class="toc">' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in [("brahman","Brahman"),("atman","Atman"),("elements","Five elements"),("dharma","Dharma"),("karma","Karma"),("samsara","Samsara"),("moksha","Moksha"),("goals","Four goals"),("ashramas","Four stages of life"),("many-forms","Many forms")]) + '</ul>'
     body = toc + "".join(ideas)
     return page("big-ideas/", "Big Ideas", M, body,
-                lede="Nine ideas at the heart of Hinduism, explained simply. Open the blue boxes when you're ready to go deeper.",
+                lede="Ten ideas at the heart of Hinduism, explained simply. Open the blue boxes when you're ready to go deeper.",
                 desc="Brahman, Atman, dharma, karma, samsara and moksha explained for children aged 6 to 15.")
 
 def sacred_texts():
@@ -210,7 +249,7 @@ def gita():
         cards.append(f'<div id="{anchor}">{verse("Chapter " + ref.split(".")[0] + ", verse " + ref.split(".")[1] + " · " + theme, sa, tr, "<b>Meaning:</b> " + mean, extra)}</div>')
     toc = '<ul class="toc">' + "".join(f'<li><a href="#v{r.replace(".","-").replace("–","-")}">{r} {t}</a></li>' for r, t, *_ in GITA) + '</ul>'
     body = f'''<div class="clearfix">
-<div class="float-fig">{fig("chariot", "Krishna drives Arjuna's chariot onto the battlefield.", "contain")}</div>
+<div class="float-fig" style="max-width:280px">{drawn("krishna", "Krishna, who speaks the Gita")}</div>
 <p class="intro">The <b>Bhagavad Gita</b> <span class="dev">(भगवद्गीता)</span>, the “Song of God”, is one of the most loved books in Hinduism. It is a conversation between Prince <b>Arjuna</b> and <b>Krishna</b>, who is driving Arjuna's chariot.</p>
 <p>It happens on the battlefield of <b>Kurukshetra</b>, just before a great war. Arjuna looks across at the other army and sees his cousins, his teachers and his old friends. He drops his bow and says, “I cannot fight.” Krishna then teaches him about duty, courage, the soul and love for God. By the end, Arjuna's mind is clear and he is ready to do what is right.</p>
 <p>The Gita has 700 verses in 18 chapters, and it is part of the <a href="{{root}}stories/mahabharata/">Mahabharata</a>. Here are 12 verses that children and teenagers can use in everyday life. Each one has the Sanskrit words, how to say them, what they mean, and an example from real life.</p>

@@ -1,5 +1,5 @@
 """Gods and Goddesses: family tree, 15 deity cards, ten avatars, who to pray to."""
-from lib import page, fig, deeper, tryit, families, section, esc, img_url
+from lib import page, fig, deeper, tryit, families, section, esc, img_url, drawn
 import json
 
 M = "Gods and Goddesses"
@@ -145,7 +145,7 @@ AVATARS = [
 def tree():
     def node(id_, name, rel=""):
         r = f'<span class="rel">{rel}</span>' if rel else ""
-        return f'<a class="node" href="#{id_}">{r}<b>{name}</b></a>'
+        return f'<a class="node" href="#{id_}"><img src="{root}assets/gods/{id_}.svg" alt="" loading="lazy">{r}<b>{name}</b></a>'
     def couple(a, b):
         return f'<div class="couple">{node(a[0], a[1])}<span class="amp">+</span>{node(b[0], b[1])}</div>'
     cols = [
@@ -169,7 +169,8 @@ def tree():
 .fam .role{font:800 .8rem var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--vermilion);margin:0 0 8px}
 .couple{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
 .amp{font:800 1.2rem var(--font-display);color:var(--gold)}
-.node{display:inline-flex;flex-direction:column;align-items:center;padding:8px 12px;border-radius:14px;background:var(--maroon);color:#fff3d6;text-decoration:none;margin:3px;min-width:84px}
+.node{display:inline-flex;flex-direction:column;align-items:center;padding:6px 10px 8px;border-radius:14px;background:var(--maroon);color:#fff3d6;text-decoration:none;margin:3px;min-width:84px}
+.node img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--marigold);background:#fff;margin-bottom:3px}
 .node b{font:800 1rem var(--font-display)}
 .node .rel{font-size:.7rem;color:var(--marigold);font-weight:700}
 .node:hover{background:var(--maroon-soft);color:#fff}
@@ -181,7 +182,9 @@ def tree():
 .deity{scroll-margin-top:80px}
 .deity .top{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px;align-items:start}
 @media (max-width:700px){.deity .top{grid-template-columns:1fr}}
-.deity figure.real img{max-height:380px;object-fit:contain;background:#f4e4c4}
+.deity figure.drawn img{max-width:300px;margin:0 auto}
+.avatar-intro{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;margin-bottom:14px}.avatar-intro figure{margin:0}
+@media (max-width:600px){.avatar-intro{grid-template-columns:1fr}.avatar-intro figure{max-width:220px;margin:0 auto}}
 .deity h3{font-size:1.7rem}
 .deity .also{color:var(--ink-soft);font-size:.95rem;margin-top:-4px}
 .mantra{background:var(--maroon);color:#fff3d6;border-radius:14px;padding:10px 14px;margin:10px 0}
@@ -202,7 +205,7 @@ def card(d):
     if stories:
         st = '<p><b>Read:</b> ' + " · ".join(f'<a href="{root}stories/{s}/">{t}</a>' for s, t in stories) + "</p>"
     return f'''<article class="card deity" id="{id_}"><div class="top">
-{fig(img, f"{name} in a painting.", "", 480, alt=f"A traditional painting of {name}")}
+{drawn(id_)}
 <div><h3>{name} <span class="dev">{dev}</span></h3><p class="also">Also called {also}</p>
 <p><b>Stands for:</b> {stands}</p>
 <dl class="facts"><dt>Look for</dt><dd>{look}</dd><dt>Rides</dt><dd>{rides}</dd><dt>Family</dt><dd>{fam}</dd>
@@ -229,9 +232,9 @@ def build_page():
     rows = "".join(f'<tr><td>{s}</td><td><a href="#{i}">{g}</a></td></tr>' for s, g, i in when)
     body = f'''<p class="intro">Hindus believe in one great reality, <a href="{root}big-ideas/#brahman">Brahman</a>, worshipped in many forms. Here are fifteen of the most loved gods and goddesses in North India. Start with the family tree, then tap any name to meet them.</p>
 {toc}
-{section("family-tree", "The family tree", tree() + fig("holyfamily", "Shiva and Parvati with their sons Ganesha and Kartikeya.", "contain", 640))}
+{section("family-tree", "The family tree", tree())}
 {section("meet", "Meet the gods and goddesses", cards)}
-{section("avatars", "Vishnu's ten avatars", fig("dashavatara", "Vishnu's ten avatars in one painting.", "contain", 520) + f'<p>An <b>avatar</b> is a form God takes when coming down to Earth. The Bhagavad Gita says Vishnu comes “whenever goodness grows weak” (<a href="{root}gita/#v4-7-8">Gita 4.7–8</a>). These ten are called the <b>Dashavatara</b>.</p><div class="avatar-grid">{avatars}</div>' + deeper("<p>Some people notice that the order of the avatars looks a little like the story of life on Earth: first a fish in the water, then a turtle that lives in water and on land, then a land animal, a half-animal, a small human, and finally great human heroes. The old texts don't say this themselves, but it is a fun idea to discuss.</p><p>Lists of avatars differ: the Bhagavata Purana names over twenty. The list of ten is the best known.</p>"))}
+{section("avatars", "Vishnu's ten avatars", f'<div class="avatar-intro">{drawn("vishnu", "Vishnu, who comes to Earth as the avatars")}<p>An <b>avatar</b> is a form God takes when coming down to Earth. The Bhagavad Gita says Vishnu comes “whenever goodness grows weak” (<a href="{root}gita/#v4-7-8">Gita 4.7–8</a>). These ten are called the <b>Dashavatara</b>.</p></div><div class="avatar-grid">{avatars}</div>' + deeper("<p>Some people notice that the order of the avatars looks a little like the story of life on Earth: first a fish in the water, then a turtle that lives in water and on land, then a land animal, a half-animal, a small human, and finally great human heroes. The old texts don't say this themselves, but it is a fun idea to discuss.</p><p>Lists of avatars differ: the Bhagavata Purana names over twenty. The list of ten is the best known.</p>"))}
 {section("when", "Who do we pray to, and when?", f'<div class="scroll-x"><table class="plain"><thead><tr><th>When</th><th>Many families pray to</th></tr></thead><tbody>{rows}</tbody></table></div>' + families("<p>This is a general guide, not a rule. Many families have a <i>kul devta</i> or <i>kul devi</i>, a family deity honoured for generations, and some pray mostly to one form of God for everything. Ask your family who your kul devta is.</p>"))}
 {tryit('<p>Ready to test yourself? Play <a href="{root}who-am-i/">Who Am I?</a> and guess each god or goddess from three clues.</p>', "Play the game")}'''
     return page("gods/", "Gods and Goddesses", M, body,

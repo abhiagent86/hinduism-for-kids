@@ -1,5 +1,5 @@
 """Day to Day Life: Daily Puja and Prayers, Festivals, Life's Special Moments, Values to Live By."""
-from lib import page, fig, deeper, tryit, families, safety, verse, section, esc
+from lib import page, fig, deeper, tryit, families, safety, verse, section, esc, drawn
 import art
 
 M = "Day to Day Life"
@@ -104,7 +104,7 @@ FESTIVALS = [
   "The festival of spring and of <a href=\"{root}gods/#saraswati\">Saraswati</a>, goddess of learning. Yellow mustard flowers bloom across North India's fields.",
   "People wear yellow, cook yellow sweet rice, and place books, pens and instruments before Saraswati for her blessing. Many small children write their very first letters on this day.",
   "Wear something yellow and put your schoolbooks beside Saraswati's picture for a blessing.", [("Vidyarambh", "{root}samskaras/#vidyarambha")]),
- ("shivaratri", "Maha Shivaratri", "महाशिवरात्रि", "Phalgun, dark fourteenth day", "Saturday 6 March (some calendars: 5 March)", "shivaparvati", "Shiva and Parvati. Many people celebrate their marriage on Maha Shivaratri.",
+ ("shivaratri", "Maha Shivaratri", "महाशिवरात्रि", "Phalgun, dark fourteenth day", "Saturday 6 March (some calendars: 5 March)", "drawn:shiva", "Shiva, whose great night is Maha Shivaratri.",
   "The great night of <a href=\"{root}gods/#shiva\">Shiva</a>. Many celebrate it as the night of his marriage to Parvati.",
   "Devotees fast, visit Shiva temples, pour water and milk over the lingam, offer bel leaves, and stay awake through the night chanting <i>Om Namah Shivaya</i>.",
   "Learn the mantra Om Namah Shivaya and join one of the night-time aartis.", [("Parvati's devotion", "{root}stories/parvati-shiva/")]),
@@ -112,7 +112,7 @@ FESTIVALS = [
   "Spring's festival of colours. The bonfire the night before, <b>Holika Dahan</b>, remembers how <a href=\"{root}stories/prahlad-holika/\">Prahlad</a> was saved from the fire. The colours remember Krishna playing Holi with Radha and the gopis in Braj.",
   "People throw coloured powder and water, eat gujiya, and forgive old quarrels. In Barsana, Radha's village, women playfully chase the men with sticks in <b>Lathmar Holi</b>.",
   "Use gentle, natural colours, ask before you colour someone, and protect your eyes.", []),
- ("ramnavami", "Rama Navami", "राम नवमी", "Chaitra, bright ninth day", "Thursday 15 April", "rama", "Rama with Sita, his brothers and Hanuman.",
+ ("ramnavami", "Rama Navami", "राम नवमी", "Chaitra, bright ninth day", "Thursday 15 April", "drawn:rama", "Rama, born on Rama Navami.",
   "The birthday of <a href=\"{root}gods/#rama\">Rama</a>, born at noon in Ayodhya. It is also the last day of the spring Navratri.",
   "People read the Ramayana or Ramcharitmanas, sing bhajans, and join processions. Ayodhya fills with pilgrims.",
   "Read a chapter of <a href=\"{root}stories/ramayana/\">our Ramayana</a> aloud with your family.", []),
@@ -152,7 +152,8 @@ def festivals():
     cards = []
     for id_, name, dev, hmonth, date, img, cap, what, how, kids, more in FESTIVALS:
         more_html = (" · ".join(f'<a href="{h}">{l}</a>' for l, h in more))
-        cards.append(f'''<article class="card fest" id="{id_}"><div class="fest-top">{fig(img, cap, "", 560)}
+        pic = drawn(img[6:], cap) if img.startswith("drawn:") else fig(img, cap, "", 560)
+        cards.append(f'''<article class="card fest" id="{id_}"><div class="fest-top">{pic}
 <div><h3>{name} <span class="dev">{dev}</span></h3><p class="date"><b>2027:</b> {date}</p><p class="small muted">Hindu month: {hmonth}</p></div></div>
 <p><b>What it's about:</b> {what}</p><p><b>How it's celebrated:</b> {how}</p>
 {tryit(f"<p>{kids}</p>", "What children can do")}{('<p class="small"><b>Read more:</b> ' + more_html + '</p>') if more else ''}</article>''')
