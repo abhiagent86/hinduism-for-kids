@@ -138,3 +138,15 @@ CREDITS = {
  "f_chhath": ("Photo: Susovan Chakraborty", "CC BY-SA 4.0"),
  "f_holi": ("Photo: KuldeepRawat07", "CC BY-SA 4.0"),
 }
+
+# Original pixel widths (from the Commons API), so small originals are served as-is.
+WIDTHS = {
+ "ganesha":735,"shiva":1000,"parvati":500,"vishnu":480,"lakshmi":1057,"brahma":1500,"saraswati":7953,"rama":4106,"sita":898,
+ "hanuman":2880,"krishna":736,"radha":736,"durga":1800,"kali":2635,"ganga":582,"holyfamily":3470,"dashavatara":453,
+ "ram1":2678,"ram2":794,"ram3":2832,"ram4":1889,"ram5":600,"ram6":5100,"ram7":715,"govardhan":656,"kaliya":3301,"sudama":5251,
+ "chariot":523,"narasimha":3473,"durgabattle":2000,"kailash":372,"gangadescent":480,"manthan":735,"shivaparvati":698,
+ "savitri":2399,"dhruva":400,"shravan":736,"nachiketa":1988,"varanasi":2592,"ayodhya":922,"vrindavan":2448,"haridwar":768,
+ "prayagraj":1200,"kedarnath":3072,"badrinath":4000,"vaishno":8160,"amarnath":2048,"ujjain":4608,"pushkar":3072,"angkor":4032,
+ "besakih":800,"neasden":3264,"abudhabi":800,"kandariya":1600,"f_lohri":1503,"f_basant":2448,"f_shivaratri":6720,
+ "f_hanuman":5184,"f_rakhi":3000,"f_janmashtami":1024,"f_ganesh":3024,"f_dussehra":2200,"f_diwali":4608,"f_chhath":1730,"f_holi":2895,
+}

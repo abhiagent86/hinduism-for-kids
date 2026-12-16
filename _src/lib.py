@@ -102,7 +102,7 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/style.css">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
-<script>window.HFKimg=function(i){{if(!i.dataset.r){{i.dataset.r=1;setTimeout(function(){{i.src=i.src+(i.src.indexOf("?")>-1?"&":"?")+"r=1";}},1200+Math.random()*1800);}}else{{var f=i.closest("figure");if(f)f.hidden=true;else i.remove();}}}};</script>
+<script>window.HFKimg=function(i){{if(!i.dataset.r){{i.dataset.r=1;setTimeout(function(){{i.src=i.dataset.alt||i.src+(i.src.indexOf("?")>-1?"&":"?")+"r=1";}},1200+Math.random()*1800);}}else{{var f=i.closest("figure");if(f)f.hidden=true;else i.remove();}}}};</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -126,7 +126,20 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 
 # ---------- content helpers ----------
 def img_url(key, width=500):
-    # Wikimedia only caches standard thumbnail widths, so snap to one of them.
+    """Direct Wikimedia CDN address. Going through Special:FilePath makes an extra server request
+    per picture, and Commons throttles bursts of those, so build the static thumbnail path instead."""
+    import hashlib
+    from imgs import WIDTHS
+    width = 960 if width > 700 else (330 if width <= 330 else 500)
+    name = IMGS[key].replace(" ", "_")
+    h = hashlib.md5(name.encode("utf-8")).hexdigest()
+    q = urllib.parse.quote(name, safe="_-.()")
+    base = f"https://upload.wikimedia.org/wikipedia/commons/"
+    if WIDTHS.get(key, 99999) <= width:
+        return f"{base}{h[0]}/{h[:2]}/{q}"
+    return f"{base}thumb/{h[0]}/{h[:2]}/{q}/{width}px-{q}"
+
+def alt_url(key, width=500):
     width = 960 if width > 700 else (330 if width <= 330 else 500)
     name = IMGS[key].replace(" ", "_")
     return "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(name, safe="_-.,()'") + f"?width={width}"
@@ -138,7 +151,7 @@ def file_url(key):
 def fig(key, caption, cls="", width=640, alt=None):
     credit, lic = CREDITS[key]
     alt = alt or caption.split(".")[0]
-    return (f'<figure class="real {cls}"><img src="{img_url(key, width)}" alt="{esc(alt)}" loading="lazy" '
+    return (f'<figure class="real {cls}"><img src="{img_url(key, width)}" data-alt="{alt_url(key, width)}" alt="{esc(alt)}" loading="lazy" '
             f'onerror="HFKimg(this)"><figcaption>{caption} '
             f'<a href="{file_url(key)}">{esc(credit)}, {esc(lic)}</a></figcaption></figure>')
 
