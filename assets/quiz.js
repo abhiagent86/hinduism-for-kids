@@ -5,7 +5,7 @@
   var DATA = JSON.parse(document.getElementById('game-data').textContent);
   var store = window.HFK || { get: function (k, d) { return d; }, set: function () {}, best: function () { return false; }, shuffle: function (a) { return a; } };
   var level = 'easy', topic = null, qs = [], i = 0, score = 0, missed = [];
-  var ROOT = (document.querySelector('link[rel=stylesheet][href$="assets/style.css"]').getAttribute('href') || '').replace('assets/style.css', '');
+  var ROOT = (document.querySelector('link[rel=stylesheet][href*="assets/style.css"]').getAttribute('href') || '').replace(/assets\/style\.css.*$/, '');
 
   function $(id) { return document.getElementById(id); }
   function show(name) { app.querySelectorAll('.screen').forEach(function (s) { s.hidden = s.dataset.screen !== name; }); }

@@ -5,6 +5,16 @@ from imgs import IMGS, CREDITS
 
 ROOT_OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+def _asset_version():
+    """Short hash of the shared assets, added to their URLs so browsers fetch fresh copies after a change."""
+    import hashlib, glob
+    h = hashlib.md5()
+    for f in sorted(glob.glob(os.path.join(ROOT_OUT, "assets", "*.*"))):
+        if f.endswith((".css", ".js")):
+            h.update(open(f, "rb").read())
+    return h.hexdigest()[:8]
+V = _asset_version()
+
 # (menu label, either a path or a list of (label, path, hint))
 MENUS = [
     ("Core Beliefs", [
@@ -89,7 +99,7 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
     root = "../" * depth
     emb = (emblem or EMBLEMS.get(menu, EMBLEMS["Home"]))()
     emb = emb.replace("<svg ", '<svg class="emblem" ', 1)
-    scr = "".join(f'<script src="{root}assets/{s}" defer></script>' for s in scripts)
+    scr = "".join(f'<script src="{root}assets/{s}?v={V}" defer></script>' for s in scripts)
     full_title = "Hinduism for Kids" if not path else f"{title} · Hinduism for Kids"
     doc = f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -100,7 +110,7 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 <meta name="description" content="{esc(desc or lede)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="stylesheet" href="{root}assets/style.css?v={V}">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <script>window.HFKimg=function(i){{if(!i.dataset.r){{i.dataset.r=1;setTimeout(function(){{i.src=i.dataset.alt||i.src+(i.src.indexOf("?")>-1?"&":"?")+"r=1";}},1200+Math.random()*1800);}}else{{var f=i.closest("figure");if(f)f.hidden=true;else i.remove();}}}};</script>
 </head>
@@ -111,10 +121,10 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 <p class="kicker">{kicker or esc(menu)}</p><h1>{h1 or esc(title)}</h1><p class="lede">{lede}</p></div>{emb}
 {subnav(root, path, menu)}</div></header>
 <main id="main" class="wrap">
-{body.replace("{root}", root)}
+{body.replace("{root}", root).replace("assets/games.css", "assets/games.css?v=" + V)}
 </main>
 {FOOT.replace("{root}", root)}
-<script src="{root}assets/site.js" defer></script>{scr}
+<script src="{root}assets/site.js?v={V}" defer></script>{scr}
 </body>
 </html>
 '''
