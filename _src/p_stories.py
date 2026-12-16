@@ -292,7 +292,7 @@ def library():
         cls = "thumb drawn-thumb" if sc else "thumb"
         cards.append(f'''<li><a href="{root}stories/{s["slug"]}/"><img class="{cls}" src="{src}" alt="" loading="lazy" onerror="HFKimg(this)">
 <span class="t">{s["title"]}</span><span class="d">{s["short"]}</span><span class="go">Read · ages {s["age"]}</span></a></li>''')
-    body = f'''<style>.tiles .thumb{{width:calc(100% + 32px);margin:-16px -16px 8px;height:170px;object-fit:cover;border-radius:16px 16px 0 0;background:#f4e4c4}}.tiles .drawn-thumb{{object-position:50% 22%}}</style>
+    body = f'''<style>.tiles .thumb{{width:calc(100% + 32px);max-width:none;margin:-16px -16px 8px;height:170px;object-fit:cover;border-radius:16px 16px 0 0;background:#f4e4c4}}.tiles .drawn-thumb{{object-position:50% 18%}}</style>
 <p class="intro">Fifteen of the best-loved Hindu stories, retold simply. Each one ends with what it teaches, links to the festival or place it belongs to, and a blue “Go deeper” box for older readers.</p>
 <ul class="tiles">{"".join(cards)}</ul>
 {tryit('<p>After you read a story, tell it back to someone in your own words, or act it out with your family. Then try <a href="{root}who-am-i/">Who Am I?</a>, where every clue comes from these stories.</p>')}'''

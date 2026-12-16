@@ -145,7 +145,7 @@ AVATARS = [
 def tree():
     def node(id_, name, rel=""):
         r = f'<span class="rel">{rel}</span>' if rel else ""
-        return f'<a class="node" href="#{id_}"><img src="{root}assets/gods/{id_}.svg" alt="" loading="lazy">{r}<b>{name}</b></a>'
+        return f'<a class="node" href="#{id_}"><img src="{root}assets/gods/{id_}-head.svg" alt="" loading="lazy">{r}<b>{name}</b></a>'
     def couple(a, b):
         return f'<div class="couple">{node(a[0], a[1])}<span class="amp">+</span>{node(b[0], b[1])}</div>'
     cols = [
@@ -170,7 +170,7 @@ def tree():
 .couple{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
 .amp{font:800 1.2rem var(--font-display);color:var(--gold)}
 .node{display:inline-flex;flex-direction:column;align-items:center;padding:6px 10px 8px;border-radius:14px;background:var(--maroon);color:#fff3d6;text-decoration:none;margin:3px;min-width:84px}
-.node img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--marigold);background:#fff;margin-bottom:3px}
+.node img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 50%;border:2px solid var(--marigold);background:#fff;margin-bottom:3px}
 .node b{font:800 1rem var(--font-display)}
 .node .rel{font-size:.7rem;color:var(--marigold);font-weight:700}
 .node:hover{background:var(--maroon-soft);color:#fff}

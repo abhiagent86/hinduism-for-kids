@@ -178,7 +178,7 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
     out_dir = os.path.join(ROOT_OUT, path)
     os.makedirs(out_dir, exist_ok=True)
     import re
-    doc = re.sub(r'(assets/gods/[a-z]+\.svg)(?=["\'])', r'\1?v=' + V, doc)
+    doc = re.sub(r'(assets/gods/[a-z]+(?:-head)?\.svg)(?=["\'])', r'\1?v=' + V, doc)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(doc)
     return os.path.join(path, "index.html")
