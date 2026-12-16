@@ -163,6 +163,8 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){.hero.dusk *{animation:none!important}.hero.dusk .shoot{display:none}}
 @media print{.hh-sky,.skyline,.hh-ring{display:none}.hero.dusk{background:none;color:var(--ink)}.hero.dusk .lede{color:var(--ink)}}
 
+[id]{scroll-margin-top:136px}
+@media (max-width:760px){[id]{scroll-margin-top:96px}}
 /* ---------- Layout ---------- */
 .wrap{max-width:1000px;margin:0 auto;padding:30px 18px 60px}
 .section{margin:0 0 44px}
