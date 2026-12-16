@@ -1,6 +1,6 @@
 /* Shared styles for the three games. */
 .game{max-width:860px;margin:0 auto 28px;padding:22px}
-.game h2{font-size:1.6rem}
+.game h2{font-size:1.6rem;text-wrap:pretty}
 .choice-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin:14px 0}
 .choice-grid.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .choice{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:16px;border-radius:18px;border:2px solid var(--sand);background:var(--paper);cursor:pointer;font:inherit;color:var(--ink);transition:transform .12s,border-color .12s}
