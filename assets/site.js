@@ -49,7 +49,7 @@ window.HFK = (function () {
   function isDone(it) { return it.t === 'read' ? !!HFK.get('read:' + it.p, false) : !!HFK.get('badge:' + it.k, false); }
   function href(it) { return ROOT + (it.t === 'read' ? it.p : it.href); }
   function counts() { var d = 0, n = 0; Q.forEach(function (s) { s.items.forEach(function (it) { n++; if (isDone(it)) d++; }); }); return { d: d, n: n }; }
-  function next() { for (var i = 0; i < Q.length; i++) for (var j = 0; j < Q[i].items.length; j++) { if (!isDone(Q[i].items[j])) return { stage: Q[i], item: Q[i].items[j] }; } return null; }
+  function next(skip) { for (var i = 0; i < Q.length; i++) for (var j = 0; j < Q[i].items.length; j++) { var it = Q[i].items[j]; if (!isDone(it) && !(skip && it.p === skip)) return { stage: Q[i], item: it }; } return null; }
   function rank(p) { return p >= 1 ? ['Quest Master', 'ज्ञानी Gyani'] : p >= 0.75 ? ['Scholar', 'विद्वान Vidvan'] : p >= 0.5 ? ['Pilgrim', 'यात्री Yatri'] : p >= 0.25 ? ['Explorer', 'खोजी Khoji'] : ['Seeker', 'जिज्ञासु Jigyasu']; }
   HFK.quest = { stages: Q, isDone: isDone, counts: counts, next: next };
 
@@ -78,9 +78,10 @@ window.HFK = (function () {
         var d = stage.items.filter(isDone).length;
         st.textContent = (on ? 'Ticked off! ' : 'Finished? Tick it off. ') + stage.title + ' stage: ' + d + ' of ' + stage.items.length + ' steps done.';
       }
-      var n = next();
-      nx.innerHTML = n ? 'Next in your quest: <a href="' + href(n.item) + '">' + esc(n.item.label) + '</a> · <a href="' + ROOT + '#quest">Quest map</a>'
-                       : '🎉 You have completed the whole quest! <a href="' + ROOT + '#quest">Get your certificate</a>';
+      var n = next(p);
+      nx.innerHTML = n ? (on ? 'Next in your quest: ' : 'After this page: ') + '<a href="' + href(n.item) + '">' + esc(n.item.label) + '</a> · <a href="' + ROOT + '#quest">Quest map</a>'
+                   : on ? '🎉 You have completed the whole quest! <a href="' + ROOT + '#quest">Get your certificate</a>'
+                        : 'This is the last step of your quest. Tick it off to finish!';
       var tab = document.querySelector('.tabs a[data-p="' + p + '"]'); if (tab) tab.classList.toggle('read', on);
     }
     btn.addEventListener('click', function () { HFK.set('read:' + p, !HFK.get('read:' + p, false)); paint(); });
