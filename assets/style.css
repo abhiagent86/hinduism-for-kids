@@ -194,3 +194,73 @@ table.plain tr:last-child td{border-bottom:0}
 /* If a picture can't load, let the text use the full width. */
 .deity .top:has(> figure[hidden]),.fest-top:has(> figure[hidden]),.place-top:has(> figure[hidden]){grid-template-columns:1fr!important}
 .float-fig:has(> figure[hidden]){display:none}
+
+/* ---------- Page tabs under the main menu ---------- */
+.tabs{background:#6b1824;border-top:1px solid rgba(255,182,39,.35);overflow-x:auto;scrollbar-width:thin;scrollbar-color:#b0573f transparent}
+.tabs ul{list-style:none;margin:0 auto;padding:6px 12px;display:flex;align-items:center;gap:4px;width:max-content;min-width:100%;max-width:none}
+@media (min-width:1180px){.tabs ul{justify-content:center}}
+.tabs li{flex:none}
+.tabs a{display:block;padding:4px 11px;border-radius:999px;color:#ffe3b0;text-decoration:none;font:700 .84rem/1.3 var(--font-display);white-space:nowrap;border:1px solid transparent}
+.tabs a:hover{background:rgba(255,182,39,.15);color:#fff}
+.tabs a[aria-current="page"]{background:#fff3d6;color:var(--maroon-deep)}
+.tabs a.read::after{content:" ✓";color:#9fe08a;font-weight:800}
+.tabs a[aria-current="page"].read::after{color:var(--leaf)}
+.tabs .tab-group{font:800 .62rem var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--marigold);opacity:.85;padding:0 2px 0 10px;border-left:1px solid rgba(255,182,39,.35);margin-left:4px}
+.tabs .tab-group:first-child{border-left:0;margin-left:0;padding-left:0}
+
+/* ---------- "I've read this page" ---------- */
+.quest-done{clear:both;margin:40px 0 0;padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,#fff3d6,#ffe2a6);border:2px solid var(--marigold)}
+.qd-in{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.qd-text b{display:block;font:800 1.1rem var(--font-display);color:var(--maroon)}
+.qd-text span{color:var(--ink-soft)}
+.qd-btn.on{background:var(--leaf);color:#fff;box-shadow:0 3px 0 #2c5c28}
+.qd-next{margin:10px 0 0;font-size:.95rem}
+.tiles a.is-read{border-color:#b9d7a7}
+.tiles a.is-read .go::after{content:" · read ✓";color:var(--leaf)}
+
+/* ---------- Quest map ---------- */
+.quest-sum{display:grid;grid-template-columns:auto 1fr;gap:16px 24px;align-items:center;margin-bottom:16px;background:linear-gradient(135deg,#fff,#fff6e2)}
+@media (max-width:640px){.quest-sum{grid-template-columns:1fr}}
+.qs-rank{display:flex;gap:12px;align-items:center}
+.qs-rank .qs-ic{width:58px;height:58px;border-radius:50%;background:var(--maroon);display:grid;place-items:center;font-size:1.8rem;box-shadow:0 0 0 4px var(--marigold)}
+.qs-rank small{display:block;font:800 .75rem var(--font-display);text-transform:uppercase;letter-spacing:.1em;color:var(--vermilion)}
+.qs-rank b{display:block;font:800 1.5rem/1.1 var(--font-display);color:var(--maroon)}
+.qs-rank .dev{font-size:.95rem;color:var(--ink-soft)}
+.qs-bar{height:16px;border-radius:999px;background:var(--paper-2);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.qs-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--marigold),var(--saffron),var(--vermilion));transition:width .6s}
+.qs-prog p{margin:6px 0 0;color:var(--ink-soft)}
+.qs-next{grid-column:1/-1;margin:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stages{display:grid;gap:10px;margin:12px 0 18px}
+.stage{background:#fff;border:2px solid var(--sand);border-radius:18px;overflow:hidden}
+.stage>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:40px 44px 1fr auto;gap:10px;align-items:center;padding:12px 14px;position:relative}
+.stage>summary::-webkit-details-marker{display:none}
+.st-n{width:36px;height:36px;border-radius:50%;background:var(--paper-2);color:var(--maroon);display:grid;place-items:center;font:800 1rem var(--font-display)}
+.st-ic{font-size:1.8rem;text-align:center}
+.st-t b{display:block;font:800 1.15rem var(--font-display);color:var(--maroon)}
+.st-t small{color:var(--ink-soft);font-size:.88rem}
+.st-p{font:800 1rem var(--font-display);color:var(--peacock-deep)}
+.st-bar{grid-column:1/-1;height:6px;border-radius:999px;background:var(--paper-2);overflow:hidden}
+.st-bar b{display:block;height:100%;background:var(--peacock)}
+.stage.complete{border-color:var(--leaf);background:var(--leaf-soft)}
+.stage.complete .st-n{background:var(--leaf);color:#fff}
+.stage.complete .st-bar b{background:var(--leaf)}
+.st-items{list-style:none;margin:0;padding:4px 16px 14px 66px;display:grid;gap:6px}
+@media (max-width:560px){.stage>summary{grid-template-columns:34px 34px 1fr auto}.st-items{padding-left:18px}}
+.st-items li{display:flex;gap:10px;align-items:center}
+.st-items .mk{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--sand);display:grid;place-items:center;font-weight:800;color:#fff;font-size:.85rem}
+.st-items li.ok .mk{background:var(--leaf);border-color:var(--leaf)}
+.st-items li.ok a{color:var(--ink-soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Certificate ---------- */
+.certificate{margin:18px 0}
+.cert-card{position:relative;max-width:760px;margin:12px auto;padding:34px 30px;text-align:center;background:radial-gradient(circle at 50% 0%,#fff9ea,#fdebc4);border:10px double var(--gold);border-radius:12px;box-shadow:0 0 0 6px #fff8ec,0 0 0 9px var(--maroon)}
+.cert-card .c-sub{font:800 .9rem var(--font-display);letter-spacing:.2em;text-transform:uppercase;color:var(--vermilion);margin:6px 0}
+.cert-card h3{font-size:2.2rem;color:var(--maroon);margin:0}
+.cert-card .c-name{font:800 2.4rem/1.1 var(--font-display);color:var(--peacock-deep);border-bottom:2px solid var(--gold);display:inline-block;padding:0 20px 4px;margin:10px 0 12px}
+.cert-card .c-art{width:84px;height:84px;margin:0 auto}
+.cert-card .c-foot{display:flex;justify-content:space-between;align-items:end;margin-top:18px;font-size:.95rem;color:var(--ink-soft)}
+.cert-card .c-seal{width:70px;height:70px}
+.cert-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:10px 0}
+.cert-controls input{font:700 1.05rem var(--font-body);padding:10px 14px;border-radius:12px;border:2px solid var(--sand);min-width:240px}
+@media print{body.print-cert *{visibility:hidden}body.print-cert .cert-card,body.print-cert .cert-card *{visibility:visible}body.print-cert .cert-card{position:fixed;left:0;right:0;top:20mm;margin:0 auto}}

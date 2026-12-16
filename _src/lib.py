@@ -75,7 +75,31 @@ def nav(root, current_path, current_menu):
     return f'''<nav class="site-nav" aria-label="Main"><div class="nav-in">
 <a class="brand" href="{root}">{brand_svg}Hinduism <span>for Kids</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menus">Menu</button>
-<ul class="menus" id="menus">{"".join(items)}</ul></div></nav>'''
+<ul class="menus" id="menus">{"".join(items)}</ul></div>{tabs(root, current_path)}</nav>'''
+
+SHORT = {"Daily Puja and Prayers": "Daily Puja", "Life's Special Moments": "Samskaras", "Values to Live By": "Values", "Gods and Goddesses": "Gods & Goddesses"}
+
+def all_pages():
+    out = [("Home", "", "")]
+    for label, target in MENUS:
+        if isinstance(target, str):
+            out.append((SHORT.get(label, label), target, label))
+        else:
+            for sl, sp, _ in target:
+                out.append((SHORT.get(sl, sl), sp, label))
+    return out
+
+def tabs(root, current_path):
+    lis, last = [], None
+    cur_group = None
+    for t, p, g in all_pages():
+        if g != last and g:
+            lis.append(f'<li class="tab-group" aria-hidden="true">{esc(SHORT.get(g, g))}</li>')
+        last = g
+        is_cur = (p == current_path) or (p == "stories/" and current_path.startswith("stories/"))
+        aria = ' aria-current="page"' if is_cur else ""
+        lis.append(f'<li><a href="{root}{p}" data-p="{p}"{aria}>{esc(t)}</a></li>')
+    return f'<div class="tabs"><ul aria-label="All pages">{"".join(lis)}</ul></div>'
 
 def subnav(root, current_path, current_menu):
     for label, target in MENUS:
@@ -93,6 +117,16 @@ FOOT = '''<footer class="site-foot"><div class="in">
 <p>Paintings and photos come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; each one is credited under the picture. Drawings on this site are original.</p>
 <p><a href="{root}">Home</a> · <a href="{root}stories/">Stories</a> · <a href="{root}quiz/">Quizzes</a> · <a href="https://github.com/abhiagent86/hinduism-for-kids">Source on GitHub</a></p>
 </div></footer>'''
+
+GAME_PAGES = {"", "stories/", "quiz/", "pandit-ji/", "who-am-i/"}
+
+def read_block(path):
+    if path in GAME_PAGES:
+        return ""
+    return (f'<section class="quest-done" data-read-path="{path}"><div class="qd-in">'
+            f'<div class="qd-text"><b>Your quest</b><span class="qd-status">Finished this page? Tick it off to move forward in your quest.</span></div>'
+            f'<button class="btn alt qd-btn" type="button" aria-pressed="false">✓ I\'ve read this page</button></div>'
+            f'<p class="qd-next"></p></section>')
 
 def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=(), emblem=None):
     depth = path.count("/")
@@ -122,9 +156,10 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 {subnav(root, path, menu)}</div></header>
 <main id="main" class="wrap">
 {body.replace("{root}", root).replace("assets/games.css", "assets/games.css?v=" + V)}
+{read_block(path)}
 </main>
 {FOOT.replace("{root}", root)}
-<script src="{root}assets/site.js?v={V}" defer></script>{scr}
+<script src="{root}assets/quest.js?v={V}" defer></script><script src="{root}assets/site.js?v={V}" defer></script>{scr}
 </body>
 </html>
 '''

@@ -33,13 +33,30 @@ def build():
     html = []
     for label, items in groups:
         html.append(f'<section class="tile-group"><h2>{esc(label)}</h2><ul class="tiles">{"".join(items)}</ul></section>')
-    badges = [
-        ("quiz:beliefs", "Core Beliefs quiz", "ॐ"), ("quiz:gods", "Gods quiz", "🪷"), ("quiz:stories", "Stories quiz", "📜"),
-        ("quiz:life", "Daily Life quiz", "🪔"), ("quiz:sites", "Sacred Sites quiz", "🛕"), ("quiz:grand", "Grand Quiz", "🏆"),
-        ("pandit:puja", "Junior Pandit: Puja", "🌼"), ("pandit:havan", "Junior Pandit: Havan", "🔥"), ("whoami", "Story Detective", "🔍"),
-    ]
-    badge_html = "".join(f'<span class="badge off" data-key="{k}"><i aria-hidden="true">{ic}</i>{esc(n)}</span>' for k, n, ic in badges)
-    body = f'''<section class="section" id="one-minute"><h2>Hinduism in one minute</h2>
+    body = f'''<section class="section" id="quest"><h2>Your quest</h2>
+<p class="intro">Become a Quest Master! Read every page, win every game and pass the Grand Quiz. Tick off each page with the button at the bottom; games tick themselves off when you win. Your progress is saved on this device.</p>
+<div class="card quest-sum">
+  <div class="qs-rank"><span class="qs-ic" aria-hidden="true">🪔</span><div><small>Your rank</small><b id="q-rank">Seeker</b><span id="q-rank-hi" class="dev"></span></div></div>
+  <div class="qs-prog"><div class="qs-bar" role="presentation"><i id="q-bar"></i></div><p><b id="q-done">0</b> of <b id="q-total">0</b> steps complete · <b id="q-pct">0%</b></p></div>
+  <p class="qs-next" id="q-next"></p>
+</div>
+<div class="stages" id="quest-map"></div>
+<div id="certificate" class="certificate" hidden>
+  <div class="cert-controls"><label for="cert-input"><b>Your name for the certificate:</b></label> <input id="cert-input" type="text" maxlength="40" autocomplete="off" placeholder="Type your name"> <button class="btn" type="button" id="cert-print">Print my certificate</button></div>
+  <div class="cert-card">
+    <div class="c-art">{art.diya('cert')}</div>
+    <p class="c-sub">Hinduism for Kids</p>
+    <h3>Certificate of Completion</h3>
+    <p>This is to certify that</p>
+    <div class="c-name" id="cert-name">A brave young seeker</div>
+    <p>has completed the whole <b>Hinduism for Kids quest</b>: reading every page, finishing every game and passing the Grand Quiz, and is now a</p>
+    <p class="c-sub" style="font-size:1.2rem">Quest Master · ज्ञानी</p>
+    <div class="c-foot"><span id="cert-date"></span><span class="c-seal">{art.om()}</span><span>ॐ शान्तिः</span></div>
+  </div>
+</div>
+<div class="btn-row"><button class="btn ghost" type="button" id="reset-quest">Start the quest again</button></div>
+</section>
+<section class="section" id="one-minute"><h2>Hinduism in one minute</h2>
 <div class="grid">
 <div class="card"><span class="tag">Very old</span><h3>One of the oldest living religions</h3><p>Its roots go back more than 3,000 years, to the Vedas. More than a billion people are Hindus today, most of them in India and Nepal.</p></div>
 <div class="card"><span class="tag">No single founder</span><h3>Sanatana Dharma</h3><p>Hinduism has no one founder and no one holy book. Many Hindus call it <i>Sanatana Dharma</i>, “the eternal way”.</p></div>
@@ -48,23 +65,8 @@ def build():
 <div class="card"><span class="tag">Everyday life</span><h3>Home, temple and festival</h3><p>Hinduism is lived at home as much as in the temple: a lamp lit each morning, prayers, festivals, food and family.</p></div>
 </div></section>
 {"".join(html)}
-<section class="section" id="badges"><h2>My badges</h2><p>Win badges by scoring well in the quizzes and finishing the games. They are saved on this device only.</p>
-<div class="badges">{badge_html}</div><button class="btn ghost" type="button" id="reset-badges">Clear my badges</button></section>
 {families("<p>This site follows common North Indian traditions, and it explains rather than preaches. Every family does things a little differently. Use it as a starting point for conversations at home, and ask your elders how your family does things.</p>", "A note for families")}
-<script>
-document.addEventListener("DOMContentLoaded", function () {{
-  function paint() {{
-    document.querySelectorAll(".badge[data-key]").forEach(function (b) {{
-      var on = !!(window.HFK && HFK.get("badge:" + b.dataset.key, false));
-      b.classList.toggle("on", on); b.classList.toggle("off", !on);
-      b.title = on ? "Badge won!" : "Not won yet";
-    }});
-  }}
-  paint();
-  var r = document.getElementById("reset-badges");
-  r.addEventListener("click", function () {{ if (confirm("Clear all badges and scores on this device?")) {{ HFK.clear(); paint(); }} }});
-}});
-</script>'''
+'''
     return [page("", "Hinduism for Kids", "Home", body, kicker="For children aged 6 to 15",
                  lede="Learn what Hindus believe, meet the gods and goddesses, read the great stories, and discover how Hindu families live and celebrate.",
                  desc="A friendly guide to Hinduism for children aged 6 to 15: beliefs, gods and goddesses, stories, daily life, festivals, sacred places and games.")]

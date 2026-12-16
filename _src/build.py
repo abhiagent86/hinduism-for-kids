@@ -15,6 +15,9 @@ def write_assets():
 
 def main(only=None):
     write_assets()
+    import quest
+    quest.write()
+    lib.V = lib._asset_version()
     built = []
     for m in MODULES:
         if only and m not in only:
