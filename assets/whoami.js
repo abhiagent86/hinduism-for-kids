@@ -54,7 +54,7 @@
   function drawClues() {
     var c = [['story', 'Story clue', cur.story], ['symbol', 'Look for…', cur.d.symbol], ['festival', 'Festival clue', cur.d.festival]];
     $('w-clues').innerHTML = c.slice(0, shown).map(function (x) { return '<li class="k-' + x[0] + '"><small>' + x[1] + '</small>' + esc(x[2]) + '</li>'; }).join('');
-    $('w-more').textContent = shown < 3 ? 'Show the next clue (' + (4 - shown - 1) + ' point' + (shown === 2 ? '' : 's') + ' left to win)' : 'No more clues';
+    $('w-more').textContent = shown < 3 ? 'Need another clue? (then worth ' + (3 - shown) + ' point' + (shown === 2 ? '' : 's') + ')' : 'No more clues';
     if (shown >= 3) $('w-more').disabled = true;
   }
   $('w-more').addEventListener('click', function () { if (shown < 3) { shown++; drawClues(); } });
