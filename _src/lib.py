@@ -12,6 +12,8 @@ def _asset_version():
     for f in sorted(glob.glob(os.path.join(ROOT_OUT, "assets", "*.*"))):
         if f.endswith((".css", ".js")):
             h.update(open(f, "rb").read())
+    for f in sorted(glob.glob(os.path.join(ROOT_OUT, "assets", "gods", "*.svg"))):
+        h.update(open(f, "rb").read())
     return h.hexdigest()[:8]
 V = _asset_version()
 
@@ -167,6 +169,8 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 '''
     out_dir = os.path.join(ROOT_OUT, path)
     os.makedirs(out_dir, exist_ok=True)
+    import re
+    doc = re.sub(r'(assets/gods/[a-z]+\.svg)(?=["\'])', r'\1?v=' + V, doc)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(doc)
     return os.path.join(path, "index.html")
