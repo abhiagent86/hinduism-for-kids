@@ -69,7 +69,7 @@
     if (!wrong && !missed) { roundDone('Your thali is perfect! Everything we need, and nothing we don\u2019t.'); return; }
     roundPts = Math.max(4, roundPts - 2);
     var bits = [];
-    if (wrong) bits.push(wrong + ' thing' + (wrong > 1 ? 's' : '') + ' that don\u2019t belong (in red: tap to take ' + (wrong > 1 ? 'them' : 'it') + ' out)');
+    if (wrong) bits.push(wrong + ' thing' + (wrong > 1 ? 's that don\u2019t' : ' that doesn\u2019t') + ' belong (in red: tap to take ' + (wrong > 1 ? 'them' : 'it') + ' out)');
     if (missed) bits.push(missed + ' thing' + (missed > 1 ? 's' : '') + ' still missing (dashed outline)');
     fb('bad', '<b>Almost!</b> You have ' + bits.join(', and ') + '. Fix them, then check again.');
     say('Read why the red ones don\u2019t belong, and look again for what\u2019s missing.');
