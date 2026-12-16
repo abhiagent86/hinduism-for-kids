@@ -83,32 +83,47 @@ def halo(uid, cx=150, cy=132, r=78, petals=20, col="#ffd56b"):
             f'<circle cx="{cx}" cy="{cy}" r="{r-20}" fill="none" stroke="{shade(col,0.85)}" stroke-width="1.2" stroke-dasharray="3 4"/>')
 
 # ---------------------------------------------------------------- body parts
-TORSO = "M58 362 C60 300 76 258 112 240 C124 234 133 228 137 214 L163 214 C167 228 176 234 188 240 C224 258 240 300 242 362 Z"
+TORSO = ("M132 206 C126 226 112 236 94 240 C74 244 62 258 60 280 C58 304 76 334 86 362 "
+         "L214 362 C224 334 242 304 240 280 C238 258 226 244 206 240 C188 236 174 226 168 206 Z")
+CHEST = "M104 292 Q126 306 146 294 M196 292 Q174 306 154 294"
 
-def torso(skin, female=False):
+def torso(skin, female=False, chest=True):
     t = f'<path d="{TORSO}" fill="{skin}" stroke="{shade(skin,0.72)}" stroke-width="2"/>'
     if female:
-        t = f'<g transform="translate(150 0) scale(0.93 1) translate(-150 0)">{t}</g>'
+        return f'<g transform="translate(150 0) scale(0.85 1) translate(-150 0)">{t}</g>'
+    if chest:
+        t += f'<path d="{CHEST}" stroke="{shade(skin,0.78)}" stroke-width="2" fill="none" stroke-linecap="round"/>'
     return t
 
-def neck(skin):
-    return f'<rect x="137" y="166" width="26" height="58" rx="10" fill="{skin}" stroke="{shade(skin,0.72)}" stroke-width="2"/><path d="M139 206 Q150 214 161 206" stroke="{shade(skin,0.8)}" stroke-width="1.5" fill="none"/>'
+def neck(skin, female=False):
+    x, w = (138, 24) if female else (133, 34)
+    return f'<rect x="{x}" y="166" width="{w}" height="58" rx="10" fill="{skin}" stroke="{shade(skin,0.72)}" stroke-width="2"/><path d="M139 206 Q150 214 161 206" stroke="{shade(skin,0.8)}" stroke-width="1.5" fill="none"/>'
 
-def male_cloth(col, thread=True):
-    s = (f'<path d="M94 250 L122 236 L246 344 L246 362 L212 362 Z" fill="{col}" stroke="{shade(col,0.7)}" stroke-width="1.5"/>'
-         f'<path d="M100 252 L230 362" stroke="{GOLD}" stroke-width="3" opacity=".8"/>')
+def dhoti(col, border=GOLD):
+    return (f'<path d="M84 342 Q150 352 216 342 L214 362 L86 362Z" fill="{col}" stroke="{shade(col,0.7)}" stroke-width="1.5"/>'
+            f'<path d="M85 346 Q150 356 215 346" stroke="{border}" stroke-width="3" fill="none"/>')
+
+def male_cloth(col, thread=True, waist=None, sash=True):
+    s = ""
     if thread:
-        s += '<path d="M186 240 Q150 300 92 360" stroke="#fffaf0" stroke-width="2.4" fill="none"/>'
+        s += '<path d="M200 246 Q168 300 100 352" stroke="#fffaf0" stroke-width="2.4" fill="none"/>'
+    if sash:
+        s += (f'<path d="M78 260 L106 244 L226 336 L216 362 L192 362 Z" fill="{col}" stroke="{shade(col,0.7)}" stroke-width="1.5"/>'
+              f'<path d="M92 252 L212 352" stroke="{GOLD}" stroke-width="3" opacity=".8"/>')
+    if waist:
+        s += dhoti(waist)
     return s
 
-def female_cloth(blouse, sari, border=GOLD):
-    return (f'<path d="M86 300 C100 266 122 252 150 252 C178 252 200 266 214 300 L214 322 L86 322Z" fill="{blouse}" stroke="{shade(blouse,0.7)}" stroke-width="1.5"/>'
-            f'<path d="M86 306 Q150 316 214 306" stroke="{border}" stroke-width="2.5" fill="none"/>'
-            f'<path d="M62 346 Q150 330 240 346 L244 362 L58 362Z" fill="{sari}"/>'
-            f'<path d="M62 348 Q150 332 240 348" stroke="{border}" stroke-width="3" fill="none"/>'
-            f'<path d="M176 234 C196 238 212 250 220 266 L248 362 L168 362 C186 320 190 280 176 234Z" fill="{sari}" stroke="{shade(sari,0.72)}" stroke-width="1.5"/>'
-            f'<path d="M178 236 C188 280 186 320 172 362" stroke="{border}" stroke-width="4" fill="none"/>'
-            f'<g fill="{border}">{"".join(f"<circle cx=\'{200+k*6}\' cy=\'{290+k*14}\' r=\'2.4\'/>" for k in range(5))}</g>')
+def female_cloth(blouse, sari, border=GOLD, pallu=True):
+    s = (f'<path d="M78 276 C84 258 104 248 126 246 Q150 264 174 246 C196 248 216 258 222 276 L220 318 Q150 330 80 318 Z" fill="{blouse}" stroke="{shade(blouse,0.7)}" stroke-width="1.5"/>'
+         f'<path d="M82 314 Q150 326 218 314" stroke="{border}" stroke-width="2.5" fill="none"/>'
+         f'<path d="M90 340 Q150 348 210 340 L208 362 L92 362Z" fill="{sari}" stroke="{shade(sari,0.72)}" stroke-width="1.5"/>'
+         f'<path d="M90 343 Q150 351 210 343" stroke="{border}" stroke-width="3" fill="none"/>')
+    if pallu:
+        s += (f'<path d="M170 238 C192 240 210 250 222 270 L128 362 L92 362 L92 344 Z" fill="{sari}" stroke="{shade(sari,0.72)}" stroke-width="1.5"/>'
+              f'<path d="M174 244 L96 344" stroke="{border}" stroke-width="4" fill="none"/>'
+              f'<g fill="{border}">{"".join(f"<circle cx=\'{196-k*16}\' cy=\'{268+k*20}\' r=\'2.4\'/>" for k in range(5))}</g>')
+    return s
 
 def necklaces(long=True, garland=None):
     s = f'<path d="M124 220 Q150 250 176 220" stroke="{GOLD}" stroke-width="5" fill="none"/><circle cx="150" cy="240" r="6" fill="{RED}" stroke="{GOLD}" stroke-width="2.5"/>'
@@ -124,8 +139,10 @@ def necklaces(long=True, garland=None):
 def back_hair(col="#1d1410", female=False):
     if female:
         return f'<path d="M108 112 C88 164 92 236 104 272 L196 272 C208 236 212 164 192 112 Z" fill="{col}"/>'
-    lock = "M114 120 C98 152 100 204 110 240 L128 232 C118 198 118 158 126 128 Z"
-    return f'<path d="{lock}" fill="{col}"/><path d="{mirror_path(lock)}" fill="{col}"/>'
+    lock = "M115 118 C102 140 100 172 104 198 C106 212 116 218 124 210 C120 200 118 186 120 170 C122 150 124 134 128 124 Z"
+    curls = f'<circle cx="110" cy="206" r="8" fill="{col}"/><circle cx="122" cy="212" r="6" fill="{col}"/>'
+    return (f'<path d="{lock}" fill="{col}"/><path d="{mirror_path(lock)}" fill="{col}"/>' + curls
+            + curls.replace('cx="110"', 'cx="190"').replace('cx="122"', 'cx="178"'))
 
 def ears(skin, earring=GOLD):
     return (f'<ellipse cx="116" cy="146" rx="6" ry="10" fill="{skin}" stroke="{shade(skin,0.72)}" stroke-width="1.5"/>'
@@ -135,8 +152,12 @@ def ears(skin, earring=GOLD):
 
 FACE = "M117 132 C117 104 132 98 150 98 C168 98 183 104 183 132 C183 160 170 182 150 182 C130 182 117 160 117 132Z"
 
-def face(skin, female=False, eye_col=INK, iris="#1b120d", lips=RED, beard=None, blush=True):
+def face(skin, female=False, eye_col=INK, iris="#1b120d", lips=None, beard=None, blush=None):
     out = shade(skin, 0.7)
+    if lips is None:
+        lips = RED if female else "#a8454f"
+    if blush is None:
+        blush = female
     s = f'<path d="{FACE}" fill="{skin}" stroke="{out}" stroke-width="2"/>'
     if blush:
         s += f'<ellipse cx="129" cy="160" rx="7" ry="4" fill="#e0607a" opacity=".22"/><ellipse cx="171" cy="160" rx="7" ry="4" fill="#e0607a" opacity=".22"/>'
@@ -149,7 +170,7 @@ def face(skin, female=False, eye_col=INK, iris="#1b120d", lips=RED, beard=None, 
         lash = "M127 136 l-3 -3 M131 133 l-2 -3.5 M135 132 l-1 -3.5"
         s += f'<path d="{lash}" stroke="{eye_col}" stroke-width="1.2"/><path d="M173 136 l3 -3 M169 133 l2 -3.5 M165 132 l1 -3.5" stroke="{eye_col}" stroke-width="1.2"/>'
     brow = "M123 128 Q136 119 148 126"
-    s += f'<path d="{brow}" stroke="{INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="{mirror_path(brow)}" stroke="{INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+    s += f'<path d="{brow}" stroke="{INK}" stroke-width="{2.6 if female else 3.4}" fill="none" stroke-linecap="round"/><path d="{mirror_path(brow)}" stroke="{INK}" stroke-width="{2.6 if female else 3.4}" fill="none" stroke-linecap="round"/>'
     s += f'<path d="M150 141 Q146 156 149 159 Q152 160 156 157" stroke="{out}" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
     if beard:
         s += beard
@@ -222,9 +243,13 @@ def o_chakra(x, y, s=1):
     flames = "".join(f'<path d="M{20*math.cos(a):.1f} {20*math.sin(a):.1f} L{26*math.cos(a+0.12):.1f} {26*math.sin(a+0.12):.1f} L{20*math.cos(a+0.24):.1f} {20*math.sin(a+0.24):.1f}Z" fill="#f26a1b"/>' for a in [k*math.pi/8 for k in range(16)])
     return f'<g transform="translate({x} {y}) scale({s})">{flames}<circle r="19" fill="{GOLD}" stroke="#b9861f" stroke-width="2"/><circle r="15" fill="#ffd56b"/>{spokes}<circle r="4" fill="{RED}"/></g>'
 
-def o_gada(x, y, s=1):
-    return (f'<g transform="translate({x} {y}) scale({s})"><path d="M0 34 V-14" stroke="#9c6d14" stroke-width="5" stroke-linecap="round"/>'
-            f'<circle cy="-22" r="14" fill="{GOLD}" stroke="#9c6d14" stroke-width="2"/><path d="M-12 -22 H12 M0 -34 V-10 M-8 -31 L8 -13 M8 -31 L-8 -13" stroke="#b9861f" stroke-width="1.5"/><circle cy="-38" r="3" fill="{GOLD}"/></g>')
+def o_gada(x, y, s=1, rot=0):
+    return (f'<g transform="translate({x} {y}) scale({s}) rotate({rot})"><path d="M0 40 V-12" stroke="#7a4a1c" stroke-width="6" stroke-linecap="round"/>'
+            f'<rect x="-6" y="30" width="12" height="6" rx="2" fill="{GOLD}"/>'
+            f'<path d="M0 -50 C16 -48 22 -36 22 -26 C22 -16 14 -8 0 -8 C-14 -8 -22 -16 -22 -26 C-22 -36 -16 -48 0 -50Z" fill="{GOLD}" stroke="#9c6d14" stroke-width="2"/>'
+            f'<path d="M-11 -46 C-16 -36 -16 -18 -10 -10 M0 -50 V-8 M11 -46 C16 -36 16 -18 10 -10" stroke="#b9861f" stroke-width="1.6" fill="none"/>'
+            f'<path d="M-21 -28 Q0 -22 21 -28" stroke="{RED}" stroke-width="2.4" fill="none"/>'
+            f'<path d="M0 -50 l-4 -6 l4 -6 l4 6Z" fill="{GOLD}" stroke="#9c6d14"/><rect x="-5" y="-12" width="10" height="5" rx="2" fill="#9c6d14"/></g>')
 
 def o_lotus(x, y, s=1, col="#e86b92"):
     l = shade(col, 1.45)
@@ -334,7 +359,7 @@ def mountains(y=250, col="#c7d3e0", snow="#ffffff"):
 
 def lotus_seat(y=330):
     pet = []
-    for k in range(-4, 5):
+    for k in range(-3, 4):
         x = 150 + k * 30
         pet.append(f'<path d="M{x} {y+30} C{x-22} {y+20} {x-20} {y-6} {x} {y-22} C{x+20} {y-6} {x+22} {y+20} {x} {y+30}Z" fill="{"#f48fb1" if k % 2 else "#e86b92"}" stroke="#c2185b" stroke-width="1.2"/>')
     return "".join(pet)
@@ -379,26 +404,28 @@ def rudraksha():
     return "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="#7a3b16" stroke="#4a220c" stroke-width="1"/>' for x, y in pts)
 
 def tiger_skin():
-    stripes = "".join(f'<path d="M{100+k*16} {300+(k%2)*8} q8 -6 14 2" stroke="#3b2414" stroke-width="3" fill="none"/>' for k in range(9))
-    return f'<path d="M58 362 C64 316 90 296 150 292 C210 296 236 316 242 362Z" fill="#e98a2a" stroke="#a85a14" stroke-width="1.5"/>{stripes}'
+    stripes = "".join(f'<path d="M{100+k*16} {340+(k%2)*8} q8 -6 14 2" stroke="#3b2414" stroke-width="3" fill="none"/>' for k in range(7))
+    return f'<path d="M84 362 C88 340 110 328 150 326 C190 328 212 340 216 362Z" fill="#e98a2a" stroke="#a85a14" stroke-width="1.5"/>{stripes}'
 
 # ---------------------------------------------------------------- standard arm poses (shoulder, elbow, hand)
-L_LAP = [(102, 252), (82, 314), (118, 306)]
-R_LAP = [(198, 252), (218, 314), (182, 306)]
-R_RAISE = [(198, 252), (226, 308), (216, 262)]
-L_RAISE = [(102, 252), (74, 308), (84, 262)]
-L_BACK = [(112, 250), (70, 254), (60, 200)]
-R_BACK = [(188, 250), (230, 254), (240, 200)]
+SL, SR = (76, 266), (224, 266)
+L_LAP = [SL, (68, 328), (114, 334)]
+R_LAP = [SR, (232, 328), (186, 334)]
+R_RAISE = [SR, (236, 326), (210, 286)]
+L_RAISE = [SL, (64, 326), (90, 286)]
+L_BACK = [(98, 260), (50, 266), (56, 206)]
+R_BACK = [(202, 260), (250, 266), (244, 206)]
 
 def portrait(uid, *, outer, inner, glow, skin, female=False, back="", behind_head="", arms_back=(), body="", front="", head_top="", over="", bottom="",
              head=None, hair_col="#1d1410", hair_female_back=False, earrings=True, face_kw=None, forehead="", arms_front=(), objects_back="", objects_front=""):
     """Assemble a portrait. arms_* are lists of (points, hand_kind) where hand_kind is 'fist' or 'palm'."""
     s = [frame_open(uid, outer, inner, glow), back, halo(uid, col=glow) if glow else "", behind_head]
+    aw = 16 if female else 19
     for pts, kind in arms_back:
-        s.append(arm(pts, skin)); hx, hy = pts[-1]; s.append(fist(hx, hy, skin) if kind == "fist" else palm(hx, hy, skin))
+        s.append(arm(pts, skin, aw)); hx, hy = pts[-1]; s.append(fist(hx, hy, skin) if kind == "fist" else palm(hx, hy, skin))
     s.append(objects_back)
     s.append(back_hair(hair_col, female=hair_female_back))
-    s.append(neck(skin)); s.append(torso(skin, female)); s.append(body)
+    s.append(neck(skin, female)); s.append(torso(skin, female)); s.append(body)
     if head is not None:
         s.append(head)
     else:
@@ -406,7 +433,7 @@ def portrait(uid, *, outer, inner, glow, skin, female=False, back="", behind_hea
         s.append(face(skin, female=female, **(face_kw or {})))
     s.append(forehead); s.append(head_top)
     for pts, kind in arms_front:
-        s.append(arm(pts, skin)); hx, hy = pts[-1]; s.append(fist(hx, hy, skin) if kind == "fist" else palm(hx, hy, skin))
+        s.append(arm(pts, skin, aw)); hx, hy = pts[-1]; s.append(fist(hx, hy, skin) if kind == "fist" else palm(hx, hy, skin))
     s.append(objects_front); s.append(bottom); s.append(over)
     s.append(frame_close(uid))
     return "".join(s)
@@ -429,25 +456,24 @@ def ganesha():
             f'<path d="M126 124 Q134 120 142 124 M158 124 Q166 120 174 124" stroke="{INK}" stroke-width="2" fill="none" stroke-linecap="round"/>'
             + tilak_shaiva(106).replace("#f4efe6", "#fff3c2"))
     crown = crown_tall(u, y=100, h=62)
-    belly = (f'<ellipse cx="150" cy="330" rx="66" ry="44" fill="{skin}" stroke="{out}" stroke-width="2"/><path d="M146 330 q4 4 8 0" stroke="{out}" stroke-width="2" fill="none"/>'
-             f'<path d="M84 340 Q150 360 216 340 L220 362 L80 362Z" fill="#c8302b"/><path d="M84 342 Q150 362 216 342" stroke="{GOLD}" stroke-width="3" fill="none"/>'
-             '<path d="M100 300 C120 320 180 320 200 300" stroke="#3f8f4f" stroke-width="6" fill="none"/>')
-    body = male_cloth("#f28c28", thread=False) + belly + necklaces(long=False)
+    belly = (f'<ellipse cx="150" cy="328" rx="60" ry="40" fill="{skin}" stroke="{out}" stroke-width="2"/><path d="M146 330 q4 4 8 0" stroke="{out}" stroke-width="2" fill="none"/>'
+             '<path d="M104 302 C124 320 176 320 196 302" stroke="#3f8f4f" stroke-width="6" fill="none"/>')
+    body = male_cloth("#f28c28", thread=False) + belly + dhoti("#c8302b") + necklaces(long=False)
     return portrait(u, outer="#7a1f2b", inner="#f7d58a", glow="#ffb627", skin=skin, back=scatter_flowers(),
-                    arms_back=[(L_BACK, "fist"), (R_BACK, "fist")], objects_back=o_axe(240, 196, 0.9) + o_noose(60, 196, 0.9),
+                    arms_back=[(L_BACK, "fist"), (R_BACK, "fist")], objects_back=o_axe(244, 200, 0.9) + o_noose(56, 202, 0.9),
                     hair_col="#00000000", body=body, head=head, head_top=crown,
-                    arms_front=[([(102, 252), (80, 300), (104, 316)], "fist"), (R_RAISE, "palm")],
-                    objects_front=o_modak(104, 302, 0.9), bottom=mouse(232, 336, 0.8))
+                    arms_front=[([SL, (64, 324), (108, 330)], "fist"), (R_RAISE, "palm")],
+                    objects_front=o_modak(108, 316, 0.9), bottom=mouse(232, 338, 0.8))
 
 def shiva():
     u, skin = "sh", "#a9c9e0"
     body = tiger_skin() + rudraksha() + snake_neck()
     return portrait(u, outer="#1f2850", inner="#33427a", glow="#9fd3f2", skin=skin, back=mountains(260, "#5a6fa8", "#e8f3ff") + stars(),
-                    arms_back=[], objects_back="", hair_col="#3b2a1e", body=body,
-                    face_kw={"iris": "#1b2a3a"}, forehead=tilak_shaiva(112) + '<ellipse cx="150" cy="104" rx="3" ry="6" fill="#c62a24" stroke="#7a1414"/>',
+                    hair_col="#3b2a1e", body=body,
+                    face_kw={"iris": "#1b2a3a", "lips": "#8f4a5a"}, forehead=tilak_shaiva(112) + '<ellipse cx="150" cy="104" rx="3" ry="6" fill="#c62a24" stroke="#7a1414"/>',
                     head_top=jata(u),
-                    arms_front=[([(102, 252), (78, 304), (86, 262)], "fist"), (R_LAP, "palm")],
-                    objects_front=o_trishul(86, 260, 1.0) + o_damaru(97, 214, 0.8))
+                    arms_front=[([SL, (62, 326), (86, 292)], "fist"), (R_LAP, "palm")],
+                    objects_front=o_trishul(86, 290, 1.0) + o_damaru(97, 244, 0.8))
 
 def parvati():
     u, skin = "pa", "#f2c8a4"
@@ -457,26 +483,26 @@ def parvati():
                     forehead=female_hair(sindoor=True) + bindi(),
                     head_top=crown_small(u, 100),
                     arms_front=[(L_RAISE, "fist"), (R_LAP, "palm")],
-                    objects_front=o_lotus(84, 248, 1.0))
+                    objects_front=o_lotus(90, 266, 1.0))
 
 def vishnu():
     u, skin = "vi", "#3f63a8"
-    body = male_cloth("#ffcf3f") + necklaces(long=True, garland=["#ff7a3d", "#ffd23f", "#e86b92", "#ffffff"])
+    body = male_cloth("#ffcf3f", waist="#ffcf3f") + necklaces(long=True, garland=["#ff7a3d", "#ffd23f", "#e86b92", "#ffffff"])
     return portrait(u, outer="#0b4f5c", inner="#fbeccd", glow="", skin=skin, behind_head=shesha(u),
-                    arms_back=[(L_BACK, "fist"), (R_BACK, "fist")], objects_back=o_conch(60, 190, 1.1) + o_chakra(240, 186, 1.0),
-                    body=body, face_kw={"iris": "#120c08"}, forehead=male_hairline() + tilak_v(108),
+                    arms_back=[(L_BACK, "fist"), (R_BACK, "fist")], objects_back=o_conch(56, 194, 1.1) + o_chakra(244, 192, 1.0),
+                    body=body, face_kw={"iris": "#120c08", "lips": "#7a2f45"}, forehead=male_hairline() + tilak_v(108),
                     head_top=crown_tall(u, 106, 70),
-                    arms_front=[(L_LAP, "fist"), (R_RAISE, "palm")],
-                    objects_front=o_gada(118, 296, 0.95) + o_lotus(214, 236, 0.8))
+                    arms_front=[([SL, (60, 326), (94, 320)], "fist"), (R_RAISE, "palm")],
+                    objects_front=o_gada(94, 302, 0.85) + o_lotus(232, 286, 0.75))
 
 def lakshmi():
     u, skin = "la", "#f3c9a0"
     body = female_cloth("#c8102e", "#c8102e", border="#ffcf3f") + necklaces(long=True)
     return portrait(u, outer="#7a1f2b", inner="#fde3e8", glow="#ffcf6b", skin=skin, female=True, hair_female_back=True,
-                    arms_back=[(L_BACK, "fist"), (R_BACK, "fist")], objects_back=o_lotus(60, 190, 1.1) + o_lotus(240, 190, 1.1),
+                    arms_back=[(L_BACK, "fist"), (R_BACK, "fist")], objects_back=o_lotus(56, 194, 1.1) + o_lotus(244, 194, 1.1),
                     body=body, forehead=female_hair(sindoor=True) + bindi(), head_top=crown_small(u, 100),
                     arms_front=[(L_LAP, "fist"), (R_RAISE, "palm")],
-                    objects_front=o_coins(216, 262), bottom=lotus_seat(336))
+                    objects_front=o_coins(210, 290), bottom=lotus_seat(338))
 
 def brahma():
     u, skin = "br", "#e7a96a"
@@ -488,83 +514,106 @@ def brahma():
                     f'<path d="M122 150 C122 190 136 210 150 214 C164 210 178 190 178 150 C170 172 160 178 150 178 C140 178 130 172 122 150Z" fill="#f4f1ea"/>'
                     f'<path d="M126 141 Q136 133 146 141 Q136 146 126 141Z" fill="#fff" stroke="{INK}" stroke-width="1.6"/><circle cx="137" cy="140" r="3" fill="{INK}"/>'
                     f'{crown_tall(u+str(fl), 106, 56).replace("url(#"+u+str(fl)+"gold)", "url(#"+u+"gold)")}</g></g>')
-    body = male_cloth("#e0552a") + necklaces(long=True)
+    body = male_cloth("#e0552a", waist="#e0552a") + necklaces(long=True)
     return portrait(u, outer="#7a3b16", inner="#fff1d0", glow="#ffcf6b", skin=skin, behind_head="".join(side), hair_col="#e8e4dc",
-                    arms_back=[(L_BACK, "fist"), (R_BACK, "fist")], objects_back=o_book(58, 196, 1.0) + o_mala(240, 192, 1.0),
+                    arms_back=[(L_BACK, "fist"), (R_BACK, "fist")], objects_back=o_book(56, 196, 1.0) + o_mala(244, 190, 1.0),
                     body=body, face_kw={"beard": beard}, forehead=male_hairline("#d9d2c5") + tilak_v(108),
                     head_top=crown_tall(u, 106, 62),
                     arms_front=[(L_LAP, "fist"), (R_RAISE, "palm")],
-                    objects_front=o_kalash(118, 300, 0.85), bottom=swan(236, 332, 0.7) + lotus_seat(344))
+                    objects_front=o_kalash(116, 316, 0.85), bottom=swan(240, 334, 0.7) + lotus_seat(346))
 
 def saraswati():
     u, skin = "sa", "#f6d6b8"
-    veena = ('<g transform="rotate(-32 150 290)"><rect x="40" y="284" width="220" height="10" rx="5" fill="#8a4a1c" stroke="#5a2e10"/>'
-             '<circle cx="60" cy="300" r="24" fill="#c98e45" stroke="#7a4a1c" stroke-width="2"/><circle cx="236" cy="300" r="18" fill="#c98e45" stroke="#7a4a1c" stroke-width="2"/>'
-             '<path d="M60 286 H250 M60 289 H250" stroke="#f4efe6" stroke-width=".9"/>' + "".join(f'<rect x="{96+k*16}" y="281" width="3" height="16" fill="{GOLD}"/>' for k in range(8)) +
-             '<path d="M250 284 C262 280 268 270 262 262" stroke="#8a4a1c" stroke-width="5" fill="none"/></g>')
+    veena = ('<g transform="rotate(-30 150 300)"><rect x="44" y="294" width="212" height="10" rx="5" fill="#8a4a1c" stroke="#5a2e10"/>'
+             '<circle cx="64" cy="310" r="24" fill="#c98e45" stroke="#7a4a1c" stroke-width="2"/><circle cx="234" cy="310" r="17" fill="#c98e45" stroke="#7a4a1c" stroke-width="2"/>'
+             '<path d="M64 296 H248 M64 299 H248" stroke="#f4efe6" stroke-width=".9"/>' + "".join(f'<rect x="{98+k*16}" y="291" width="3" height="16" fill="{GOLD}"/>' for k in range(8)) +
+             '<path d="M248 294 C260 290 266 280 260 272" stroke="#8a4a1c" stroke-width="5" fill="none"/></g>')
     body = female_cloth("#f2efe6", "#fbfbf7", border="#e0a92b") + necklaces(long=True)
     return portrait(u, outer="#1f5f8f", inner="#d9eef7", glow="#fff3c4", skin=skin, female=True, hair_female_back=True,
-                    back=lotus_seat(348),
-                    arms_back=[(L_BACK, "fist"), (R_BACK, "fist")], objects_back=o_book(58, 196, 1.0) + o_mala(240, 192, 1.0),
+                    back=lotus_seat(350),
+                    arms_back=[(L_BACK, "fist"), (R_BACK, "fist")], objects_back=o_book(56, 196, 1.0) + o_mala(244, 190, 1.0),
                     body=body, forehead=female_hair() + bindi(), head_top=crown_small(u, 100),
-                    arms_front=[([(102, 252), (86, 312), (126, 316)], "fist"), ([(198, 252), (214, 296), (196, 268)], "fist")],
-                    objects_front=veena, bottom=swan(238, 334, 0.8))
+                    arms_front=[([SL, (66, 326), (122, 334)], "fist"), ([SR, (236, 320), (200, 290)], "fist")],
+                    objects_front=veena, bottom=swan(244, 338, 0.7))
 
 def rama():
-    u, skin = "ra", "#3e6e93"
-    quiver = '<path d="M196 178 L232 128 L242 136 L208 186Z" fill="#8a4a1c" stroke="#5a2e10" stroke-width="1.5"/>' + "".join(f'<path d="M{226+k*5} {124+k*3} l6 -14" stroke="#d9381e" stroke-width="2.4"/>' for k in range(3))
-    body = male_cloth("#ffcf3f") + necklaces(long=True, garland=["#ffd23f", "#ffffff", "#ff7a3d"])
+    """Rama: blue skin, tall crown, curly shoulder-length hair, yellow clothes, the great bow and an arrow, quiver on his back."""
+    u, skin = "ra", "#3d6f9e"
+    quiver = ('<g transform="translate(92 214) rotate(-24)"><rect x="-10" y="-46" width="20" height="92" rx="5" fill="#8a4a1c" stroke="#5a2e10" stroke-width="1.5"/>'
+              f'<rect x="-11" y="-40" width="22" height="5" fill="{GOLD}"/><rect x="-11" y="30" width="22" height="5" fill="{GOLD}"/>'
+              + "".join(f'<path d="M{dx} -46 V-62" stroke="#7a3b16" stroke-width="2.4"/><path d="M{dx} -62 l-4 -8 M{dx} -62 l4 -8 M{dx} -56 l-4 -8 M{dx} -56 l4 -8" stroke="#d9381e" stroke-width="2.2"/>' for dx in (-5, 0, 5)) + '</g>')
+    bow = ('<g transform="translate(212 262) scale(-1.06 1.06)"><path d="M0 -100 C-34 -52 -34 52 0 100" stroke="#7a3b16" stroke-width="6" fill="none" stroke-linecap="round"/>'
+           f'<path d="M0 -100 V100" stroke="#f4efe6" stroke-width="1.4"/><circle cy="-100" r="3.5" fill="{GOLD}"/><circle cy="100" r="3.5" fill="{GOLD}"/>'
+           f'<path d="M-6 -88 C-18 -60 -22 -30 -24 -10" stroke="{GOLD}" stroke-width="2" fill="none"/><rect x="-30" y="-9" width="10" height="18" rx="3" fill="{GOLD}"/></g>')
+    body = male_cloth("#ffcf3f", waist="#ffcf3f") + necklaces(long=True, garland=["#ffd23f", "#ffffff", "#ff7a3d"])
     return portrait(u, outer="#b4561d", inner="#ffe3b0", glow="#ffcf6b", skin=skin, behind_head=quiver,
-                    body=body, face_kw={"iris": "#120c08"}, forehead=male_hairline() + tilak_v(108),
+                    body=body, face_kw={"iris": "#120c08", "lips": "#7a2f45"}, forehead=male_hairline() + tilak_v(108),
                     head_top=crown_tall(u, 106, 66),
-                    arms_front=[(L_RAISE, "fist"), (R_LAP, "fist")],
-                    objects_front=o_bow(84, 262, 1.0) + o_arrow(184, 300, 0.9, -75))
+                    arms_front=[(L_RAISE, "palm"), ([SR, (244, 318), (236, 266)], "fist")],
+                    over=bow + fist(236, 266, skin))
 
 def sita():
-    u, skin = "si", "#f2c49c"
-    veil = ('<path d="M100 262 C92 170 104 84 150 76 C196 84 208 170 200 262 L186 262 C188 176 178 110 150 104 C122 110 112 176 114 262Z" fill="#e0552a" stroke="#9a2e12" stroke-width="1.5"/>'
-            '<path d="M112 262 C110 176 120 108 150 102 C180 108 190 176 188 262" stroke="#ffcf3f" stroke-width="4" fill="none"/>')
-    body = female_cloth("#c8102e", "#e0552a", border="#ffcf3f") + necklaces(long=True)
+    """Sita: queen of Ayodhya in a red sari with the pallu over her head, a small crown, nose ring, holding the wedding garland."""
+    u, skin = "si", "#f3c9a2"
+    veil = ('<path d="M94 270 C84 168 100 74 150 66 C200 74 216 168 206 270 Z" fill="#c8102e" stroke="#8a0d20" stroke-width="1.5"/>'
+            '<path d="M98 268 C90 172 104 80 150 72 C196 80 210 172 202 268" stroke="#ffcf3f" stroke-width="5" fill="none"/>'
+            + "".join(f'<circle cx="{x}" cy="{y}" r="2.2" fill="#ffcf3f"/>' for x, y in [(104, 120), (100, 170), (100, 220), (196, 120), (200, 170), (200, 220), (126, 86), (174, 86)]))
+    nath = '<circle cx="158" cy="158" r="7" fill="none" stroke="#f2c14e" stroke-width="2"/><circle cx="161" cy="164" r="2" fill="#fff"/><path d="M165 154 Q178 150 184 160" stroke="#f2c14e" stroke-width="1.2" fill="none"/>'
+    pts = quad_pts((112, 300), (150, 384), (188, 300), 13)
+    varmala = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6.5" fill="{c}"/><circle cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="{shade(c,0.75)}"/>'
+                      for (x, y), c in zip(pts, ["#e63946", "#fffaf0", "#ffd23f"] * 5))
+    body = female_cloth("#f0a830", "#c8102e", border="#ffcf3f") + necklaces(long=True)
     leaves = "".join(f'<ellipse cx="{x}" cy="{y}" rx="12" ry="5" transform="rotate({r} {x} {y})" fill="#3f7d3a"/>' for x, y, r in [(46, 110, 30), (60, 96, -20), (254, 110, -30), (240, 96, 20), (40, 170, 60), (260, 170, -60)])
-    blossoms = "".join(o_flower(x, y, 0.7, "#e63946") for x, y in [(52, 124), (248, 124), (48, 186), (252, 186)])
+    blossoms = "".join(o_flower(x, y, 0.7, "#f26a1b") for x, y in [(52, 124), (248, 124), (48, 186), (252, 186)])
     return portrait(u, outer="#7a1f2b", inner="#fff0d8", glow="#ffcf6b", skin=skin, female=True, hair_female_back=True,
-                    back=leaves + blossoms, body=body,
-                    forehead=female_hair(sindoor=True) + bindi() + veil.replace('<path d="M112', '<path d="M112', 1),
-                    head_top="",
-                    arms_front=[(L_LAP, "fist"), (R_LAP, "fist")],
-                    objects_front=o_lotus(150, 304, 1.1, "#f48fb1"))
+                    back=leaves + blossoms, behind_head=veil, body=body,
+                    forehead=female_hair(sindoor=True) + bindi() + nath,
+                    head_top=crown_small(u, 100),
+                    arms_front=[([SL, (70, 330), (112, 300)], "fist"), ([SR, (230, 330), (188, 300)], "fist")],
+                    objects_front=varmala + fist(112, 300, skin) + fist(188, 300, skin))
 
 def hanuman():
-    u, skin = "ha", "#e98a3c"
-    out = shade(skin, 0.68)
-    head = (ears(skin) + f'<path d="{FACE}" fill="{skin}" stroke="{out}" stroke-width="2"/>'
-            f'<path d="M126 150 C120 170 132 190 150 192 C168 190 180 170 174 150 C166 158 158 160 150 160 C142 160 134 158 126 150Z" fill="#f7cf9a" stroke="{out}" stroke-width="1.5"/>'
-            f'<ellipse cx="137" cy="136" rx="7" ry="6" fill="#fffdf7" stroke="{INK}" stroke-width="1.6"/><circle cx="138" cy="136" r="3.4" fill="{INK}"/>'
-            f'<ellipse cx="163" cy="136" rx="7" ry="6" fill="#fffdf7" stroke="{INK}" stroke-width="1.6"/><circle cx="162" cy="136" r="3.4" fill="{INK}"/>'
-            f'<path d="M126 126 Q137 118 147 125 M153 125 Q163 118 174 126" stroke="#7a3b16" stroke-width="3" fill="none" stroke-linecap="round"/>'
-            f'<ellipse cx="146" cy="160" rx="2.4" ry="1.6" fill="{out}"/><ellipse cx="154" cy="160" rx="2.4" ry="1.6" fill="{out}"/>'
-            f'<path d="M138 174 Q150 182 162 174" stroke="#7a2c0c" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
-            f'<path d="M120 170 C112 178 116 188 124 186 M180 170 C188 178 184 188 176 186" stroke="{out}" stroke-width="2" fill="none"/>'
-            f'<path d="M146 108 V120 M154 108 V120" stroke="#d9381e" stroke-width="3" stroke-linecap="round"/>')
-    body = male_cloth("#d9381e") + necklaces(long=True, garland=["#ff7a3d", "#ffd23f"])
-    clouds = "".join(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="12" fill="#ffffff" opacity=".75"/>' for x, y, rx in [(60, 80, 26), (80, 70, 20), (238, 90, 28), (220, 80, 18), (50, 250, 24), (250, 240, 22)])
-    return portrait(u, outer="#1f5f8f", inner="#bfe3f7", glow="#ffb627", skin=skin, back=clouds,
-                    hair_col="#00000000", body=body, head=head, head_top=crown_tall(u, 104, 60),
-                    arms_front=[([(102, 252), (74, 296), (92, 250)], "fist"), (R_LAP, "fist")],
-                    objects_front=o_gada(94, 246, 1.2) + o_mountain(190, 286, 0.9))
+    """Hanuman: a monkey face with the big puffed jaw his name means, orange skin, crown, mace on his shoulder, the mountain held high, and a tail."""
+    u, skin = "ha", "#e8742a"
+    out = shade(skin, 0.66)
+    muzzle = "#f7c08a"
+    head = (f'<ellipse cx="110" cy="140" rx="11" ry="14" fill="{skin}" stroke="{out}" stroke-width="2"/><ellipse cx="111" cy="141" rx="6" ry="8" fill="{muzzle}"/>'
+            f'<ellipse cx="190" cy="140" rx="11" ry="14" fill="{skin}" stroke="{out}" stroke-width="2"/><ellipse cx="189" cy="141" rx="6" ry="8" fill="{muzzle}"/>'
+            f'<circle cx="108" cy="160" r="6" fill="none" stroke="{GOLD}" stroke-width="3"/><circle cx="192" cy="160" r="6" fill="none" stroke="{GOLD}" stroke-width="3"/>'
+            f'<path d="M116 134 C114 104 132 94 150 94 C168 94 186 104 184 134 C184 148 180 156 174 162 L126 162 C120 156 116 148 116 134Z" fill="{skin}" stroke="{out}" stroke-width="2"/>'
+            f'<path d="M124 146 C122 128 136 122 150 130 C164 122 178 128 176 146 C172 156 160 158 150 156 C140 158 128 156 124 146Z" fill="{muzzle}"/>'
+            f'<path d="M112 160 C104 180 118 206 150 208 C182 206 196 180 188 160 C178 150 164 150 150 154 C136 150 122 150 112 160Z" fill="{muzzle}" stroke="{out}" stroke-width="2"/>'
+            f'<path d="M122 120 Q136 110 148 120 M152 120 Q164 110 178 120" stroke="#7a3b16" stroke-width="4" fill="none" stroke-linecap="round"/>'
+            f'<circle cx="137" cy="138" r="7" fill="#fffdf7" stroke="{INK}" stroke-width="1.6"/><circle cx="138" cy="138" r="3.8" fill="{INK}"/><circle cx="139" cy="137" r="1.1" fill="#fff"/>'
+            f'<circle cx="163" cy="138" r="7" fill="#fffdf7" stroke="{INK}" stroke-width="1.6"/><circle cx="162" cy="138" r="3.8" fill="{INK}"/><circle cx="163" cy="137" r="1.1" fill="#fff"/>'
+            f'<path d="M150 146 V158" stroke="{out}" stroke-width="1.6"/><ellipse cx="145" cy="162" rx="3" ry="2" fill="{out}"/><ellipse cx="155" cy="162" rx="3" ry="2" fill="{out}"/>'
+            f'<path d="M126 182 Q150 196 174 182" stroke="#7a2c0c" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+            f'<path d="M132 184 Q150 192 168 184 Q150 188 132 184Z" fill="#fffaf0"/>'
+            f'<path d="M118 172 Q122 180 128 182 M182 172 Q178 180 172 182" stroke="{out}" stroke-width="1.6" fill="none"/>'
+            f'<path d="M150 104 V122" stroke="#d9381e" stroke-width="5" stroke-linecap="round"/>')
+    tail = ('<path d="M100 362 C56 352 36 300 46 252 C54 214 34 186 46 158 C56 136 82 140 76 160 C72 172 60 168 62 160" '
+            f'stroke="{out}" stroke-width="15" fill="none" stroke-linecap="round"/>'
+            '<path d="M100 362 C56 352 36 300 46 252 C54 214 34 186 46 158 C56 136 82 140 76 160 C72 172 60 168 62 160" '
+            f'stroke="{skin}" stroke-width="10" fill="none" stroke-linecap="round"/>')
+    body = male_cloth("#d9381e", sash=False, waist="#d9381e") + necklaces(long=True, garland=["#ff7a3d", "#ffd23f"])
+    clouds = "".join(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="12" fill="#ffffff" opacity=".75"/>' for x, y, rx in [(70, 84, 26), (92, 74, 20), (238, 252, 26), (256, 244, 18), (214, 92, 22)])
+    return portrait(u, outer="#1f5f8f", inner="#bfe3f7", glow="#ffb627", skin=skin, back=clouds + tail,
+                    hair_col="#00000000", body=body, head=head, head_top=crown_tall(u, 102, 58),
+                    arms_front=[([SL, (64, 326), (102, 306)], "fist"), ([SR, (258, 244), (238, 204)], "fist")],
+                    objects_front=o_gada(92, 287, 1.1, -28) + fist(102, 306, skin) + o_mountain(238, 180, 0.85))
 
 def krishna():
     u, skin = "kr", "#2f4f8f"
     flute = (f'<g><rect x="110" y="164" width="140" height="7" rx="3.5" fill="#c98e45" stroke="#7a4a1c" stroke-width="1.2"/>'
              + "".join(f'<circle cx="{170+k*12}" cy="167.5" r="1.6" fill="#5a2e10"/>' for k in range(6)) +
              f'<path d="M110 164 v7 M246 164 v7" stroke="{RED}" stroke-width="3"/><path d="M246 170 c4 10 -2 16 -6 20" stroke="{RED}" stroke-width="2" fill="none"/></g>')
-    body = male_cloth("#ffcf3f") + necklaces(long=True, garland=["#ffd23f", "#ff7a3d", "#ffffff", "#e86b92"])
-    cows = '<g opacity=".9">' + "".join(f'<g transform="translate({x} 318)"><ellipse cx="0" cy="0" rx="22" ry="12" fill="#f4efe6" stroke="#9b8f86"/><circle cx="-22" cy="-8" r="8" fill="#f4efe6" stroke="#9b8f86"/><path d="M-26 -16 l-4 -6 M-18 -16 l2 -6" stroke="#9b8f86" stroke-width="2"/><path d="M-12 10 v10 M12 10 v10" stroke="#9b8f86" stroke-width="3"/></g>' for x in (56, 262)) + '</g>'
+    body = male_cloth("#ffcf3f", waist="#ffcf3f") + necklaces(long=True, garland=["#ffd23f", "#ff7a3d", "#ffffff", "#e86b92"])
+    cows = '<g opacity=".9">' + "".join(f'<g transform="translate({x} 318)"><ellipse cx="0" cy="0" rx="22" ry="12" fill="#f4efe6" stroke="#9b8f86"/><circle cx="-22" cy="-8" r="8" fill="#f4efe6" stroke="#9b8f86"/><path d="M-26 -16 l-4 -6 M-18 -16 l2 -6" stroke="#9b8f86" stroke-width="2"/><path d="M-12 10 v10 M12 10 v10" stroke="#9b8f86" stroke-width="3"/></g>' for x in (44, 270)) + '</g>'
     return portrait(u, outer="#1f5f3a", inner="#dcefd0", glow="#ffd56b", skin=skin, back=cows + stars("#ffffff"),
-                    body=body, face_kw={"iris": "#120c08"}, forehead=male_hairline() + tilak_v(108),
+                    body=body, face_kw={"iris": "#120c08", "lips": "#7a2f45"}, forehead=male_hairline() + tilak_v(108),
                     head_top=crown_small(u, 104) + peacock_feather(168, 62, 28),
-                    arms_front=[([(102, 252), (96, 210), (172, 172)], "fist"), ([(198, 252), (234, 222), (218, 172)], "fist")],
-                    over=flute + fist(172, 172, skin) + fist(218, 172, skin))
+                    arms_front=[([SL, (64, 226), (170, 174)], "fist"), ([SR, (252, 226), (220, 174)], "fist")],
+                    over=flute + fist(170, 174, skin) + fist(220, 174, skin))
 
 def radha():
     u, skin = "rd", "#f4cda8"
@@ -577,36 +626,37 @@ def radha():
                     back=scatter_flowers(("#e86b92", "#ffd23f", "#ffffff")), body=body,
                     forehead=female_hair() + bindi() + odhni + nath,
                     arms_front=[(L_LAP, "fist"), (R_RAISE, "fist")],
-                    objects_front=o_lotus(212, 248, 0.9, "#e86b92") + o_flower(118, 300, 1.1, "#ff7a3d"))
+                    objects_front=o_lotus(210, 270, 0.9, "#e86b92") + o_flower(116, 322, 1.1, "#ff7a3d"))
 
 def durga():
     u, skin = "du", "#f0bf8e"
-    extra = [([(110, 252), (58, 262), (40, 236)], "fist"), ([(110, 252), (66, 236), (52, 176)], "fist"), ([(112, 250), (84, 210), (86, 150)], "fist"),
-             ([(190, 252), (242, 262), (260, 236)], "fist"), ([(190, 252), (234, 236), (248, 176)], "fist"), ([(188, 250), (216, 210), (214, 150)], "fist")]
-    objs = (o_trishul(52, 176, 0.75) + o_chakra(86, 146, 0.8) + o_sword(40, 236, 0.75, -40) + o_conch(214, 146, 0.95)
-            + o_bow(248, 176, 0.55) + o_bell(260, 236, 1.0))
+    extra = [([(100, 262), (46, 284), (40, 252)], "fist"), ([(100, 258), (46, 238), (52, 190)], "fist"), ([(104, 252), (76, 214), (86, 160)], "fist"),
+             ([(200, 262), (254, 284), (260, 252)], "fist"), ([(200, 258), (254, 238), (248, 190)], "fist"), ([(196, 252), (224, 214), (214, 160)], "fist")]
+    objs = (o_trishul(52, 188, 0.72) + o_chakra(86, 150, 0.8) + o_sword(40, 252, 0.72, -40) + o_conch(214, 150, 0.95)
+            + o_bow(248, 190, 0.55) + o_bell(258, 250, 0.95))
     body = female_cloth("#d22b2b", "#d22b2b", border="#ffd23f") + necklaces(long=True, garland=["#ffd23f", "#ff7a3d"])
     return portrait(u, outer="#8a1515", inner="#ffe0c2", glow="#ffb627", skin=skin, female=True, hair_female_back=True,
                     arms_back=extra, objects_back=objs, body=body,
                     forehead=female_hair(sindoor=True) + bindi() + '<ellipse cx="150" cy="116" rx="2.4" ry="5" fill="#c62a24"/>',
                     head_top=crown_tall(u, 102, 66),
                     arms_front=[(L_LAP, "fist"), (R_RAISE, "palm")],
-                    objects_front=o_lotus(118, 296, 0.8, "#f48fb1"), bottom=lion(238, 330, 0.75))
+                    objects_front=o_lotus(116, 320, 0.8, "#f48fb1"), bottom=lion(240, 330, 0.72))
 
 def kali():
     u, skin = "ka", "#2a3a66"
     wild = "M150 70 " + " ".join(f"L{150 + 96*math.cos(a):.0f} {140 + 104*math.sin(a):.0f} L{150 + 70*math.cos(a+0.14):.0f} {140 + 78*math.sin(a+0.14):.0f}" for a in [math.pi + k*math.pi/9 for k in range(-1, 11)]) + " Z"
     tongue = '<path d="M144 168 Q150 166 156 168 L156 184 Q150 194 144 184Z" fill="#d6283a" stroke="#8a1020" stroke-width="1.2"/>'
-    body = '<path d="M58 362 C64 320 96 300 150 298 C204 300 236 320 242 362Z" fill="#c8102e"/><path d="M64 346 Q150 330 236 346" stroke="#ffd23f" stroke-width="3" fill="none"/>' + necklaces(long=True, garland=["#ffffff", "#e63946"])
+    body = ('<path d="M86 362 C90 342 112 330 150 328 C188 330 210 342 214 362Z" fill="#c8102e"/><path d="M90 348 Q150 334 210 348" stroke="#ffd23f" stroke-width="3" fill="none"/>'
+            + necklaces(long=True, garland=["#ffffff", "#e63946"]))
     return portrait(u, outer="#4a0d14", inner="#f7b2a0", glow="#ff7a3d", skin=skin, female=True,
                     behind_head=f'<path d="{wild}" fill="#0e0b14"/>',
-                    arms_back=[(L_BACK, "fist"), (R_BACK, "palm")], objects_back=o_sword(60, 196, 0.9, -20),
+                    arms_back=[(L_BACK, "fist"), (R_BACK, "palm")], objects_back=o_sword(56, 200, 0.9, -20),
                     hair_col="#0e0b14", hair_female_back=True, body=body,
                     face_kw={"eye_col": "#0e0b14", "iris": "#b3122a", "lips": "#8a1020", "blush": False},
                     forehead=female_hair("#0e0b14") + '<ellipse cx="150" cy="116" rx="3" ry="7" fill="#d6283a" stroke="#fff" stroke-width="1"/>' + '<path d="M162 96 A10 10 0 1 0 166 112 A8 8 0 1 1 162 96Z" fill="#fffbe0"/>',
                     head_top=tongue,
                     arms_front=[(L_LAP, "palm"), (R_LAP, "fist")],
-                    objects_front=o_flower(182, 306, 1.0, "#ff7a3d"))
+                    objects_front=o_flower(186, 322, 1.0, "#ff7a3d"))
 
 def ganga():
     u, skin = "gg", "#f3d0b0"
@@ -614,8 +664,8 @@ def ganga():
     return portrait(u, outer="#0b4f5c", inner="#d6f1f4", glow="#fff3c4", skin=skin, female=True, hair_female_back=True,
                     back=waves(292, "#4aa3d8"), body=body, forehead=female_hair() + bindi("#1f8f8a") + crown_small(u, 100),
                     arms_front=[(L_LAP, "fist"), (R_RAISE, "fist")],
-                    objects_front=o_kalash(120, 290, 1.0) + o_lotus(214, 248, 0.9, "#f48fb1"),
-                    bottom=makara(150, 336, 0.9))
+                    objects_front=o_kalash(116, 316, 1.0) + o_lotus(210, 270, 0.9, "#f48fb1"),
+                    bottom=makara(150, 338, 0.9))
 
 PORTRAITS = {"ganesha": ganesha, "shiva": shiva, "parvati": parvati, "vishnu": vishnu, "lakshmi": lakshmi, "brahma": brahma,
              "saraswati": saraswati, "rama": rama, "sita": sita, "hanuman": hanuman, "krishna": krishna, "radha": radha,
