@@ -106,7 +106,7 @@ add(slug="mahabharata", title="The Mahabharata", dev="महाभारत", sh
     source="Mahabharata of Vyasa")
 
 add(slug="prahlad-holika", title="Prahlad and Holika", dev="प्रह्लाद", short="A brave boy, a jealous king and the bonfire of Holi.", age="6+",
-    img="narasimha", cap="Narasimha, the half-man, half-lion form of Vishnu.",
+    img="holika", cap="A Holika Dahan bonfire on the night before Holi.",
     body=P("There was once a demon king called <b>Hiranyakashipu</b>. He prayed for years until Brahma gave him a special blessing: he could not be killed by a human or an animal, by day or by night, inside or outside, on the earth or in the sky, by any weapon. Hiranyakashipu thought he could never be defeated. He ordered everyone to worship him instead of the gods.",
            "But his own son, little <b>Prahlad</b>, loved Lord Vishnu with all his heart. Every day he sang Vishnu's name. His father begged, scolded and threatened him, but Prahlad calmly said, “Vishnu is everywhere, Father. I cannot stop loving him.”",
            "The furious king tried to harm Prahlad in many ways, but each time the boy was protected. Then Hiranyakashipu turned to his sister <b>Holika</b>, who had a magic shawl that stopped fire from burning her. “Sit in a bonfire with Prahlad on your lap,” he said. “You will be safe, and he will burn.”",
@@ -132,7 +132,7 @@ add(slug="durga-mahishasura", title="Durga and the buffalo demon", dev="मह�
     source="Devi Mahatmya (Markandeya Purana)")
 
 add(slug="ganesha-birth", title="How Ganesha got his elephant head", dev="गणेश", short="A loyal guard at the door, an angry father and a brand-new head.", age="6+",
-    img="kailash", cap="Shiva and Parvati with their children on Mount Kailash.",
+    img="parvati", cap="Parvati with baby Ganesha, painted by Abanindranath Tagore.",
     body=P("One day on Mount Kailash, the goddess <b>Parvati</b> wanted to have a bath in peace, but there was no one to guard the door. So she took some turmeric paste, shaped it into a boy, and breathed life into him. “You are my son,” she said. “Guard this door and don't let anyone in.”",
            "The boy stood at the door, proud and serious. Soon a tall figure with matted hair and a trident came striding up. It was <b>Shiva</b>, Parvati's husband, returning home after a long time away. He had never seen the boy before.",
            "“Stop!” said the boy. “My mother says no one may enter.” “This is my home,” said Shiva. “Let me pass.” The boy would not move. Shiva's helpers tried to push past, and the boy fought them all off. At last, in a flash of anger, Shiva struck the boy with his trident, and the boy fell.",

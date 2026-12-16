@@ -104,7 +104,7 @@ FESTIVALS = [
   "The festival of spring and of <a href=\"{root}gods/#saraswati\">Saraswati</a>, goddess of learning. Yellow mustard flowers bloom across North India's fields.",
   "People wear yellow, cook yellow sweet rice, and place books, pens and instruments before Saraswati for her blessing. Many small children write their very first letters on this day.",
   "Wear something yellow and put your schoolbooks beside Saraswati's picture for a blessing.", [("Vidyarambh", "{root}samskaras/#vidyarambha")]),
- ("shivaratri", "Maha Shivaratri", "महाशिवरात्रि", "Phalgun, dark fourteenth day", "Saturday 6 March (some calendars: 5 March)", "f_shivaratri", "Devotees gather at a Shiva temple on Maha Shivaratri.",
+ ("shivaratri", "Maha Shivaratri", "महाशिवरात्रि", "Phalgun, dark fourteenth day", "Saturday 6 March (some calendars: 5 March)", "shivaparvati", "Shiva and Parvati. Many people celebrate their marriage on Maha Shivaratri.",
   "The great night of <a href=\"{root}gods/#shiva\">Shiva</a>. Many celebrate it as the night of his marriage to Parvati.",
   "Devotees fast, visit Shiva temples, pour water and milk over the lingam, offer bel leaves, and stay awake through the night chanting <i>Om Namah Shivaya</i>.",
   "Learn the mantra Om Namah Shivaya and join one of the night-time aartis.", [("Parvati's devotion", "{root}stories/parvati-shiva/")]),
