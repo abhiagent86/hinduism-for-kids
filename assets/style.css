@@ -190,3 +190,6 @@ table.plain tr:last-child td{border-bottom:0}
 .note{font-size:.88rem;color:var(--ink-soft)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{.site-nav,.site-foot,.toran{display:none}.hero{background:none;color:var(--ink)}.hero h1{color:var(--maroon)}details.deeper{border:1px solid #999}details.deeper>.body{display:block}}
+/* If a picture can't load, let the text use the full width. */
+.deity .top:has(> figure[hidden]),.fest-top:has(> figure[hidden]),.place-top:has(> figure[hidden]){grid-template-columns:1fr!important}
+.float-fig:has(> figure[hidden]){display:none}

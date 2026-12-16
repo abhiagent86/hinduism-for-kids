@@ -282,7 +282,7 @@ def library():
     for s in STORIES:
         im = s["img"] or "ram7"
         from lib import img_url
-        cards.append(f'''<li><a href="{root}stories/{s["slug"]}/"><img class="thumb" src="{img_url(im, 400)}" alt="" loading="lazy" onerror="this.remove()">
+        cards.append(f'''<li><a href="{root}stories/{s["slug"]}/"><img class="thumb" src="{img_url(im, 400)}" alt="" loading="lazy" onerror="HFKimg(this)">
 <span class="t">{s["title"]}</span><span class="d">{s["short"]}</span><span class="go">Read · ages {s["age"]}</span></a></li>''')
     body = f'''<style>.tiles .thumb{{width:calc(100% + 32px);margin:-16px -16px 8px;height:150px;object-fit:cover;border-radius:16px 16px 0 0;background:#f4e4c4}}</style>
 <p class="intro">Fifteen of the best-loved Hindu stories, retold simply. Each one ends with what it teaches, links to the festival or place it belongs to, and a blue “Go deeper” box for older readers.</p>
