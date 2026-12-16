@@ -67,6 +67,7 @@ IMGS = {
  "f_dussehra": "The Ravana effigy in flames at the Dussehra celebrations, at Subhash Maidan, on the auspicious occasion of Vijay Dashmi, in Delhi on October 22, 2015.jpg",
  "f_diwali": "Diya set in a rangoli.jpg",
  "f_chhath": "SURAJ PRONAM.jpg",
+ "f_holi": "Holi Celebration in Nandgaon, Mathura, Uttar Pradesh.jpg",
 }
 
 # (credit, licence) for each picture, from the Wikimedia Commons file pages.
@@ -135,4 +136,5 @@ CREDITS = {
  "f_dussehra": ("Photo: President's Secretariat (India)", "GODL-India"),
  "f_diwali": ("Photo: siddarth varanasi", "CC BY 2.0"),
  "f_chhath": ("Photo: Susovan Chakraborty", "CC BY-SA 4.0"),
+ "f_holi": ("Photo: KuldeepRawat07", "CC BY-SA 4.0"),
 }
