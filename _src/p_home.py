@@ -67,6 +67,16 @@ def build():
 {"".join(html)}
 {families("<p>This site follows common North Indian traditions, and it explains rather than preaches. Every family does things a little differently. Use it as a starting point for conversations at home, and ask your elders how your family does things.</p>", "A note for families")}
 '''
-    return [page("", "Hinduism for Kids", "Home", body, kicker="For children aged 6 to 15",
+    import art_hero
+    hero = f'''<header class="hero home-hero"><div class="toran" aria-hidden="true"></div>{art_hero.sky()}{art_hero.bank()}
+<div class="hero-in"><div class="hh-text">
+<p class="kicker">For children aged 6 to 15</p>
+<h1>Hinduism <span>for Kids</span></h1>
+<p class="hh-mantra" lang="sa">तमसो मा ज्योतिर्गमय</p>
+<p class="hh-mean"><i>Tamaso mā jyotir gamaya</i> · “Lead me from darkness to light”</p>
+<p class="lede">Step into a world of gods and goddesses, great stories, festivals of light and sacred rivers, and discover how Hindu families live and celebrate.</p>
+<p class="hh-cta"><a class="btn alt" href="#quest">Begin your quest →</a><a class="btn hh-ghost" href="gods/">Meet the gods</a></p>
+</div>{art_hero.mandala()}</div></header>'''
+    return [page("", "Hinduism for Kids", "Home", body, kicker="For children aged 6 to 15", hero=hero,
                  lede="Learn what Hindus believe, meet the gods and goddesses, read the great stories, and discover how Hindu families live and celebrate.",
                  desc="A friendly guide to Hinduism for children aged 6 to 15: beliefs, gods and goddesses, stories, daily life, festivals, sacred places and games.")]

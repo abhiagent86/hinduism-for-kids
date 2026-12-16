@@ -131,7 +131,7 @@ def read_block(path):
             f'<button class="btn alt qd-btn" type="button" aria-pressed="false">✓ I\'ve read this page</button></div>'
             f'<p class="qd-next"></p></section>')
 
-def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=(), emblem=None):
+def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=(), emblem=None, hero=None):
     depth = path.count("/")
     root = "../" * depth
     emb = (emblem or EMBLEMS.get(menu, EMBLEMS["Home"]))()
@@ -155,9 +155,9 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 {nav(root, path, menu)}
-<header class="hero"><div class="toran" aria-hidden="true"></div><div class="hero-in"><div>
+{hero or f'''<header class="hero"><div class="toran" aria-hidden="true"></div><div class="hero-in"><div>
 <p class="kicker">{kicker or esc(menu)}</p><h1>{h1 or esc(title)}</h1><p class="lede">{lede}</p></div>{emb}
-{subnav(root, path, menu)}</div></header>
+{subnav(root, path, menu)}</div></header>'''}
 <main id="main" class="wrap">
 {body.replace("{root}", root).replace("assets/games.css", "assets/games.css?v=" + V)}
 {read_block(path)}

@@ -77,6 +77,57 @@ p{margin:0 0 1em}
 .subnav a[aria-current="page"]{background:var(--marigold);color:var(--maroon-deep);border-color:var(--marigold)}
 @media (max-width:620px){.hero-in{grid-template-columns:1fr}.hero-in .emblem{display:none}}
 
+/* ---------- Home banner: dusk on the Ganga ---------- */
+.home-hero{background:linear-gradient(180deg,#0f0a2e 0%,#241452 34%,#4a1c5c 58%,#8f2f55 76%,#d9603e 90%,#f6a457 100%);min-height:560px;display:flex;flex-direction:column}
+.home-hero .toran{position:relative;z-index:2}
+.hh-sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hh-bank{position:absolute;left:0;bottom:0;width:100%;height:clamp(190px,21vw,270px);z-index:0}
+.home-hero .hero-in{position:relative;z-index:1;flex:1;width:100%;padding:4px 18px clamp(150px,17vw,210px);grid-template-columns:1.15fr .85fr;align-items:center}
+.hh-text{max-width:560px}
+.home-hero .kicker{color:#ffcf6b}
+.home-hero h1{font-size:clamp(2.6rem,7.5vw,4.4rem);line-height:1;margin:0 0 12px;color:#fff;text-shadow:0 0 18px rgba(255,190,90,.55),0 2px 0 rgba(0,0,0,.25)}
+.home-hero h1 span{background:linear-gradient(180deg,#ffe9a3,#ffb627 60%,#f28c28);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,182,39,.45))}
+.hh-mantra{font:1.6rem/1.2 var(--font-sanskrit);color:#ffd56b;margin:0;letter-spacing:.02em;text-shadow:0 0 14px rgba(255,200,90,.6)}
+.hh-mean{margin:2px 0 14px;color:#f3dcff;font-size:.98rem;opacity:.92}
+.home-hero .lede{color:#fbe9ff;font-size:1.1rem}
+.hh-cta{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
+.btn.hh-ghost{background:rgba(255,255,255,.08);color:#fff3d6;box-shadow:inset 0 0 0 2px rgba(255,213,107,.75);backdrop-filter:blur(2px)}
+.btn.hh-ghost:hover{background:rgba(255,213,107,.2);color:#fff}
+.hh-mandala{width:min(330px,100%);justify-self:center;overflow:visible}
+.hh-mandala .om{font:700 78px var(--font-sanskrit);fill:#ffe08a;filter:drop-shadow(0 0 8px rgba(255,214,107,.9))}
+.hh-mandala .r1,.hh-mandala .r2,.hh-mandala .r3,.hh-mandala .r4{transform-origin:0 0}
+.hh-mandala .r1{animation:hh-spin 140s linear infinite}
+.hh-mandala .r2{animation:hh-spin 90s linear infinite reverse}
+.hh-mandala .r3{animation:hh-spin 70s linear infinite reverse}
+.hh-mandala .r4{animation:hh-spin 50s linear infinite}
+.hh-mandala .aura{animation:hh-breathe 6s ease-in-out infinite;transform-origin:0 0}
+.home-hero .tw{animation:hh-twinkle 3.6s ease-in-out infinite alternate}
+.home-hero .win{animation:hh-twinkle 5s ease-in-out infinite alternate}
+.home-hero .diya{animation:hh-bob 4s ease-in-out infinite alternate}
+.home-hero .flame{transform-box:fill-box;transform-origin:50% 100%;animation:hh-flicker .9s ease-in-out infinite alternate}
+.home-hero .flag{transform-box:fill-box;transform-origin:0 50%;animation:hh-flag 2.4s ease-in-out infinite alternate}
+.home-hero .shim{animation:hh-shim 4s ease-in-out infinite alternate}
+.home-hero .ember{opacity:0;animation:hh-rise 8s linear infinite}
+.home-hero .shoot{opacity:0;animation:hh-shoot 11s ease-in infinite 3s}
+@keyframes hh-spin{to{transform:rotate(360deg)}}
+@keyframes hh-breathe{0%,100%{transform:scale(.94);opacity:.8}50%{transform:scale(1.04);opacity:1}}
+@keyframes hh-twinkle{from{opacity:.25}to{opacity:1}}
+@keyframes hh-bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes hh-flicker{from{transform:scale(1,1)}to{transform:scale(.88,1.15)}}
+@keyframes hh-flag{from{transform:skewY(0)}to{transform:skewY(-12deg)}}
+@keyframes hh-shim{from{opacity:.15;transform:translateX(0)}to{opacity:.6;transform:translateX(14px)}}
+@keyframes hh-rise{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-150px)}}
+@keyframes hh-shoot{0%,90%{opacity:0;transform:translate(0,0)}92%{opacity:1}100%{opacity:0;transform:translate(-160px,64px)}}
+@media (max-width:760px){
+  .home-hero{min-height:0}
+  .home-hero .hero-in{grid-template-columns:1fr;padding:0 18px 170px}
+  .hh-bank{height:200px}
+  .hh-mandala{position:absolute;top:-24px;right:-80px;width:250px;opacity:.3;z-index:-1}
+  .hh-mantra{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){.home-hero *{animation:none!important}.home-hero .ember,.home-hero .shoot{display:none}}
+@media print{.hh-sky,.hh-bank,.hh-mandala{display:none}.home-hero{min-height:0;background:none}.home-hero h1 span{color:var(--maroon);background:none}}
+
 /* ---------- Layout ---------- */
 .wrap{max-width:1000px;margin:0 auto;padding:30px 18px 60px}
 .section{margin:0 0 44px}
