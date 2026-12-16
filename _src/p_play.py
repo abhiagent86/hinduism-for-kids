@@ -26,6 +26,7 @@ Q = {
    ("Which of these is NOT one of the five elements?", ["Gold", "Fire", "Water", "Air"], "The five are earth, water, fire, air and space."),
    ("The Bhagavad Gita is a conversation between Arjuna and…", ["Krishna", "Rama", "Hanuman", "Shiva"], "Krishna, driving Arjuna's chariot, teaches him the Gita."),
    ("Which flower grows in muddy water but stays clean and beautiful?", ["Lotus", "Rose", "Marigold", "Jasmine"], "The lotus reminds Hindus to stay pure even when life is messy."),
+   ("Children are in which of the four stages of life?", ["Brahmacharya, the student stage", "Grihastha, the householder stage", "Vanaprastha, the forest stage", "Sannyasa, the renouncer stage"], "Brahmacharya is the time for learning and good habits."),
   ],
   "challenge": [
    ("What is the soul's final goal, freedom from the wheel of rebirth?", ["Moksha", "Artha", "Kama", "Samsara"], "Moksha means freedom; samsara is the wheel itself."),
@@ -38,6 +39,8 @@ Q = {
    ("Which texts are “Shruti”, what was heard?", ["The Vedas and Upanishads", "The Ramayana and Mahabharata", "The Puranas", "The Ramcharitmanas"], "Shruti texts were heard by ancient sages; the epics are Smriti."),
    ("Who wrote the Ramcharitmanas?", ["Tulsidas", "Valmiki", "Vyasa", "Kalidasa"], "Tulsidas wrote it in Awadhi in the 1500s. Valmiki wrote the Sanskrit Ramayana."),
    ("A form of God that a person chooses as their own special focus is called…", ["Ishta devata", "Avatar", "Guru", "Tirtha"], "Ishta devata means “chosen deity”."),
+   ("Which of the four stages of life is the householder stage?", ["Grihastha", "Brahmacharya", "Vanaprastha", "Sannyasa"], "Householders work, raise families and support everyone else."),
+   ("In which stage of life do people give up possessions to focus fully on God?", ["Sannyasa", "Vanaprastha", "Grihastha", "Brahmacharya"], "Sannyasis often wear saffron and travel from place to place."),
   ]},
  "gods": {
   "title": "Gods and Goddesses", "page": "gods/",

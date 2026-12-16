@@ -42,7 +42,7 @@
       Object.keys(DATA).forEach(function (k) { DATA[k][level].forEach(function (q) { pool.push([q, k]); }); });
       qs = store.shuffle(pool).slice(0, 15);
     } else {
-      qs = store.shuffle(DATA[key][level].map(function (q) { return [q, key]; }));
+      qs = store.shuffle(DATA[key][level].map(function (q) { return [q, key]; })).slice(0, 10);
     }
     $('q-topic').textContent = (key === 'grand' ? 'Grand Quiz' : DATA[key].title) + ' · ' + (level === 'easy' ? 'Easy' : 'Challenge');
     show('play'); ask();
