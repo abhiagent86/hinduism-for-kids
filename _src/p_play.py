@@ -18,6 +18,7 @@ Q = {
   "easy": [
    ("What do many Hindus call their religion?", ["Sanatana Dharma", "Vedanta Mela", "Ramayana", "Kumbh Mela"], "Sanatana Dharma means “the eternal way”."),
    ("What is the soul inside every living being called?", ["Atman", "Avatar", "Aarti", "Ashram"], "The Atman is the real, unchanging “you” inside."),
+   ("What is the difference between Brahman and Brahma?", ["Brahman is the one great reality; Brahma is the creator god", "They are two names for the same god", "Brahman is a river; Brahma is a mountain", "Brahma is the soul; Brahman is a festival"], "Brahman is everywhere and has no shape. Brahma is one god, the four-headed creator."),
    ("What does the word “karma” mean?", ["Action", "Prayer", "Temple", "Festival"], "Karma means action: every action has a result, like a seed growing."),
    ("Which word means doing what is right?", ["Dharma", "Moksha", "Mantra", "Murti"], "Dharma is your duty, doing the right thing."),
    ("The one great reality behind everything is called…", ["Brahman", "Brahma", "Bhima", "Bhagiratha"], "Brahman is the one reality. Brahma (without the n) is the creator god."),
@@ -30,6 +31,7 @@ Q = {
   ],
   "challenge": [
    ("What is the soul's final goal, freedom from the wheel of rebirth?", ["Moksha", "Artha", "Kama", "Samsara"], "Moksha means freedom; samsara is the wheel itself."),
+   ("Which of these has no shape, no beginning and no end?", ["Brahman", "Lord Brahma", "Lord Vishnu's conch", "Mount Kailash"], "Brahman, the one great reality, has no form. Lord Brahma has four heads and sits on a lotus."),
    ("Which of these is one of the four goals of life?", ["Artha", "Avatar", "Arjuna", "Aarti"], "The four goals are dharma, artha (honest work and wealth), kama and moksha."),
    ("Which Upanishad tells the story of Nachiketa?", ["Katha Upanishad", "Chandogya Upanishad", "Mandukya Upanishad", "Isha Upanishad"], "Yama teaches Nachiketa in the Katha Upanishad."),
    ("What does “tat tvam asi” mean?", ["You are that", "Truth alone wins", "Peace be with you", "Lead me to the light"], "Uddalaka tells his son that the hidden reality in everything is also in him."),

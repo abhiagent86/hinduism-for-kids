@@ -165,6 +165,29 @@ p{margin:0 0 1em}
 
 [id]{scroll-margin-top:136px}
 @media (max-width:760px){[id]{scroll-margin-top:96px}}
+/* ---------- Brahman vs Brahma comparison ---------- */
+.vs{margin:18px 0;border:2px solid var(--marigold);border-radius:20px;background:linear-gradient(180deg,#fff8e6,#fff);padding:16px 18px;box-shadow:var(--shadow)}
+.vs-h{margin:0 0 12px;font:800 1.25rem var(--font-display);color:var(--maroon)}
+.vs-h span{display:block;font:600 .98rem var(--font-body);color:var(--ink-soft)}
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.vs-col{text-align:center;border-radius:16px;padding:10px 8px 8px}
+.vs-col:first-child{background:#2a1656;color:#fff3d6}
+.vs-col:last-child{background:#fff1d0}
+.vs-col h3{margin:6px 0 0;font-size:1.2rem}
+.vs-col:first-child h3{color:#ffd56b}
+.vs-col .dev{font-family:var(--font-sanskrit);font-weight:400}
+.vs-sub{margin:0;font-size:.9rem;opacity:.85}
+.vs-pic{width:96px;height:96px;margin:0 auto;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px var(--marigold)}
+.vs-pic svg,.vs-pic img{display:block;width:100%;height:100%}
+.vs-rows{margin:0}
+.vs-rows dt{font:800 .8rem var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--peacock);margin:12px 0 4px;text-align:center}
+.vs-rows dd{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs-rows dd span{background:#fff;border:1.5px solid var(--sand);border-radius:12px;padding:8px 10px;font-size:.98rem}
+.vs-rows dd span:first-child{border-color:#b9a7e0;background:#f6f2ff}
+.vs-tip{margin:14px 0 0;background:#fff3c4;border-radius:12px;padding:10px 12px}
+.note-vs{background:#f6f2ff;border-left:4px solid #6b4fb8;border-radius:8px;padding:6px 10px;font-size:.95rem}
+@media (max-width:520px){.vs{padding:14px 12px}.vs-pic{width:72px;height:72px}.vs-rows dd span{font-size:.92rem;padding:7px 8px}}
+
 /* ---------- Layout ---------- */
 .wrap{max-width:1000px;margin:0 auto;padding:30px 18px 60px}
 .section{margin:0 0 44px}

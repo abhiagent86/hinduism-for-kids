@@ -58,6 +58,28 @@ ASHRAMA_HTML = """<style>.ash-path{display:grid;grid-template-columns:repeat(4,1
     f'<div class="ash"><span class="n">{i}</span>{_ASH_SVG[k]}<span class="en">{en}</span><h3>{n} <span class="dev">{d}</span></h3><span class="age">{a}</span><p>{t}</p><span class="focus">{f}</span></div>'
     for i, (k, n, d, en, a, t, f) in enumerate(_ASHRAMAS, 1))
 
+_RAYS = ('<svg viewBox="-60 -60 120 120" aria-hidden="true"><defs><radialGradient id="bv-g"><stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#ffd56b"/><stop offset="1" stop-color="#ffb627" stop-opacity="0"/></radialGradient></defs>'
+         '<circle r="58" fill="#2a1656"/>'
+         + "".join(f'<circle cx="{(18+(k*37)%36)*__import__("math").cos(k*2.39):.1f}" cy="{(18+(k*37)%36)*__import__("math").sin(k*2.39):.1f}" r="{1+(k%3)*0.5}" fill="#fff6d8"/>' for k in range(26))
+         + '<circle r="30" fill="url(#bv-g)"/>'
+         + "".join(f'<path d="M0 0 L{54*__import__("math").cos(a):.1f} {54*__import__("math").sin(a):.1f}" stroke="#ffd56b" stroke-width="1.4" opacity=".55"/>' for a in [k*3.14159/8 for k in range(16)])
+         + '<circle r="12" fill="#fffbe6"/></svg>')
+
+BRAHMAN_VS_BRAHMA = f"""<div class="vs" id="brahman-vs-brahma" role="group" aria-label="Brahman and Brahma compared">
+<p class="vs-h">Don’t mix them up! <span>Brahman and Brahma sound alike, but they are very different.</span></p>
+<div class="vs-grid">
+<div class="vs-col"><div class="vs-pic">{_RAYS}</div><h3>Brahman <span class="dev">ब्रह्म</span></h3><p class="vs-sub">the one great reality</p></div>
+<div class="vs-col"><div class="vs-pic"><img src="{{root}}assets/gods/brahma-head.svg" alt="A drawing of Lord Brahma" width="120" height="120"></div><h3>Lord Brahma <span class="dev">ब्रह्मा</span></h3><p class="vs-sub">the creator god</p></div>
+</div>
+<dl class="vs-rows">
+<dt>What is it?</dt><dd><span>The one reality behind <i>everything</i> in the universe. It is not one god among many.</span><span>One god: the creator, one of the three great gods with Vishnu (the preserver) and Shiva (the transformer).</span></dd>
+<dt>Shape</dt><dd><span>No shape, face or body. It is everywhere and in everything, including you.</span><span>Four heads, a white beard and four arms. He sits on a lotus, with a swan.</span></dd>
+<dt>Beginning</dt><dd><span>No beginning and no end.</span><span>In the stories he is born on a lotus growing from Vishnu’s navel.</span></dd>
+<dt>Say it</dt><dd><span><i>BRAH-mun</i>, with a short ending.</span><span><i>brah-MAA</i>, with a long “aa” at the end.</span></dd>
+</dl>
+<p class="vs-tip"><b>Memory trick:</b> the extra <b>n</b> in Brahma<b>n</b> stands for <b>never-ending</b>. And how are they linked? Many Hindus say Brahma, Vishnu and Shiva are three faces of the one Brahman, like three rays of the same sun.</p>
+</div>"""
+
 def big_ideas():
     ideas = []
     ideas.append(section("brahman", 'Brahman: one great reality', f'''
@@ -65,6 +87,7 @@ def big_ideas():
 <p>Hindus believe that behind everything in the universe there is one great reality. It is called <b>Brahman</b> <span class="dev">(ब्रह्म)</span>. Brahman is in the stars, the oceans, the animals, the trees and in every person. It has no beginning and no end.</p>
 <p>Brahman is too big for our eyes to see or our words to describe. So Hindus pray to Brahman in many forms, with many names: Vishnu, Shiva, Durga, Krishna, Ganesha and more. Think of the sun. There is one sun, but its rays reach every window in every house. The gods and goddesses are like those rays: many lights from one source.</p>
 </div>
+{BRAHMAN_VS_BRAHMA}
 {verse("Rig Veda 1.164.46", "एकं सद्विप्रा बहुधा वदन्ति", "Ekam sat viprā bahudhā vadanti", "<b>Meaning:</b> Truth is one; wise people call it by many names.")}
 {tryit("<p>Look at water in three forms: an ice cube, a glass of water and the steam from a kettle (ask an adult to help with the kettle). They look different, but they are all water. Many Hindus explain God in the same way: one reality, many forms.</p>")}
 {deeper('''<p>Hindu thinkers describe Brahman in two ways. <b>Nirguna Brahman</b> means Brahman “without qualities”: beyond shape, name and time. <b>Saguna Brahman</b> means Brahman “with qualities”: God with a form you can picture and love, such as Rama or Durga.</p>

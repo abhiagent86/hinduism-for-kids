@@ -201,13 +201,14 @@ def tree():
 
 def card(d):
     (id_, name, dev, img, also, stands, look, rides, fam, (fest, fest_link), pray, (m_dev, m_tr, m_mean), stories, deep) = d
+    note = (f'<p class="note-vs">Not the same as <a href="{root}big-ideas/#brahman-vs-brahma">Brahman</a>, the one great reality behind everything. Brahma is one god; Brahman is everything.</p>' if id_ == "brahma" else "")
     st = ""
     if stories:
         st = '<p><b>Read:</b> ' + " · ".join(f'<a href="{root}stories/{s}/">{t}</a>' for s, t in stories) + "</p>"
     return f'''<article class="card deity" id="{id_}"><div class="top">
 {drawn(id_)}
 <div><h3>{name} <span class="dev">{dev}</span></h3><p class="also">Also called {also}</p>
-<p><b>Stands for:</b> {stands}</p>
+<p><b>Stands for:</b> {stands}</p>{note}
 <dl class="facts"><dt>Look for</dt><dd>{look}</dd><dt>Rides</dt><dd>{rides}</dd><dt>Family</dt><dd>{fam}</dd>
 <dt>Festival</dt><dd><a href="{fest_link}">{fest}</a></dd><dt>Pray when</dt><dd>{pray}</dd></dl>
 <div class="mantra"><span class="dev">{m_dev}</span><i>{m_tr}</i><span class="small">{m_mean}</span></div>
