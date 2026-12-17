@@ -14,15 +14,15 @@ def stages():
     life = [(l, p) for l, p, _ in m["Day to Day Life"]]
     sites = [(l, p) for l, p, _ in m["Sacred Sites"]]
     return [
-        {"id": "gods", "icon": "🪷", "title": "Gods and Goddesses", "blurb": "Meet fifteen gods and goddesses and Vishnu's avatars.",
+        {"id": "gods", "icon": "🪷", "title": "Gods and Goddesses", "blurb": "Meet fourteen gods and goddesses and Vishnu's avatars.",
          "items": reads([("Gods and Goddesses", "gods/")]) + [badge("quiz:gods", "Score 8 or more in the Gods and Goddesses quiz", "quiz/")]},
         {"id": "stories", "icon": "📜", "title": "Stories", "blurb": "Read all fifteen stories, then become a Story Detective.",
          "items": reads([(s["title"], f"stories/{s['slug']}/") for s in STORIES]) + [badge("quiz:stories", "Score 8 or more in the Stories quiz", "quiz/"), badge("whoami", "Win the Story Detective badge in Who Am I?", "who-am-i/")]},
-        {"id": "life", "icon": "🪔", "title": "Day to Day Life", "blurb": "Discover puja, festivals and values, then lead a puja and a havan.",
+        {"id": "life", "icon": "🪔", "title": "Day to Day Life", "blurb": "Discover puja, symbols, festivals and values, then lead a puja and a havan.",
          "items": reads(life) + [badge("quiz:life", "Score 8 or more in the Day to Day Life quiz", "quiz/"), badge("pandit:puja", "Lead the Ganesh–Lakshmi Puja in Be the Pandit-ji", "pandit-ji/"), badge("pandit:havan", "Lead the Havan in Be the Pandit-ji", "pandit-ji/")]},
         {"id": "sites", "icon": "🛕", "title": "Sacred Sites", "blurb": "Visit a mandir and travel to twelve holy places.",
          "items": reads(sites) + [badge("quiz:sites", "Score 8 or more in the Sacred Sites quiz", "quiz/")]},
-        {"id": "beliefs", "icon": "ॐ", "title": "Core Beliefs", "blurb": "Learn the big ideas, the sacred texts, the Gita, the symbols and the 16 samskaras.",
+        {"id": "beliefs", "icon": "ॐ", "title": "Core Beliefs", "blurb": "Learn the big ideas, the sacred texts, the Gita and the 16 samskaras.",
          "items": reads(beliefs) + [badge("quiz:beliefs", "Score 8 or more in the Core Beliefs quiz", "quiz/")]},
         {"id": "final", "icon": "🏆", "title": "The Final Challenge", "blurb": "Prove you are a Quest Master in the Grand Quiz.",
          "items": [badge("quiz:grand", "Score 12 or more out of 15 in the Grand Quiz", "quiz/")]},
@@ -31,7 +31,7 @@ def stages():
 EASY_STORIES = ["ramayana", "krishna-vrindavan", "ganesha-birth", "ganesha-race", "prahlad-holika", "durga-mahishasura"]
 
 def easy_stages():
-    """The Easy quest: the gods, six favourite stories, festivals and holy places."""
+    """The Easy quest: the gods, six favourite stories, festivals, symbols and holy places."""
     from p_stories import STORIES
     by = {x["slug"]: x for x in STORIES}
     R = lambda label, path: {"t": "read", "p": path, "label": label}
@@ -43,6 +43,8 @@ def easy_stages():
          "items": [R(by[k]["title"], f"stories/{k}/") for k in EASY_STORIES] + [B("whoami", "Win the Story Detective badge in Who Am I?", "who-am-i/")]},
         {"id": "e-fest", "icon": "🪔", "title": "Festivals", "blurb": "Discover the festivals, then lead a Diwali puja.",
          "items": [R("Festivals", "festivals/"), B("pandit:puja", "Lead the Ganesh–Lakshmi Puja in Be the Pandit-ji", "pandit-ji/")]},
+        {"id": "e-symbols", "icon": "ॐ", "title": "Symbols", "blurb": "Learn what Om, the lotus, the rudraksha and other sacred symbols mean.",
+         "items": [R("Symbols", "symbols/")]},
         {"id": "e-places", "icon": "🛕", "title": "Holy Places", "blurb": "Travel to twelve holy places on the map.",
          "items": [R("Holy Places", "holy-places/")]},
     ]
@@ -51,7 +53,7 @@ def quests():
     return {
         "easy": {"title": "Easy quest", "ages": "ages 6–9", "icon": "🌼", "stages": easy_stages(),
                  "master": ["Junior Quest Master", "बाल ज्ञानी Bal Gyani"],
-                 "cert": "has completed the <b>Easy quest</b> of Hinduism for Kids: meeting the gods and goddesses, reading six great stories, discovering the festivals and visiting the holy places, and is now a",
+                 "cert": "has completed the <b>Easy quest</b> of Hinduism for Kids: meeting the gods and goddesses, reading six great stories, discovering the festivals and symbols, and visiting the holy places, and is now a",
                  "certRank": "Junior Quest Master · बाल ज्ञानी"},
         "hard": {"title": "Difficult quest", "ages": "ages 10–15", "icon": "🔥", "stages": stages(),
                  "master": ["Quest Master", "ज्ञानी Gyani"],

@@ -23,6 +23,7 @@ MENUS = [
     ("Stories", "stories/"),
     ("Day to Day Life", [
         ("Daily Puja and Prayers", "daily-puja/", "Home mandir, puja and mantras"),
+        ("Symbols", "symbols/", "Om, lotus, rudraksha and more"),
         ("Festivals", "festivals/", "12 festivals with 2027 dates"),
         ("Values to Live By", "values/", "Eight ways to live well"),
     ]),
@@ -34,7 +35,6 @@ MENUS = [
         ("Big Ideas", "big-ideas/", "What Hindus believe, in simple words"),
         ("Sacred Texts", "sacred-texts/", "The Vedas, the epics and more"),
         ("Bhagavad Gita", "gita/", "12 verses for young minds"),
-        ("Symbols", "symbols/", "Om, lotus, tilak and more"),
         ("Life's Special Moments", "samskaras/", "The 16 samskaras"),
     ]),
     ("Play", [
@@ -75,7 +75,7 @@ def nav(root, current_path, current_menu):
     for label, target in MENUS:
         cur = ' class="current"' if label == current_menu else ""
         if target == "gods/":
-            subs = [_sub_link(root, current_path, "All gods and goddesses", "gods/", "Meet all fifteen"),
+            subs = [_sub_link(root, current_path, "All gods and goddesses", "gods/", "Meet all fourteen"),
                     _sub_link(root, current_path, "The family tree", "gods/#family-tree", "Who is related to whom"),
                     _sub_link(root, current_path, "Vishnu's ten avatars", "gods/#avatars", "The Dashavatara"),
                     _sub_link(root, current_path, "Who to pray to, and when", "gods/#when", "")]

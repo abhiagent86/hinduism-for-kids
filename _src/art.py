@@ -232,3 +232,25 @@ def lotus_mark():
 
 def favicon():
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' + diya("fv", "Diya").split(">", 1)[1]
+
+
+def rudraksha(label="A rudraksha mala: a loop of brown rudraksha beads with one large bead in front"):
+    import math
+    beads = []
+    for k in range(26):
+        a = math.pi / 2 + (k + 0.5) * 2 * math.pi / 27
+        x, y = 60 + 38 * math.cos(a), 54 + 36 * math.sin(a)
+        if y > 82 and abs(x - 60) < 14:
+            continue
+        beads.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.2" fill="#8a4a26" stroke="#5a2e14" stroke-width="1"/>'
+                     f'<path d="M{x-3:.1f} {y:.1f} q3 -2 6 0" stroke="#5a2e14" stroke-width=".8" fill="none"/>'
+                     f'<circle cx="{x-1.6:.1f}" cy="{y-1.8:.1f}" r="1.3" fill="#c98058" opacity=".8"/>')
+    bumps = "".join(f'<circle cx="{60+r*math.cos(t):.1f}" cy="{96+r*math.sin(t):.1f}" r="1.3" fill="#a5602f"/>' for r in (6, 11) for t in [k * 0.9 for k in range(8)])
+    furrows = "".join(f'<path d="M{60+dx*0.35:.1f} 81 Q{60+dx:.1f} 96 {60+dx*0.35:.1f} 111" stroke="#4a240e" stroke-width="1.6" fill="none"/>' for dx in (-12, -5, 0, 5, 12))
+    return (f'<svg viewBox="0 0 120 124" role="img" aria-label="{label}">'
+            '<path d="M60 18 C30 18 18 40 22 62 C26 82 44 90 60 90 C76 90 94 82 98 62 C102 40 90 18 60 18Z" fill="none" stroke="#d9381e" stroke-width="1.4"/>'
+            + "".join(beads) +
+            '<path d="M54 110 L50 122 M58 111 L57 123 M62 111 L63 123 M66 110 L70 122" stroke="#d9381e" stroke-width="2.4" stroke-linecap="round"/>'
+            '<circle cx="60" cy="96" r="16" fill="#8a4a26" stroke="#4a240e" stroke-width="1.6"/>' + bumps + furrows +
+            '<ellipse cx="54" cy="89" rx="5" ry="3" fill="#c98058" opacity=".55"/>'
+            '<rect x="56" y="76" width="8" height="5" rx="1.5" fill="#e0a92b"/></svg>')

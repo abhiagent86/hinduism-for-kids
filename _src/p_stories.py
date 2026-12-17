@@ -169,7 +169,7 @@ add(slug="ganga-to-earth", title="How Ganga came to Earth", dev="गंगाव
            "Ganga came rushing down from heaven with a roar, but she fell straight into Shiva's hair and got lost in its tangles! Shiva then let her out gently, in small streams. Ganga flowed out of the mountains, with Bhagiratha leading the way in his chariot, all the way across the plains to the ashes of his ancestors. She washed over them, and at last they were free.",
            "That is why one of Ganga's names is <b>Bhagirathi</b>, and why a huge effort is still called a “Bhagirath prayatna”, a Bhagiratha effort."),
     teaches=["Never give up on something good, even if it takes a long time.", "Great power needs to be handled carefully (Shiva taming Ganga).", "Care for those who came before us, and for those who come after."],
-    links=[("Meet Ganga Maa", "{root}gods/#ganga"), ("Meet Shiva", "{root}gods/#shiva"), ("Haridwar", "{root}holy-places/#haridwar"), ("Varanasi", "{root}holy-places/#varanasi")],
+    links=[("Meet Shiva", "{root}gods/#shiva"), ("Haridwar", "{root}holy-places/#haridwar"), ("Varanasi", "{root}holy-places/#varanasi")],
     deep=P("The story is told in the <b>Valmiki Ramayana</b> (Bala Kanda), where the sage Vishvamitra tells it to young Rama, and in several Puranas. The festival of <b>Ganga Dussehra</b> celebrates the day Ganga is said to have come down.",
            "Geography fits the story beautifully: the river really does begin as melting ice high in the Himalayas, then splits into many streams before joining together. One of its two main headstreams is still called the Bhagirathi."),
     source="Valmiki Ramayana, Bala Kanda; Bhagavata Purana")

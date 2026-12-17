@@ -26,11 +26,9 @@ Q = {
    ("What does the word “karma” mean?", ["Action", "Prayer", "Temple", "Festival"], "Karma means action: every action has a result, like a seed growing."),
    ("Which word means doing what is right?", ["Dharma", "Moksha", "Mantra", "Murti"], "Dharma is your duty, doing the right thing."),
    ("The one great reality behind everything is called…", ["Brahman", "Brahma", "Bhima", "Bhagiratha"], "Brahman is the one reality. Brahma (without the n) is the creator god."),
-   ("What is the most sacred sound in Hinduism?", ["Om", "Swaha", "Namaste", "Jai"], "Om is the sound of the universe; most mantras begin with it."),
    ("How many great elements make up everything, according to Hindu teachers?", ["Five", "Three", "Seven", "Ten"], "The Pancha Mahabhuta: earth, water, fire, air and space."),
    ("Which of these is NOT one of the five elements?", ["Gold", "Fire", "Water", "Air"], "The five are earth, water, fire, air and space."),
    ("The Bhagavad Gita is a conversation between Arjuna and…", ["Krishna", "Rama", "Hanuman", "Shiva"], "Krishna, driving Arjuna's chariot, teaches him the Gita."),
-   ("Which flower grows in muddy water but stays clean and beautiful?", ["Lotus", "Rose", "Marigold", "Jasmine"], "The lotus reminds Hindus to stay pure even when life is messy."),
    ("Children are in which of the four stages of life?", ["Brahmacharya, the student stage", "Grihastha, the householder stage", "Vanaprastha, the forest stage", "Sannyasa, the renouncer stage"], "Brahmacharya is the time for learning and good habits."),
   ],
   "challenge": [
@@ -75,7 +73,7 @@ Q = {
    ("Which god is called Neelkanth?", ["Shiva", "Krishna", "Vishnu", "Indra"], "Neelkanth means “blue-throated”."),
    ("Which avatar is still to come?", ["Kalki", "Parashurama", "Vamana", "Balarama"], "Kalki will come on a white horse at the end of this dark age."),
    ("Which two things does Vishnu hold?", ["A conch and a discus", "A flute and a feather", "A trident and a drum", "A veena and a book"], "Vishnu holds a conch, a discus, a mace and a lotus."),
-   ("Which goddess rides a makara, a crocodile-like creature?", ["Ganga", "Saraswati", "Lakshmi", "Durga"], "Ganga Maa rides the makara."),
+   ("Which god is called Sankat Mochan, the rescuer from trouble?", ["Hanuman", "Ganesha", "Brahma", "Krishna"], "Hanuman rescues people from trouble; Tuesdays are his special day."),
    ("Brahma, Vishnu and Shiva together are called…", ["The Trimurti", "The Navadurga", "The Dashavatara", "The Char Dham"], "Trimurti means “three forms”: creator, preserver and transformer."),
    ("The nine forms of Durga honoured during Navratri are called…", ["Navadurga", "Ashta Lakshmi", "Saptarishi", "Dashavatara"], "Nava means nine. Ashta Lakshmi are Lakshmi's eight forms."),
   ]},
@@ -108,6 +106,9 @@ Q = {
  "life": {
   "title": "Day to Day Life", "page": "daily-puja/",
   "easy": [
+   ("What is the most sacred sound in Hinduism?", ["Om", "Swaha", "Namaste", "Jai"], "Om is the sound of the universe; most mantras begin with it."),
+   ("Which flower grows in muddy water but stays clean and beautiful?", ["Lotus", "Rose", "Marigold", "Jasmine"], "The lotus reminds Hindus to stay pure even when life is messy."),
+   ("Which sacred beads are linked to Shiva and said to have grown from his tears?", ["Rudraksha", "Tulsi", "Kumkum", "Akshat"], "Rudraksha means “the eye of Rudra”, another name for Shiva."),
    ("What is the small lamp lit during puja called?", ["Diya", "Kalash", "Shankh", "Ghanta"], "A diya is a little lamp with a wick in oil or ghee."),
    ("Which festival is the festival of lights?", ["Diwali", "Holi", "Lohri", "Raksha Bandhan"], "Diwali celebrates Rama's return to Ayodhya."),
    ("Which festival is celebrated with colours?", ["Holi", "Diwali", "Janmashtami", "Chhath"], "Holi is spring's festival of colours."),
@@ -307,12 +308,10 @@ CLUES = {
            "I have many arms holding weapons, and I ride a lion or a tiger.", "During nine nights in autumn, people fast, dance and pray to me."),
  "kali": (["When there were too many demons, I sprang out of Durga's forehead to help her win."],
           "I'm dark like the night sky, my tongue sticks out, and I stand on Shiva, who lies calmly beneath me.", "In Bengal, people worship me on the night of Diwali."),
- "ganga": (["King Bhagiratha prayed for years and years to bring me down from heaven to Earth."],
-           "I'm a river goddess who rides a makara, a crocodile-like creature.", "Every evening at Har Ki Pauri, priests wave huge lamps for me and people float flowers on my water."),
 }
 CONFUSE = {"rama": ["krishna", "vishnu"], "krishna": ["rama", "vishnu"], "lakshmi": ["saraswati", "parvati"], "saraswati": ["lakshmi", "parvati"],
            "durga": ["parvati", "kali"], "parvati": ["durga", "sita"], "kali": ["durga", "parvati"], "shiva": ["vishnu", "brahma"], "vishnu": ["krishna", "brahma"],
-           "brahma": ["vishnu", "shiva"], "sita": ["radha", "lakshmi"], "radha": ["sita", "lakshmi"], "ganga": ["saraswati", "parvati"], "hanuman": ["ganesha", "rama"], "ganesha": ["hanuman", "shiva"]}
+           "brahma": ["vishnu", "shiva"], "sita": ["radha", "lakshmi"], "radha": ["sita", "lakshmi"], "hanuman": ["ganesha", "rama"], "ganesha": ["hanuman", "shiva"]}
 
 def whoami():
     stories = {}

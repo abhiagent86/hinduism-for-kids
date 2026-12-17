@@ -119,14 +119,6 @@ DEITIES = [
   ("ॐ क्रीं कालिकायै नमः","Om Kreem Kalikayai Namah","Om, I bow to Kali."),
   [("durga-mahishasura","Durga and the buffalo demon")],
   "<p>Kali's name is linked to <i>kala</i>, which means both “time” and “black”. One story says that in the heat of battle she was dancing so wildly that the Earth shook, so Shiva lay down in her path. When she stepped on him, she stuck out her tongue in surprise and grew calm again. Kali looks fierce, but devotees such as the saint Ramakrishna called her simply “Ma”, mother.</p>"),
- ("ganga","Ganga Maa","गंगा","ganga","Ganga Mata, Bhagirathi, Jahnavi",
-  "Purity, forgiveness and life itself: the holiest of rivers.",
-  "A goddess riding a makara, a crocodile-like creature, holding a pot of water.",
-  "A makara.","Flows from Vishnu's feet; Shiva caught her in his hair. In the Mahabharata she is the mother of Bhishma.",
-  ("Ganga Dussehra and the daily Ganga Aarti","{root}holy-places/#haridwar"),"People bathe in the Ganga, or sprinkle Ganga water, to feel clean inside and out.",
-  ("हर हर गंगे","Har Har Gange","Glory to Ganga."),
-  [("ganga-to-earth","How Ganga came to Earth")],
-  "<p>The Ganga starts as ice at the Gangotri glacier in the Himalayas. Two streams, the Bhagirathi and the Alaknanda, meet at Devprayag and become the Ganga. Many families keep a sealed bottle of <b>Gangajal</b> (Ganga water) at home for special pujas. Caring for the river and keeping it clean is also a way of honouring her.</p>"),
 ]
 
 AVATARS = [
@@ -156,7 +148,7 @@ def tree():
         ("The transformer", couple(("shiva","Shiva"),("parvati","Parvati")),
          [("their sons", [node("ganesha","Ganesha","") + '<span class="node plain"><b>Kartikeya</b></span>']),
           ("Parvati's fierce forms", [node("durga","Durga","") + node("kali","Kali","")]),
-          ("in Shiva's hair", [node("ganga","Ganga Maa","")])], "Shiva and Parvati live on Mount Kailash."),
+], "Shiva and Parvati live on Mount Kailash."),
     ]
     html = []
     for title, top, rows, note in cols:
@@ -230,8 +222,8 @@ def build_page():
         ("Feeling joyful, or needing wise guidance", "Krishna", "krishna"),
         ("Before bathing in a holy river", "Ganga Maa", "ganga"),
     ]
-    rows = "".join(f'<tr><td>{s}</td><td><a href="#{i}">{g}</a></td></tr>' for s, g, i in when)
-    body = f'''<p class="intro">Hindus believe in one great reality, <a href="{root}big-ideas/#brahman">Brahman</a>, worshipped in many forms. Here are fifteen of the most loved gods and goddesses in North India. Start with the family tree, then tap any name to meet them.</p>
+    rows = "".join(f'<tr><td>{s}</td><td><a href="{("#" + i) if i != "ganga" else root + "stories/ganga-to-earth/"}">{g}</a></td></tr>' for s, g, i in when)
+    body = f'''<p class="intro">Hindus believe in one great reality, <a href="{root}big-ideas/#brahman">Brahman</a>, worshipped in many forms. Here are fourteen of the most loved gods and goddesses in North India. Start with the family tree, then tap any name to meet them.</p>
 {toc}
 {section("family-tree", "The family tree", tree())}
 {section("meet", "Meet the gods and goddesses", cards)}
@@ -239,8 +231,8 @@ def build_page():
 {section("when", "Who do we pray to, and when?", f'<div class="scroll-x"><table class="plain"><thead><tr><th>When</th><th>Many families pray to</th></tr></thead><tbody>{rows}</tbody></table></div>' + families("<p>This is a general guide, not a rule. Many families have a <i>kul devta</i> or <i>kul devi</i>, a family deity honoured for generations, and some pray mostly to one form of God for everything. Ask your family who your kul devta is.</p>"))}
 {tryit('<p>Ready to test yourself? Play <a href="{root}who-am-i/">Who Am I?</a> and guess each god or goddess from three clues.</p>', "Play the game")}'''
     return page("gods/", "Gods and Goddesses", M, body,
-                lede="Fifteen forms of the divine, a family tree, and Vishnu's ten avatars.",
-                desc="Fifteen Hindu gods and goddesses for children, with a family tree and Vishnu's ten avatars.")
+                lede="Fourteen forms of the divine, a family tree, and Vishnu's ten avatars.",
+                desc="Fourteen Hindu gods and goddesses for children, with a family tree and Vishnu's ten avatars.")
 
 def build():
     return [build_page()]

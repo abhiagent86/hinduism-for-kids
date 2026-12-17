@@ -12,7 +12,7 @@ TILE_ART = {
     "quiz/": lambda: art.bell("t10"), "pandit-ji/": lambda: art.pandit(), "who-am-i/": lambda: art.magnifier(),
 }
 DESC = {
-    "gods/": ("Gods and Goddesses", "Fifteen gods and goddesses, a family tree and Vishnu's ten avatars."),
+    "gods/": ("Gods and Goddesses", "Fourteen gods and goddesses, a family tree and Vishnu's ten avatars."),
     "stories/": ("Stories", "Fifteen stories: the Ramayana, Krishna, Ganesha, Durga, Prahlad and more."),
 }
 
@@ -34,7 +34,7 @@ def build():
     for label, items in groups:
         html.append(f'<section class="tile-group"><h2>{esc(label)}</h2><ul class="tiles">{"".join(items)}</ul></section>')
     body = f'''<section class="section" id="quest"><h2>Your quest</h2>
-<p class="intro">Choose your quest! The <b>Easy quest</b> meets the gods and goddesses, six favourite stories, the festivals and the holy places. The <b>Difficult quest</b> covers every page and every game. Tick off each page with the button at the bottom; games tick themselves off when you win. Anything you finish counts towards both quests, and your progress is saved on this device.</p>
+<p class="intro">Choose your quest! The <b>Easy quest</b> meets the gods and goddesses, six favourite stories, the festivals, the sacred symbols and the holy places. The <b>Difficult quest</b> covers every page and every game. Tick off each page with the button at the bottom; games tick themselves off when you win. Anything you finish counts towards both quests, and your progress is saved on this device.</p>
 <div class="qpick" role="group" aria-label="Choose your quest">
   <button type="button" class="qp" data-mode="easy" aria-pressed="false"><span class="qp-ic" aria-hidden="true">🌼</span><span><b>Easy quest</b><small>ages 6–9 · <span class="qp-prog" data-for="easy"></span></small></span></button>
   <button type="button" class="qp" data-mode="hard" aria-pressed="false"><span class="qp-ic" aria-hidden="true">🔥</span><span><b>Difficult quest</b><small>ages 10–15 · <span class="qp-prog" data-for="hard"></span></small></span></button>
