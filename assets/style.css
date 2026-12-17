@@ -207,6 +207,18 @@ p{margin:0 0 1em}
 .yuga dd{margin:2px 0 0;font-size:.96rem}
 @media (max-width:520px){.yuga-bar{font-size:.68rem}.yuga-bar span{padding:8px 2px}}
 
+/* ---------- Quest picker (Easy / Difficult) ---------- */
+.qpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.qp{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:18px;border:2px solid var(--sand);background:#fff;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.qp:hover{transform:translateY(-2px);border-color:var(--marigold)}
+.qp b{display:block;font:800 1.15rem var(--font-display);color:var(--maroon)}
+.qp small{color:var(--ink-soft);font-size:.9rem}
+.qp-ic{font-size:2rem;line-height:1;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#fff3c4;flex:none}
+.qp.on{border-color:var(--maroon);background:linear-gradient(135deg,#fff,#fff1d0);box-shadow:0 0 0 3px var(--marigold),var(--shadow)}
+.qp.on .qp-ic{background:var(--marigold)}
+.qp:focus-visible{outline:3px solid var(--peacock);outline-offset:3px}
+@media (max-width:520px){.qpick{grid-template-columns:1fr}.qp{padding:12px}}
+
 /* ---------- Layout ---------- */
 .wrap{max-width:1000px;margin:0 auto;padding:30px 18px 60px}
 .section{margin:0 0 44px}

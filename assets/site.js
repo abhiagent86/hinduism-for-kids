@@ -42,16 +42,19 @@ window.HFK = (function () {
 
 /* ---------- The quest: page ticks, the "I've read this page" button and the home-page quest map ---------- */
 (function () {
-  var Q = window.HFK_QUEST || [];
+  var QS = window.HFK_QUESTS || { hard: { stages: window.HFK_QUEST || [], master: ['Quest Master', 'ज्ञानी Gyani'] } };
+  var MODE = HFK.get('questMode', 'easy'); if (!QS[MODE]) MODE = 'hard';
+  var Q = QS[MODE].stages;
   var css = document.querySelector('link[rel=stylesheet][href*="assets/style.css"]');
   var ROOT = css ? css.getAttribute('href').replace(/assets\/style\.css.*$/, '') : '';
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
   function isDone(it) { return it.t === 'read' ? !!HFK.get('read:' + it.p, false) : !!HFK.get('badge:' + it.k, false); }
   function href(it) { return ROOT + (it.t === 'read' ? it.p : it.href); }
-  function counts() { var d = 0, n = 0; Q.forEach(function (s) { s.items.forEach(function (it) { n++; if (isDone(it)) d++; }); }); return { d: d, n: n }; }
-  function next(skip) { for (var i = 0; i < Q.length; i++) for (var j = 0; j < Q[i].items.length; j++) { var it = Q[i].items[j]; if (!isDone(it) && !(skip && it.p === skip)) return { stage: Q[i], item: it }; } return null; }
-  function rank(p) { return p >= 1 ? ['Quest Master', 'ज्ञानी Gyani'] : p >= 0.75 ? ['Scholar', 'विद्वान Vidvan'] : p >= 0.5 ? ['Pilgrim', 'यात्री Yatri'] : p >= 0.25 ? ['Explorer', 'खोजी Khoji'] : ['Seeker', 'जिज्ञासु Jigyasu']; }
-  HFK.quest = { stages: Q, isDone: isDone, counts: counts, next: next };
+  function counts(st) { var d = 0, n = 0; (st || Q).forEach(function (s) { s.items.forEach(function (it) { n++; if (isDone(it)) d++; }); }); return { d: d, n: n }; }
+  function next(skip, st) { st = st || Q; for (var i = 0; i < st.length; i++) for (var j = 0; j < st[i].items.length; j++) { var it = st[i].items[j]; if (!isDone(it) && !(skip && it.p === skip)) return { stage: st[i], item: it }; } return null; }
+  function rank(p) { return p >= 1 ? QS[MODE].master : p >= 0.75 ? ['Scholar', 'विद्वान Vidvan'] : p >= 0.5 ? ['Pilgrim', 'यात्री Yatri'] : p >= 0.25 ? ['Explorer', 'खोजी Khoji'] : ['Seeker', 'जिज्ञासु Jigyasu']; }
+  function findStage(st, p) { var f = null; st.forEach(function (s) { s.items.forEach(function (it) { if (it.p === p) f = s; }); }); return f; }
+  HFK.quest = { quests: QS, mode: MODE, stages: Q, isDone: isDone, counts: counts, next: next };
 
   /* Ticks on the page tabs, and keep the current tab in view. */
   document.querySelectorAll('.tabs a[data-p]').forEach(function (a) { if (HFK.get('read:' + a.dataset.p, false)) a.classList.add('read'); });
@@ -68,20 +71,28 @@ window.HFK = (function () {
   var box = document.querySelector('[data-read-path]');
   if (box) {
     var p = box.dataset.readPath, btn = box.querySelector('.qd-btn'), st = box.querySelector('.qd-status'), nx = box.querySelector('.qd-next');
-    var stage = null;
-    Q.forEach(function (s) { s.items.forEach(function (it) { if (it.p === p) stage = s; }); });
+    var stage = findStage(Q, p), other = false;
+    if (!stage && MODE !== 'hard') { stage = findStage(QS.hard.stages, p); other = !!stage; }
     function paint() {
       var on = !!HFK.get('read:' + p, false);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.classList.toggle('on', on);
       btn.textContent = on ? '✓ Read! (tap to undo)' : '✓ I’ve read this page';
       if (stage) {
         var d = stage.items.filter(isDone).length;
-        st.textContent = (on ? 'Ticked off! ' : 'Finished? Tick it off. ') + stage.title + ' stage: ' + d + ' of ' + stage.items.length + ' steps done.';
+        st.textContent = (on ? 'Ticked off! ' : 'Finished? Tick it off. ') + stage.title + ' stage' + (other ? ' of the Difficult quest' : '') + ': ' + d + ' of ' + stage.items.length + ' steps done.';
       }
-      var n = next(p);
-      nx.innerHTML = n ? (on ? 'Next in your quest: ' : 'After this page: ') + '<a href="' + href(n.item) + '">' + esc(n.item.label) + '</a> · <a href="' + ROOT + '#quest">Quest map</a>'
-                   : on ? '🎉 You have completed the whole quest! <a href="' + ROOT + '#quest">Get your certificate</a>'
-                        : 'This is the last step of your quest. Tick it off to finish!';
+      var n = next(p), qt = esc(QS[MODE].title), here = !!findStage(Q, p);
+      if (n) {
+        nx.innerHTML = (on ? 'Next in your ' + qt + ': ' : 'After this page: ') + '<a href="' + href(n.item) + '">' + esc(n.item.label) + '</a> · <a href="' + ROOT + '#quest">Quest map</a>';
+      } else if (here && !on) {
+        nx.innerHTML = 'This is the last step of your ' + qt + '. Tick it off to finish!';
+      } else if (MODE !== 'hard') {
+        var h = next(p, QS.hard.stages);
+        nx.innerHTML = h ? '🎉 You finished the ' + qt + '! <a href="' + ROOT + '#quest">Get your certificate</a>, then try the Difficult quest: <a href="' + href(h.item) + '">' + esc(h.item.label) + '</a>'
+                         : '🎉 You have completed both quests! <a href="' + ROOT + '#quest">Get your certificates</a>';
+      } else {
+        nx.innerHTML = '🎉 You have completed the whole ' + qt + '! <a href="' + ROOT + '#quest">Get your certificate</a>';
+      }
       var tab = document.querySelector('.tabs a[data-p="' + p + '"]'); if (tab) tab.classList.toggle('read', on);
     }
     btn.addEventListener('click', function () { HFK.set('read:' + p, !HFK.get('read:' + p, false)); paint(); });
@@ -91,7 +102,20 @@ window.HFK = (function () {
   /* The quest map on the home page. */
   var map = document.getElementById('quest-map');
   if (!map) return;
+  var picks = document.querySelectorAll('.qpick .qp');
+  picks.forEach(function (b) {
+    b.addEventListener('click', function () {
+      MODE = b.dataset.mode; HFK.set('questMode', MODE); Q = QS[MODE].stages; HFK.quest.mode = MODE; HFK.quest.stages = Q;
+      map.querySelectorAll('details[open]').forEach(function (d) { d.open = false; });
+      render();
+    });
+  });
   function render() {
+    picks.forEach(function (b) {
+      var on = b.dataset.mode === MODE, c = counts(QS[b.dataset.mode].stages);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('on', on);
+      b.querySelector('.qp-prog').textContent = c.d + ' of ' + c.n + ' steps' + (c.d >= c.n ? ' ✓' : '');
+    });
     var c = counts(), pct = c.n ? c.d / c.n : 0, r = rank(pct);
     document.getElementById('q-rank').textContent = r[0];
     document.getElementById('q-rank-hi').textContent = r[1];
@@ -116,14 +140,18 @@ window.HFK = (function () {
         '<ul class="st-items">' + items + '</ul></details>';
     }).join('');
     var nx = document.getElementById('q-next');
-    nx.innerHTML = n ? '<b>Your next step:</b> <a class="btn alt" href="' + href(n.item) + '">' + esc(n.item.label) + ' →</a>' : '<b>🎉 Quest complete!</b> Every page read and every activity finished.';
+    nx.innerHTML = n ? '<b>Your next step:</b> <a class="btn alt" href="' + href(n.item) + '">' + esc(n.item.label) + ' →</a>'
+                     : '<b>🎉 ' + esc(QS[MODE].title) + ' complete!</b> ' + (MODE === 'easy' ? '<button class="btn alt" type="button" id="go-hard">Start the Difficult quest →</button>' : 'Every page read and every activity finished.');
+    var gh = document.getElementById('go-hard'); if (gh) gh.addEventListener('click', function () { var b = document.querySelector('.qp[data-mode=hard]'); if (b) { b.click(); b.focus(); } });
     var cert = document.getElementById('certificate');
     cert.hidden = pct < 1;
     if (pct >= 1) {
-      if (!HFK.get('completedOn', null)) HFK.set('completedOn', new Date().toISOString().slice(0, 10));
-      var dt = new Date(HFK.get('completedOn', '') + 'T12:00:00');
+      var ck = MODE === 'hard' ? 'completedOn' : 'completedOn:' + MODE;
+      if (!HFK.get(ck, null)) HFK.set(ck, new Date().toISOString().slice(0, 10));
+      var dt = new Date(HFK.get(ck, '') + 'T12:00:00');
       document.getElementById('cert-date').textContent = isNaN(dt) ? '' : dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
       document.getElementById('cert-name').textContent = HFK.get('name', '') || 'A brave young seeker';
+      if (QS[MODE].cert) { document.getElementById('cert-text').innerHTML = QS[MODE].cert; document.getElementById('cert-rank').textContent = QS[MODE].certRank; }
     }
   }
   render();
@@ -135,6 +163,6 @@ window.HFK = (function () {
   var pr = document.getElementById('cert-print');
   if (pr) pr.addEventListener('click', function () { document.body.classList.add('print-cert'); window.print(); setTimeout(function () { document.body.classList.remove('print-cert'); }, 500); });
   var rs = document.getElementById('reset-quest');
-  if (rs) rs.addEventListener('click', function () { if (confirm('Start the quest again? This clears all ticks, scores and badges on this device.')) { HFK.clear(); render(); } });
+  if (rs) rs.addEventListener('click', function () { if (confirm('Start both quests again? This clears all ticks, scores and badges on this device.')) { var m = MODE; HFK.clear(); HFK.set('questMode', m); render(); } });
   window.addEventListener('pageshow', render);
 })();

@@ -34,7 +34,11 @@ def build():
     for label, items in groups:
         html.append(f'<section class="tile-group"><h2>{esc(label)}</h2><ul class="tiles">{"".join(items)}</ul></section>')
     body = f'''<section class="section" id="quest"><h2>Your quest</h2>
-<p class="intro">Become a Quest Master! Read every page, win every game and pass the Grand Quiz. Tick off each page with the button at the bottom; games tick themselves off when you win. Your progress is saved on this device.</p>
+<p class="intro">Choose your quest! The <b>Easy quest</b> meets the gods and goddesses, six favourite stories, the festivals and the holy places. The <b>Difficult quest</b> covers every page and every game. Tick off each page with the button at the bottom; games tick themselves off when you win. Anything you finish counts towards both quests, and your progress is saved on this device.</p>
+<div class="qpick" role="group" aria-label="Choose your quest">
+  <button type="button" class="qp" data-mode="easy" aria-pressed="false"><span class="qp-ic" aria-hidden="true">🌼</span><span><b>Easy quest</b><small>ages 6–9 · <span class="qp-prog" data-for="easy"></span></small></span></button>
+  <button type="button" class="qp" data-mode="hard" aria-pressed="false"><span class="qp-ic" aria-hidden="true">🔥</span><span><b>Difficult quest</b><small>ages 10–15 · <span class="qp-prog" data-for="hard"></span></small></span></button>
+</div>
 <div class="card quest-sum">
   <div class="qs-rank"><span class="qs-ic" aria-hidden="true">🪔</span><div><small>Your rank</small><b id="q-rank">Seeker</b><span id="q-rank-hi" class="dev"></span></div></div>
   <div class="qs-prog"><div class="qs-bar" role="presentation"><i id="q-bar"></i></div><p><b id="q-done">0</b> of <b id="q-total">0</b> steps complete · <b id="q-pct">0%</b></p></div>
@@ -49,12 +53,12 @@ def build():
     <h3>Certificate of Completion</h3>
     <p>This is to certify that</p>
     <div class="c-name" id="cert-name">A brave young seeker</div>
-    <p>has completed the whole <b>Hinduism for Kids quest</b>: reading every page, finishing every game and passing the Grand Quiz, and is now a</p>
-    <p class="c-sub" style="font-size:1.2rem">Quest Master · ज्ञानी</p>
+    <p id="cert-text">has completed the <b>Difficult quest</b> of Hinduism for Kids: reading every page, finishing every game and passing the Grand Quiz, and is now a</p>
+    <p class="c-sub" style="font-size:1.2rem" id="cert-rank">Quest Master · ज्ञानी</p>
     <div class="c-foot"><span id="cert-date"></span><span class="c-seal">{art.om()}</span><span>ॐ शान्तिः</span></div>
   </div>
 </div>
-<div class="btn-row"><button class="btn ghost" type="button" id="reset-quest">Start the quest again</button></div>
+<div class="btn-row"><button class="btn ghost" type="button" id="reset-quest">Start both quests again</button></div>
 </section>
 <section class="section" id="one-minute"><h2>Hinduism in one minute</h2>
 <div class="grid">
