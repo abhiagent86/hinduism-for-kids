@@ -18,6 +18,8 @@ Q = {
   "easy": [
    ("What do many Hindus call their religion?", ["Sanatana Dharma", "Vedanta Mela", "Ramayana", "Kumbh Mela"], "Sanatana Dharma means “the eternal way”."),
    ("What is the soul inside every living being called?", ["Atman", "Avatar", "Aarti", "Ashram"], "The Atman is the real, unchanging “you” inside."),
+   ("What is the naming ceremony called?", ["Namkaran", "Annaprashan", "Mundan", "Vivah"], "Nama means name."),
+   ("How many samskaras are in the traditional list?", ["16", "7", "12", "108"], "Sixteen, from before birth to the last rites."),
    ("Which yuga, or age of time, do Hindus believe we are living in now?", ["Kali Yuga", "Satya Yuga", "Treta Yuga", "Dvapara Yuga"], "We live in Kali Yuga, the fourth and shortest age."),
    ("How many yugas are there in one turn of the wheel of time?", ["Four", "Two", "Seven", "Ten"], "Satya, Treta, Dvapara and Kali: four ages, and then the wheel turns again."),
    ("What is the difference between Brahman and Brahma?", ["Brahman is the one great reality; Brahma is the creator god", "They are two names for the same god", "Brahman is a river; Brahma is a mountain", "Brahma is the soul; Brahman is a festival"], "Brahman is everywhere and has no shape. Brahma is one god, the four-headed creator."),
@@ -33,6 +35,9 @@ Q = {
   ],
   "challenge": [
    ("What is the soul's final goal, freedom from the wheel of rebirth?", ["Moksha", "Artha", "Kama", "Samsara"], "Moksha means freedom; samsara is the wheel itself."),
+   ("How many times do a bride and groom walk around the sacred fire?", ["Seven", "Three", "Nine", "Sixteen"], "The seven pheras, each with a promise."),
+   ("What is a baby's first taste of rice called?", ["Annaprashan", "Namkaran", "Karnavedh", "Vidyarambh"], "Anna means food or grain."),
+   ("What is the sacred thread ceremony called in Hindi?", ["Janeu", "Rakhi", "Mala", "Mehendi"], "Its Sanskrit name is Upanayana."),
    ("In which yuga did Rama live?", ["Treta Yuga", "Satya Yuga", "Dvapara Yuga", "Kali Yuga"], "Rama lived in Treta Yuga, the second age; Krishna lived in Dvapara Yuga."),
    ("In the old stories dharma is a bull. On how many legs does it stand in Kali Yuga?", ["One", "Four", "Three", "Two"], "It loses one leg in each age: four, three, two, and just one today."),
    ("Which of these has no shape, no beginning and no end?", ["Brahman", "Lord Brahma", "Lord Vishnu's conch", "Mount Kailash"], "Brahman, the one great reality, has no form. Lord Brahma has four heads and sits on a lotus."),
@@ -115,16 +120,16 @@ Q = {
    ("What colour do people wear on Basant Panchami?", ["Yellow", "Black", "Blue", "Grey"], "Yellow, like the mustard flowers of spring."),
   ],
   "challenge": [
-   ("What is the naming ceremony called?", ["Namkaran", "Annaprashan", "Mundan", "Vivah"], "Nama means name."),
-   ("How many times do a bride and groom walk around the sacred fire?", ["Seven", "Three", "Nine", "Sixteen"], "The seven pheras, each with a promise."),
-   ("How many samskaras are in the traditional list?", ["16", "7", "12", "108"], "Sixteen, from before birth to the last rites."),
-   ("What is a baby's first taste of rice called?", ["Annaprashan", "Namkaran", "Karnavedh", "Vidyarambh"], "Anna means food or grain."),
    ("In a simple puja, the incense stands for which element?", ["Air", "Fire", "Earth", "Water"], "Incense fills the air with fragrance. The diya stands for fire."),
    ("What is the full moon called in the Hindu calendar?", ["Purnima", "Amavasya", "Ekadashi", "Tithi"], "Amavasya is the new moon; Diwali falls on one."),
    ("Which festival honours the sun god with offerings in rivers at sunset and sunrise?", ["Chhath Puja", "Lohri", "Basant Panchami", "Ganesh Chaturthi"], "Chhath is especially loved in Bihar."),
    ("The Gayatri Mantra is a prayer to the divine light of…", ["The sun", "The moon", "Fire", "The Ganga"], "It asks the light of the divine sun to brighten our minds."),
+   ("What is a vrat?", ["A fast: going without some foods for a day as an offering to God", "A kind of temple bell", "A festival sweet", "A string of prayer beads"], "Many families keep a vrat on special days, such as Ekadashi or Navratri."),
+   ("Which festival is celebrated in Punjab with a bonfire, songs and dancing in January?", ["Lohri", "Chhath", "Onam", "Teej"], "Lohri marks the end of winter and the harvest of sugarcane."),
+   ("Which value means not harming any living being?", ["Ahimsa", "Satya", "Seva", "Daan"], "Ahimsa means non-violence, in actions, words and even thoughts."),
+   ("What does seva mean?", ["Selfless service: helping without expecting anything back", "A temple song", "A holy river", "A kind of fast"], "Hanuman’s service to Rama is the great example of seva."),
+   ("What does “Satyameva Jayate”, India’s national motto, mean?", ["Truth alone wins", "The whole world is one family", "I bow to you", "Lead me to the light"], "Satya means truth, and jayate means wins."),
    ("What does “Vasudhaiva Kutumbakam” mean?", ["The whole world is one family", "Truth alone wins", "I bow to you", "Peace, peace, peace"], "A much-loved Hindu saying."),
-   ("What is the sacred thread ceremony called in Hindi?", ["Janeu", "Rakhi", "Mala", "Mehendi"], "Its Sanskrit name is Upanayana."),
   ]},
  "sites": {
   "title": "Sacred Sites", "page": "holy-places/",
@@ -155,7 +160,8 @@ Q = {
 }
 
 def quiz():
-    data = {k: {"title": v["title"], "page": v["page"], "easy": [list(x) for x in v["easy"]], "challenge": [list(x) for x in v["challenge"]]} for k, v in Q.items()}
+    order = ("gods", "stories", "life", "sites", "beliefs")
+    data = {k: {"title": Q[k]["title"], "page": Q[k]["page"], "easy": [list(x) for x in Q[k]["easy"]], "challenge": [list(x) for x in Q[k]["challenge"]]} for k in order}
     body = f'''<link rel="stylesheet" href="{root}assets/games.css">
 <div class="game card" id="quiz-app" aria-live="polite">
   <div class="screen" data-screen="start">
@@ -185,7 +191,7 @@ def quiz():
 </div>
 {jdata(data)}
 {tryit('<p>Stuck on a question? Every quiz topic links to the page where the answers are. Read it, then come back and beat your score.</p>', "Tip")}'''
-    return page("quiz/", "Quizzes", M, body, lede="Test what you know about beliefs, gods and goddesses, stories, daily life and sacred places, at two levels.",
+    return page("quiz/", "Quizzes", M, body, lede="Test what you know about gods and goddesses, stories, daily life, sacred places and core beliefs, at two levels.",
                 desc="Hinduism quizzes for children at two levels.", scripts=["quiz.js"], emblem=lambda: art.bell("qe"))
 
 # ---------------------------------------------------------------- Pandit-ji

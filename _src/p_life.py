@@ -1,4 +1,4 @@
-"""Day to Day Life: Daily Puja and Prayers, Festivals, Life's Special Moments, Values to Live By."""
+"""Day to Day Life: Daily Puja and Prayers, Festivals, Values to Live By. Also builds Life's Special Moments (the samskaras), which sits under Core Beliefs."""
 from lib import page, fig, deeper, tryit, families, safety, verse, section, esc, drawn
 import art
 
@@ -265,7 +265,7 @@ def samskaras():
 {deeper(f'''<p><b>Antyeshti</b>, “the last offering”, is the samskara at the end of life. Hindus usually cremate the body, often by a river, and the eldest son or another close relative lights the fire. Hindus believe the body returns to the <a href="{root}big-ideas/#elements">five elements</a> it came from, while the soul, the <a href="{root}big-ideas/#atman">Atman</a>, continues its journey. The ashes are later placed in a holy river such as the Ganga.</p>
 <p>For about thirteen days afterwards, the family stays together, prays, and receives visitors who come to comfort them. Each year, many families remember their ancestors with prayers and food offerings called <b>shraddha</b>, especially during the fortnight of <b>Pitru Paksha</b>. These customs help the family to grieve and to remember with love.</p>''', "The last samskara")}
 {families("<p>Which samskaras a family keeps, and how, varies a great deal between regions and communities. Your parents and grandparents are the best people to tell you which ones your family has celebrated, and they may have photos!</p>")}'''
-    return page("samskaras/", "Life's Special Moments", M, body,
+    return page("samskaras/", "Life's Special Moments", "Core Beliefs", body, emblem=lambda: art.kalash("ks"),
                 lede="The 16 samskaras that mark a Hindu life, from before birth to the very end, with seven explained up close.",
                 desc="The 16 Hindu samskaras explained for children, including naming, mundan, Vidyarambh, the sacred thread and the wedding.")
 

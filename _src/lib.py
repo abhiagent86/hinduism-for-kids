@@ -19,23 +19,23 @@ V = _asset_version()
 
 # (menu label, either a path or a list of (label, path, hint))
 MENUS = [
-    ("Core Beliefs", [
-        ("Big Ideas", "big-ideas/", "What Hindus believe, in simple words"),
-        ("Sacred Texts", "sacred-texts/", "The Vedas, the epics and more"),
-        ("Bhagavad Gita", "gita/", "12 verses for young minds"),
-        ("Symbols", "symbols/", "Om, lotus, tilak and more"),
-    ]),
     ("Gods and Goddesses", "gods/"),
     ("Stories", "stories/"),
     ("Day to Day Life", [
         ("Daily Puja and Prayers", "daily-puja/", "Home mandir, puja and mantras"),
         ("Festivals", "festivals/", "12 festivals with 2027 dates"),
-        ("Life's Special Moments", "samskaras/", "The 16 samskaras"),
         ("Values to Live By", "values/", "Eight ways to live well"),
     ]),
     ("Sacred Sites", [
         ("Inside a Mandir", "mandir/", "What to do in a temple"),
         ("Holy Places", "holy-places/", "Pilgrimage map of North India"),
+    ]),
+    ("Core Beliefs", [
+        ("Big Ideas", "big-ideas/", "What Hindus believe, in simple words"),
+        ("Sacred Texts", "sacred-texts/", "The Vedas, the epics and more"),
+        ("Bhagavad Gita", "gita/", "12 verses for young minds"),
+        ("Symbols", "symbols/", "Om, lotus, tilak and more"),
+        ("Life's Special Moments", "samskaras/", "The 16 samskaras"),
     ]),
     ("Play", [
         ("Quizzes", "quiz/", "Test yourself, two levels"),

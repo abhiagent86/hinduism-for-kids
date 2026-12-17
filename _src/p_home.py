@@ -79,4 +79,4 @@ def build():
 </div>{art_hero.mandala()}</div></header>'''
     return [page("", "Hinduism for Kids", "Home", body, kicker="For children aged 6 to 15", hero=hero,
                  lede="Learn what Hindus believe, meet the gods and goddesses, read the great stories, and discover how Hindu families live and celebrate.",
-                 desc="A friendly guide to Hinduism for children aged 6 to 15: beliefs, gods and goddesses, stories, daily life, festivals, sacred places and games.")]
+                 desc="A friendly guide to Hinduism for children aged 6 to 15: gods and goddesses, stories, daily life and festivals, sacred places, core beliefs and games.")]
