@@ -10,17 +10,6 @@ def P(*paras):
 
 # ---------------------------------------------------------------- Daily puja
 def daily_puja():
-    day = [
-        ("Waking up", "Look at the palms of your hands and say the <i>Karagre vasate</i> prayer (below). Many people also touch the ground and say sorry to Mother Earth for stepping on her all day."),
-        ("Greeting elders", "Touch your parents' and grandparents' feet, or fold your hands and say “Pranam”. They bless you in return."),
-        ("Bath and puja", "After a bath and fresh clothes, the family lights a lamp at the home mandir and says a short prayer. Some people offer water to the rising sun."),
-        ("Tilak", "A small tilak on the forehead is a reminder to think good thoughts all day."),
-        ("Before eating", "Say thank you for the food. Many families offer it to God first, then eat it as prasad."),
-        ("Before studying", "A quick prayer to Saraswati, goddess of learning."),
-        ("Evening (sandhya)", "At sunset, a diya is lit at the mandir and often beside the tulsi plant. The family may sing an aarti together."),
-        ("Bedtime", "Think back over your day, say thank you to God, and say sorry for anything you did wrong."),
-    ]
-    day_html = "".join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in day)
     steps = [
         ("Get ready", "Take a bath, put on clean clothes and tidy the mandir. Fill a small pot with fresh water.", ""),
         ("Light the diya", "Light the lamp, with an adult's help, to welcome God's presence. The flame stands for knowledge driving away darkness.", "Fire · Agni"),
@@ -41,9 +30,12 @@ def daily_puja():
         ("To Ganesha, before starting anything", "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥",
          "vakratuṇḍa mahākāya sūryakoṭi samaprabha\nnirvighnaṁ kuru me deva sarvakāryeṣu sarvadā",
          "O Ganesha, with your curved trunk and mighty body, shining like a million suns, please clear the obstacles from everything I do, always."),
-        ("To Saraswati, before studying", "सरस्वति नमस्तुभ्यं वरदे कामरूपिणि।\nविद्यारम्भं करिष्यामि सिद्धिर्भवतु मे सदा॥",
+        ("To Saraswati, before studying", "सरस्वति महाभागे विद्ये कमललोचने।\nविद्यारूपे विशालाक्षि विद्यां देहि नमोऽस्तु ते॥",
+         "sarasvati mahābhāge vidye kamalalocane\nvidyārūpe viśālākṣi vidyāṁ dehi namo'stu te",
+         "O blessed Saraswati, goddess of learning with eyes like lotus petals, you are knowledge itself. Wise, wide-eyed goddess, please give me knowledge. I bow to you."),
+        ("To Saraswati, at the start of a lesson", "सरस्वति नमस्तुभ्यं वरदे कामरूपिणि।\nविद्यारम्भं करिष्यामि सिद्धिर्भवतु मे सदा॥",
          "sarasvati namastubhyaṁ varade kāmarūpiṇi\nvidyārambhaṁ kariṣyāmi siddhir bhavatu me sadā",
-         "O Saraswati, giver of blessings, I bow to you. I am about to start learning; please help me always succeed."),
+         "O Saraswati, giver of blessings who makes good wishes come true, I bow to you. I am starting to learn; please help me always succeed. <i>Many children say both Saraswati prayers together.</i>"),
         ("Before eating · Bhagavad Gita 4.24", "ब्रह्मार्पणं ब्रह्म हविर्ब्रह्माग्नौ ब्रह्मणा हुतम्।\nब्रह्मैव तेन गन्तव्यं ब्रह्मकर्मसमाधिना॥",
          "brahmārpaṇaṁ brahma havir brahmāgnau brahmaṇā hutam\nbrahmaiva tena gantavyaṁ brahma-karma-samādhinā",
          "The offering is God, the food is God, and it is offered by God into the fire of God. Whoever sees God in everything they do will reach God. <i>The “fire” here is the fire of digestion inside you.</i>"),
@@ -75,8 +67,7 @@ def daily_puja():
 .mandir-kit div{{background:#fff;border:2px solid var(--sand);border-radius:14px;padding:10px;text-align:center;font-size:.92rem}}
 .mandir-kit svg{{height:60px;width:auto;display:block;margin:0 auto 4px}}
 </style>
-<ul class="toc"><li><a href="#day">A Hindu day</a></li><li><a href="#mandir">Home mandir</a></li><li><a href="#steps">Daily puja in 7 steps</a></li><li><a href="#mantras">Mantras</a></li><li><a href="#aarti">Aarti</a></li><li><a href="#chalisa">Hanuman Chalisa</a></li><li><a href="#vrat">Fasting days</a></li></ul>
-{section("day", "A Hindu day", f'<ul class="day">{day_html}</ul>', "Hinduism is lived at home as much as in the temple. Here is what an ordinary day can look like in many North Indian families.")}
+<ul class="toc"><li><a href="#mandir">Home mandir</a></li><li><a href="#steps">Daily puja in 7 steps</a></li><li><a href="#mantras">Mantras</a></li><li><a href="#aarti">Aarti</a></li><li><a href="#chalisa">Hanuman Chalisa</a></li><li><a href="#vrat">Fasting days</a></li></ul>
 {section("mandir", "Your home mandir", P("Most Hindu homes have a small shrine called a <b>mandir</b> or <b>puja ghar</b>. It might be a whole room, a wooden cabinet or a single shelf. Many families place it in the north-east of the home, a direction thought to be especially calm and holy.") + '<div class="mandir-kit">' + "".join(f'<div>{svg}<b>{n}</b><br>{d}</div>' for svg, n, d in [
     (art.lotus("mk1"), "Murtis or pictures", "of the family's favourite gods"),
     (art.diya("mk2"), "A diya", "with ghee or oil and a cotton wick"),

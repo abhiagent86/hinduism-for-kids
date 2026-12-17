@@ -60,48 +60,42 @@ def esc(s):
 def rel(root, path):
     return root + path
 
+def _sub_link(root, current_path, label, path, hint="", cls=""):
+    aria = ' aria-current="page"' if path == current_path else ""
+    dp = f' data-p="{path}"' if "#" not in path else ""
+    h = f'<span class="hint">{esc(hint)}</span>' if hint else ""
+    c = f' class="{cls}"' if cls else ""
+    return f'<li{c}><a href="{root}{path}"{dp}{aria}>{esc(label)}{h}</a></li>'
+
 def nav(root, current_path, current_menu):
+    """Top bar: categories only. Each category opens a dropdown of its pages (on hover with a mouse, or on tap)."""
+    from p_gods import DEITIES
+    from p_stories import STORIES
     items = []
     for label, target in MENUS:
         cur = ' class="current"' if label == current_menu else ""
-        if isinstance(target, str):
-            aria = ' aria-current="page"' if target == current_path else ""
-            items.append(f'<li{cur}><a class="top" href="{root}{target}"{aria}>{esc(label)}</a></li>')
+        if target == "gods/":
+            subs = [_sub_link(root, current_path, "All gods and goddesses", "gods/", "Meet all fifteen"),
+                    _sub_link(root, current_path, "The family tree", "gods/#family-tree", "Who is related to whom"),
+                    _sub_link(root, current_path, "Vishnu's ten avatars", "gods/#avatars", "The Dashavatara"),
+                    _sub_link(root, current_path, "Who to pray to, and when", "gods/#when", "")]
+            chips = "".join(f'<a href="{root}gods/#{d[0]}">{esc(d[1])}</a>' for d in DEITIES)
+            subs.append(f'<li class="chips" aria-label="Jump to a god or goddess">{chips}</li>')
+            ul = f'<ul class="sub gods-sub">{"".join(subs)}</ul>'
+        elif target == "stories/":
+            subs = [_sub_link(root, current_path, "All stories", "stories/", "The story library", cls="span")]
+            subs += [_sub_link(root, current_path, x["title"], f"stories/{x['slug']}/") for x in STORIES]
+            ul = f'<ul class="sub cols-2">{"".join(subs)}</ul>'
         else:
-            subs = []
-            for sl, sp, hint in target:
-                aria = ' aria-current="page"' if sp == current_path else ""
-                subs.append(f'<li><a href="{root}{sp}"{aria}>{esc(sl)}<span class="hint">{esc(hint)}</span></a></li>')
-            items.append(f'<li{cur}><details><summary>{esc(label)}</summary><ul class="sub">{"".join(subs)}</ul></details></li>')
+            ul = f'<ul class="sub">{"".join(_sub_link(root, current_path, sl, sp, hint) for sl, sp, hint in target)}</ul>'
+        items.append(f'<li{cur}><details><summary>{esc(label)}</summary>{ul}</details></li>')
     brand_svg = art.diya("nv", "")
     return f'''<nav class="site-nav" aria-label="Main"><div class="nav-in">
 <a class="brand" href="{root}">{brand_svg}Hinduism <span>for Kids</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menus">Menu</button>
-<ul class="menus" id="menus">{"".join(items)}</ul></div>{tabs(root, current_path)}</nav>'''
+<ul class="menus" id="menus">{"".join(items)}</ul></div></nav>'''
 
 SHORT = {"Daily Puja and Prayers": "Daily Puja", "Life's Special Moments": "Samskaras", "Values to Live By": "Values", "Gods and Goddesses": "Gods & Goddesses"}
-
-def all_pages():
-    out = [("Home", "", "")]
-    for label, target in MENUS:
-        if isinstance(target, str):
-            out.append((SHORT.get(label, label), target, label))
-        else:
-            for sl, sp, _ in target:
-                out.append((SHORT.get(sl, sl), sp, label))
-    return out
-
-def tabs(root, current_path):
-    lis, last = [], None
-    cur_group = None
-    for t, p, g in all_pages():
-        if g != last and g:
-            lis.append(f'<li class="tab-group" aria-hidden="true">{esc(SHORT.get(g, g))}</li>')
-        last = g
-        is_cur = (p == current_path) or (p == "stories/" and current_path.startswith("stories/"))
-        aria = ' aria-current="page"' if is_cur else ""
-        lis.append(f'<li><a href="{root}{p}" data-p="{p}"{aria}>{esc(t)}</a></li>')
-    return f'<div class="tabs"><ul aria-label="All pages">{"".join(lis)}</ul></div>'
 
 def subnav(root, current_path, current_menu):
     for label, target in MENUS:

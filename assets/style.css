@@ -163,8 +163,8 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){.hero.dusk *{animation:none!important}.hero.dusk .shoot{display:none}}
 @media print{.hh-sky,.skyline,.hh-ring{display:none}.hero.dusk{background:none;color:var(--ink)}.hero.dusk .lede{color:var(--ink)}}
 
-[id]{scroll-margin-top:136px}
-@media (max-width:760px){[id]{scroll-margin-top:96px}}
+[id]{scroll-margin-top:84px}
+@media (max-width:760px){[id]{scroll-margin-top:76px}}
 /* ---------- Brahman vs Brahma comparison ---------- */
 .vs{margin:18px 0;border:2px solid var(--marigold);border-radius:20px;background:linear-gradient(180deg,#fff8e6,#fff);padding:16px 18px;box-shadow:var(--shadow)}
 .vs-h{margin:0 0 12px;font:800 1.25rem var(--font-display);color:var(--maroon)}
@@ -218,6 +218,23 @@ p{margin:0 0 1em}
 .qp.on .qp-ic{background:var(--marigold)}
 .qp:focus-visible{outline:3px solid var(--peacock);outline-offset:3px}
 @media (max-width:520px){.qpick{grid-template-columns:1fr}.qp{padding:12px}}
+
+/* ---------- Category dropdowns ---------- */
+.sub::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.menus>li:nth-last-child(-n+2) .sub{left:auto;right:0}
+.sub a{position:relative}
+.sub a.read{padding-right:30px}
+.sub a.read::after{content:"✓";position:absolute;right:10px;top:8px;color:var(--leaf);font-weight:800}
+.sub a[aria-current="page"].read::after{color:#9fe08a}
+.sub.cols-2{min-width:480px;columns:2;column-gap:4px}
+.sub.cols-2 li{break-inside:avoid}
+.sub.cols-2 li:not(.span) a{padding:6px 10px;font-size:.94rem;line-height:1.25}
+.sub.cols-2 li.span{column-span:all;border-bottom:1px solid var(--sand);margin-bottom:4px;padding-bottom:4px}
+.sub.gods-sub{min-width:420px}
+.sub .chips{display:flex;flex-wrap:wrap;gap:5px;padding:8px 6px 4px;margin-top:4px;border-top:1px solid var(--sand)}
+.sub .chips a{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--paper-2);font-size:.86rem;font-weight:700}
+.sub .chips a:hover{background:var(--marigold);color:var(--maroon-deep)}
+@media (max-width:1060px){.sub.cols-2{columns:1;min-width:0}.sub.gods-sub{min-width:0}.sub::before{display:none}}
 
 /* ---------- Layout ---------- */
 .wrap{max-width:1000px;margin:0 auto;padding:30px 18px 60px}

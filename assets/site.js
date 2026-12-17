@@ -20,6 +20,13 @@
         if (nav.classList.contains('open')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menu'; }
       }
     });
+    var hoverOK = window.matchMedia('(hover: hover) and (pointer: fine)');
+    document.querySelectorAll('.menus > li').forEach(function (li) {
+      var d = li.querySelector('details'), t;
+      if (!d) return;
+      li.addEventListener('mouseenter', function () { if (!hoverOK.matches || window.innerWidth <= 1060) return; clearTimeout(t); all.forEach(function (o) { if (o !== d) o.open = false; }); d.open = true; });
+      li.addEventListener('mouseleave', function () { if (!hoverOK.matches || window.innerWidth <= 1060) return; t = setTimeout(function () { d.open = false; }, 200); });
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') all.forEach(function (d) { d.open = false; });
     });
@@ -56,10 +63,8 @@ window.HFK = (function () {
   function findStage(st, p) { var f = null; st.forEach(function (s) { s.items.forEach(function (it) { if (it.p === p) f = s; }); }); return f; }
   HFK.quest = { quests: QS, mode: MODE, stages: Q, isDone: isDone, counts: counts, next: next };
 
-  /* Ticks on the page tabs, and keep the current tab in view. */
-  document.querySelectorAll('.tabs a[data-p]').forEach(function (a) { if (HFK.get('read:' + a.dataset.p, false)) a.classList.add('read'); });
-  var strip = document.querySelector('.tabs'), cur = strip && strip.querySelector('a[aria-current]');
-  if (cur) strip.scrollLeft = cur.offsetLeft - strip.clientWidth / 2 + cur.offsetWidth / 2;
+  /* Ticks beside pages already read, in the menu dropdowns. */
+  document.querySelectorAll('.site-nav a[data-p]').forEach(function (a) { if (HFK.get('read:' + a.dataset.p, false)) a.classList.add('read'); });
 
   /* Story library: tick stories already read. */
   document.querySelectorAll('.tiles a[href*="stories/"]').forEach(function (a) {
@@ -93,7 +98,7 @@ window.HFK = (function () {
       } else {
         nx.innerHTML = '🎉 You have completed the whole ' + qt + '! <a href="' + ROOT + '#quest">Get your certificate</a>';
       }
-      var tab = document.querySelector('.tabs a[data-p="' + p + '"]'); if (tab) tab.classList.toggle('read', on);
+      document.querySelectorAll('.site-nav a[data-p="' + p + '"]').forEach(function (a) { a.classList.toggle('read', on); });
     }
     btn.addEventListener('click', function () { HFK.set('read:' + p, !HFK.get('read:' + p, false)); paint(); });
     paint();
