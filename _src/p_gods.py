@@ -135,9 +135,9 @@ AVATARS = [
 ]
 
 def tree():
-    def node(id_, name, rel=""):
+    def node(id_, name, rel="", href=None):
         r = f'<span class="rel">{rel}</span>' if rel else ""
-        return f'<a class="node" href="#{id_}"><img src="{root}assets/gods/{id_}-head.svg" alt="" loading="lazy">{r}<b>{name}</b></a>'
+        return f'<a class="node" href="{href or "#" + id_}"><img src="{root}assets/gods/{id_}-head.svg" alt="" loading="lazy">{r}<b>{name}</b></a>'
     def couple(a, b):
         return f'<div class="couple">{node(a[0], a[1])}<span class="amp">+</span>{node(b[0], b[1])}</div>'
     cols = [
@@ -146,7 +146,7 @@ def tree():
          [("avatars of Vishnu", [node("rama","Rama","7th avatar") + node("sita","Sita","his wife"), node("krishna","Krishna","8th avatar") + node("radha","Radha","his beloved")]),
           ("devotee of Rama", [node("hanuman","Hanuman","")])], "Vishnu comes to Earth as avatars; Lakshmi comes with him."),
         ("The transformer", couple(("shiva","Shiva"),("parvati","Parvati")),
-         [("their sons", [node("ganesha","Ganesha","") + '<span class="node plain"><b>Kartikeya</b></span>']),
+         [("their sons", [node("ganesha","Ganesha","") + node("kartikeya","Kartikeya","", href=root + "stories/ganesha-race/")]),
           ("Parvati's fierce forms", [node("durga","Durga","") + node("kali","Kali","")]),
 ], "Shiva and Parvati live on Mount Kailash."),
     ]

@@ -532,6 +532,80 @@ def ganga():
                   arms_front=[([FSL, (104, 184), (112, 204)], "fist"), ([FSR, (194, 182), (188, 158)], "fist")],
                   objects_front=o_kalash(112, 196, 0.55) + o_lotus(188, 146, 0.72, "#f48fb1"))
 
+def _peacock_fan(cx=150, cy=236, R=128):
+    out = []
+    for layer, (r, n, a0, a1) in enumerate(((R, 15, 196, 344), (R * 0.72, 11, 204, 336))):
+        for k in range(n):
+            a = math.radians(a0 + (a1 - a0) * k / (n - 1))
+            x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+            out.append(f'<path d="M{cx} {cy} L{x:.1f} {y:.1f}" stroke="#2f7d4f" stroke-width="2" opacity=".8"/>')
+            for j in range(1, 6):
+                t = j / 6
+                bx, by = cx + r * t * math.cos(a), cy + r * t * math.sin(a)
+                out.append(f'<ellipse cx="{bx:.1f}" cy="{by:.1f}" rx="7" ry="2.2" transform="rotate({math.degrees(a)+90:.0f} {bx:.1f} {by:.1f})" fill="#3f9a5a" opacity=".55"/>')
+            rot = math.degrees(a) + 90
+            out.append(f'<g transform="translate({x:.1f} {y:.1f}) rotate({rot:.0f})"><ellipse rx="11" ry="14" fill="#2f8a5a"/><ellipse rx="8" ry="10.5" fill="#d8b23a"/>'
+                       f'<ellipse rx="6" ry="8" fill="#1d6fa8"/><ellipse cy="1" rx="3.4" ry="4.6" fill="#122a5c"/></g>')
+    return "".join(out)
+
+def _peacock(x, y, s=1.0, flip=False):
+    f = -1 if flip else 1
+    return (f'<g transform="translate({x} {y}) scale({s*f} {s})">'
+            '<path d="M-30 6 C-60 10 -76 22 -86 34 L-60 30 C-50 22 -40 16 -28 14Z" fill="#2f8a5a"/>'
+            '<circle cx="-78" cy="30" r="5" fill="#1d6fa8" stroke="#d8b23a" stroke-width="1.5"/><circle cx="-62" cy="25" r="4" fill="#1d6fa8" stroke="#d8b23a" stroke-width="1.2"/>'
+            '<ellipse cx="-6" cy="6" rx="28" ry="16" fill="#1f5fa8" stroke="#163f73" stroke-width="1.4"/>'
+            '<path d="M-14 0 Q-4 -6 8 0 Q-4 4 -14 0Z" fill="#2f8a5a" opacity=".8"/>'
+            '<path d="M14 -2 C20 -18 16 -34 22 -44 C26 -50 34 -48 34 -42 C30 -34 28 -22 24 -6Z" fill="#1f5fa8" stroke="#163f73" stroke-width="1.3"/>'
+            '<circle cx="29" cy="-44" r="6" fill="#1f5fa8"/><path d="M34 -44 l8 2 l-8 3Z" fill="#e0a92b"/><circle cx="30" cy="-45" r="1.6" fill="#fff"/><circle cx="30.4" cy="-45" r=".8" fill="#111"/>'
+            '<path d="M28 -50 l-3 -9 M31 -50 l0 -10 M34 -49 l3 -9" stroke="#163f73" stroke-width="1.2"/><circle cx="25" cy="-59" r="1.8" fill="#1f5fa8"/><circle cx="31" cy="-60" r="1.8" fill="#1f5fa8"/><circle cx="37" cy="-58" r="1.8" fill="#1f5fa8"/>'
+            '<path d="M-10 20 v14 M2 20 v14" stroke="#c9a24a" stroke-width="2.4" stroke-linecap="round"/><path d="M-14 34 h8 M-2 34 h8" stroke="#c9a24a" stroke-width="2"/></g>')
+
+def kartikeya():
+    """Kartikeya (Skanda, Murugan): the young commander of the gods, with his spear (vel) and his peacock."""
+    u, skin = "kt", "#f0b27a"
+    head = std_head(skin, face_kw={"lips": "#a8454f"}, forehead=male_hairline() + tilak_shaiva(112) + '<circle cx="150" cy="116" r="3" fill="#c62a24"/>', top=crown_tall(u, 106, 66))
+    lower = dhoti("#d9381e", "#ffcf3f", sash="#2e8b57") + feet(skin)
+    upper = thread() + chain() + garland(["#ffd23f", "#ff7a3d", "#ffffff"], bottom=252)
+    vel = ('<path d="M96 330 V78" stroke="#8a5a1c" stroke-width="5" stroke-linecap="round"/><path d="M96 330 V78" stroke="#c98e45" stroke-width="2.4"/>'
+           f'<path d="M96 40 C108 54 108 70 96 82 C84 70 84 54 96 40Z" fill="{GOLD}" stroke="{GOLD_D}" stroke-width="1.6"/><path d="M96 48 V76" stroke="{RED}" stroke-width="2"/>'
+           f'<rect x="90" y="80" width="12" height="6" rx="2" fill="{GOLD}" stroke="{GOLD_D}"/><circle cx="96" cy="92" r="3" fill="{RED}"/>')
+    return figure(u, outer="#145c4f", inner="#e6f5ef", glow="#ffd56b", skin=skin, back=ground("#d9c79a"),
+                  behind=_peacock_fan(), hair=std_hair(), lower=lower, upper=upper, head=head,
+                  arms_front=[([SL, (90, 188), (97, 168)], "fist"), ([SR, (206, 186), (196, 158)], "palm")],
+                  objects_front=vel + fist_s(97, 168, skin), over=_peacock(236, 304, 0.95, flip=False))
+
+def _old_face(skin, female):
+    beard = '<path d="M122 152 C122 192 136 210 150 214 C164 210 178 192 178 152 C170 172 160 178 150 178 C140 178 130 172 122 152Z" fill="#f4f1ea" stroke="#c9c2b4" stroke-width="1.5"/>'
+    hair = (female_hair("#e8e4dc") if female else male_hairline("#d9d2c5"))
+    lines = '<path d="M134 112 q16 -6 32 0 M138 120 q12 -4 24 0" stroke="#c48a64" stroke-width="1.6" fill="none"/>'
+    return ears(skin) + face(skin, female=female, beard=None if female else beard, lips="#a8454f", blush=False) + _closed_eyes(skin) + hair + lines
+
+def shravan():
+    """Shravan Kumar carrying his blind parents in two baskets on a pole across his shoulders."""
+    u, skin = "sv", "#e7b48a"
+    bun = '<circle cx="150" cy="92" r="15" fill="#1d1410"/><path d="M138 100 q12 -6 24 0" stroke="#f28c28" stroke-width="3" fill="none"/>'
+    head = std_head(skin, face_kw={"lips": "#a8454f"}, forehead=male_hairline() + tilak_v(108), top=bun)
+    lower = legs(skin) + dhoti("#fffaf0", "#f2d9b0", border="#f28c28", sash="#f28c28", short=True) + feet(skin, anklet=False)
+    pole = ('<path d="M30 132 Q150 142 270 132" stroke="#8a6a2c" stroke-width="8" fill="none" stroke-linecap="round"/>'
+            '<path d="M30 132 Q150 142 270 132" stroke="#c9a65a" stroke-width="4" fill="none" stroke-linecap="round"/>'
+            + "".join(f'<path d="M{x} {131+0.0008*(x-150)**2*-1+6:.0f} v-7" stroke="#8a6a2c" stroke-width="2"/>' for x in (60, 110, 190, 240)))
+    upper = thread() + '<path d="M104 140 C110 132 122 132 130 138 L120 200 L110 198Z" fill="#f28c28" opacity=".9"/>' + pole
+    def basket(cx, female):
+        sk = "#e9bf98"
+        body = (f'<ellipse cx="{cx}" cy="214" rx="20" ry="11" fill="{"#e9733a" if female else "#fffaf0"}" stroke="#a8641e" stroke-width="1.2"/>'
+                + hk(cx, 190, 0.34, _old_face(sk, female)))
+        ropes = "".join(f'<path d="M{cx} 132 L{cx+dx} 212" stroke="#7a5a2c" stroke-width="1.6"/>' for dx in (-28, 28))
+        bask = (f'<path d="M{cx-30} 212 L{cx+30} 212 L{cx+24} 262 L{cx-24} 262Z" fill="#c98e45" stroke="#7a4a1c" stroke-width="1.5"/>'
+                + "".join(f'<path d="M{cx-29+k*0.6:.0f} {222+k*10} H{cx+29-k*0.6:.0f}" stroke="#a5702f" stroke-width="1.4"/>' for k in range(4))
+                + "".join(f'<path d="M{cx+dx} 213 L{cx+dx*0.8:.0f} 261" stroke="#a5702f" stroke-width="1.2"/>' for dx in (-18, -6, 6, 18))
+                + f'<rect x="{cx-32}" y="208" width="64" height="7" rx="3" fill="#a5702f" stroke="#7a4a1c"/>')
+        return ropes + body + bask
+    hills = '<path d="M34 250 Q80 200 130 246 Q180 196 230 244 Q250 226 266 236 L266 330 L34 330Z" fill="#cfe3b8" opacity=".7"/>'
+    return figure(u, outer="#7a4a1c", inner="#fff1d0", glow="", skin=skin, back=hills + ground("#d9c79a"),
+                  hair="", lower=lower, upper=upper, head=head,
+                  arms_front=[([SL, (90, 176), (84, 136)], "fist"), ([SR, (210, 176), (216, 136)], "fist")],
+                  over=basket(66, False) + basket(234, True))
+
 FIGS = {"ganesha": ganesha, "shiva": shiva, "parvati": parvati, "vishnu": vishnu, "lakshmi": lakshmi, "brahma": brahma,
         "saraswati": saraswati, "rama": rama, "sita": sita, "hanuman": hanuman, "krishna": krishna, "radha": radha,
-        "durga": durga, "kali": kali, "ganga": ganga}
+        "durga": durga, "kali": kali, "ganga": ganga, "kartikeya": kartikeya, "shravan": shravan}

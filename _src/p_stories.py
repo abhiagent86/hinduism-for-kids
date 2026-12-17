@@ -231,7 +231,7 @@ add(slug="shravan-kumar", title="Shravan Kumar", dev="श्रवण कुम�
            "In India, someone who looks after their parents with great devotion is still called “a real Shravan Kumar”."),
     source="Valmiki Ramayana, Ayodhya Kanda")
 
-STORY_CAST = {'hanuman-sun': ['hanuman'], 'krishna-vrindavan': ['krishna', 'radha'], 'mahabharata': ['krishna'], 'prahlad-holika': ['vishnu'], 'durga-mahishasura': ['durga', 'kali'], 'ganesha-birth': ['parvati', 'ganesha', 'shiva'], 'ganesha-race': ['ganesha', 'parvati', 'shiva'], 'ganga-to-earth': ['ganga', 'shiva'], 'churning-ocean': ['vishnu', 'lakshmi', 'shiva'], 'parvati-shiva': ['parvati', 'shiva'], 'dhruva': ['vishnu'], 'ramayana': ['rama', 'sita', 'hanuman']}
+STORY_CAST = {'hanuman-sun': ['hanuman'], 'shravan-kumar': ['shravan'], 'krishna-vrindavan': ['krishna', 'radha'], 'mahabharata': ['krishna'], 'prahlad-holika': ['vishnu'], 'durga-mahishasura': ['durga', 'kali'], 'ganesha-birth': ['parvati', 'ganesha', 'shiva'], 'ganesha-race': ['ganesha', 'kartikeya', 'shiva'], 'ganga-to-earth': ['ganga', 'shiva'], 'churning-ocean': ['vishnu', 'lakshmi', 'shiva'], 'parvati-shiva': ['parvati', 'shiva'], 'dhruva': ['vishnu'], 'ramayana': ['rama', 'sita', 'hanuman']}
 
 def story_page(i, s):
     prev_s = STORIES[i - 1] if i > 0 else None

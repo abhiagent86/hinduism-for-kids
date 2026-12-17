@@ -210,7 +210,7 @@ def fig(key, caption, cls="", width=640, alt=None):
 
 NAMES = {"ganesha": "Ganesha", "shiva": "Shiva", "parvati": "Parvati", "vishnu": "Vishnu", "lakshmi": "Lakshmi", "brahma": "Brahma",
          "saraswati": "Saraswati", "rama": "Rama", "sita": "Sita", "hanuman": "Hanuman", "krishna": "Krishna", "radha": "Radha",
-         "durga": "Durga", "kali": "Kali", "ganga": "Ganga Maa"}
+         "durga": "Durga", "kali": "Kali", "ganga": "Ganga Maa", "kartikeya": "Kartikeya", "shravan": "Shravan Kumar"}
 
 def drawn(id_, caption="", cls=""):
     cap = f"<figcaption>{caption}</figcaption>" if caption else ""
