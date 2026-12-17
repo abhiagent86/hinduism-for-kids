@@ -188,6 +188,25 @@ p{margin:0 0 1em}
 .note-vs{background:#f6f2ff;border-left:4px solid #6b4fb8;border-radius:8px;padding:6px 10px;font-size:.95rem}
 @media (max-width:520px){.vs{padding:14px 12px}.vs-pic{width:72px;height:72px}.vs-rows dd span{font-size:.92rem;padding:7px 8px}}
 
+/* ---------- The four yugas ---------- */
+.yuga-bar{display:grid;grid-template-columns:4fr 3fr 2fr 1fr auto;gap:3px;align-items:stretch;margin:18px 0 6px;font:800 .82rem var(--font-display)}
+.yuga-bar span{padding:10px 6px;text-align:center;border-radius:8px;color:#2b1d14;overflow:hidden;white-space:nowrap;text-overflow:clip}
+.yuga-bar i{font-style:normal;font-size:1.4rem;color:var(--maroon);padding:0 4px;align-self:center}
+.yb-satya,.yg-satya{--yc:#f2c14e}.yb-treta,.yg-treta{--yc:#c9ccd6}.yb-dvapara,.yg-dvapara{--yc:#cd8a4a}.yb-kali,.yg-kali{--yc:#8a8f9b}
+.yuga-bar span{background:var(--yc)}
+.yuga-cap{font-size:.92rem;color:var(--ink-soft);margin:0 0 14px}
+.yugas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.yuga{background:#fff;border:2px solid var(--sand);border-top:8px solid var(--yc);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.yuga h3{margin:0 0 4px;font-size:1.2rem}
+.yuga .dev{font-family:var(--font-sanskrit);font-weight:400;color:var(--maroon)}
+.yg-metal{margin:0;font:800 .74rem var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--peacock)}
+.yuga .bull{display:block;width:100%;max-width:200px;height:auto;margin:4px auto 0}
+.yg-legs{text-align:center;margin:0 0 8px;font-size:.92rem}
+.yuga dl{margin:0}
+.yuga dt{font:800 .74rem var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--saffron-deep,#c2410c);margin-top:8px}
+.yuga dd{margin:2px 0 0;font-size:.96rem}
+@media (max-width:520px){.yuga-bar{font-size:.68rem}.yuga-bar span{padding:8px 2px}}
+
 /* ---------- Layout ---------- */
 .wrap{max-width:1000px;margin:0 auto;padding:30px 18px 60px}
 .section{margin:0 0 44px}

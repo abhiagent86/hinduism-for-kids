@@ -80,6 +80,53 @@ BRAHMAN_VS_BRAHMA = f"""<div class="vs" id="brahman-vs-brahma" role="group" aria
 <p class="vs-tip"><b>Memory trick:</b> the extra <b>n</b> in Brahma<b>n</b> stands for <b>never-ending</b>. And how are they linked? Many Hindus say Brahma, Vishnu and Shiva are three faces of the one Brahman, like three rays of the same sun.</p>
 </div>"""
 
+def _bull(legs, col="#fffaf0"):
+    """The bull of dharma, side view, standing on `legs` legs; the missing legs are faint outlines."""
+    out = "#b9a98f"
+    xs = [-30, -18, 20, 32]
+    keep = {4: xs, 3: [-30, 20, 32], 2: [-18, 20], 1: [20]}[legs]
+    L = ""
+    for x in xs:
+        if x in keep:
+            L += f'<rect x="{x-4}" y="12" width="8" height="24" rx="3" fill="{col}" stroke="{out}" stroke-width="1.4"/><rect x="{x-4}" y="32" width="8" height="5" rx="1.5" fill="#5a4636"/>'
+        else:
+            L += f'<rect x="{x-4}" y="12" width="8" height="24" rx="3" fill="none" stroke="{out}" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>'
+    beads = "".join(f'<circle cx="{34+k*3.2:.1f}" cy="{-2+abs(k-2)*-1.6+8:.1f}" r="2.1" fill="{c}"/>' for k, c in enumerate(["#ff7a3d", "#ffd23f", "#ff7a3d", "#ffd23f", "#ff7a3d"]))
+    return (f'<svg viewBox="-70 -46 140 92" class="bull" aria-hidden="true"><path d="M-64 40 H64" stroke="#c9b48a" stroke-width="2" stroke-linecap="round"/>'
+            f'<path d="M-40 -6 C-52 0 -54 14 -50 26" stroke="{out}" stroke-width="2.6" fill="none"/><path d="M-50 24 l-4 8 l6 -2 l2 6 l3 -9Z" fill="#5a4636"/>'
+            + L +
+            f'<ellipse cx="0" cy="0" rx="42" ry="20" fill="{col}" stroke="{out}" stroke-width="1.6"/>'
+            f'<path d="M14 -18 C20 -32 34 -30 36 -16Z" fill="{col}" stroke="{out}" stroke-width="1.6"/>'
+            f'<path d="M-14 -16 Q0 -22 14 -16 L12 -4 Q0 -8 -12 -4Z" fill="#c8102e"/><path d="M-12 -10 Q0 -14 12 -10" stroke="#ffcf3f" stroke-width="2" fill="none"/>'
+            f'<ellipse cx="48" cy="-10" rx="13" ry="11" fill="{col}" stroke="{out}" stroke-width="1.6"/><ellipse cx="56" cy="-4" rx="6" ry="5" fill="#f3d6c4"/>'
+            f'<path d="M40 -18 C36 -30 42 -34 46 -30 M52 -19 C54 -31 62 -32 62 -26" stroke="#8a7a62" stroke-width="3" fill="none" stroke-linecap="round"/>'
+            f'<path d="M37 -14 l-8 -4 l2 7Z" fill="{col}" stroke="{out}" stroke-width="1.2"/><circle cx="50" cy="-12" r="1.9" fill="#2b1d14"/><circle cx="57" cy="-5" r="1" fill="#2b1d14"/>'
+            + beads + '</svg>')
+
+YUGAS = [
+    ("satya", "Satya Yuga", "सत्य युग", "The age of truth", "gold", "#f2c14e", 4, "1,728,000 years",
+     "Everyone was truthful and kind, and people lived very long lives. Goodness stood strong on all four legs.",
+     "Meditation", "Matsya, Kurma, Varaha and Narasimha, who saved the boy <a href=\"{root}stories/prahlad-holika/\">Prahlad</a>"),
+    ("treta", "Treta Yuga", "त्रेता युग", "The silver age", "silver", "#c9ccd6", 3, "1,296,000 years",
+     "Most people were still good, but some began to be greedy and proud. Goodness stood on three legs.",
+     "Yajna, offerings into a sacred fire (try a <a href=\"{root}pandit-ji/\">havan</a>)", "Vamana, Parashurama and <a href=\"{root}stories/ramayana/\">Rama</a>"),
+    ("dvapara", "Dvapara Yuga", "द्वापर युग", "The bronze age", "bronze", "#cd8a4a", 2, "864,000 years",
+     "Good and bad were mixed half and half. It ended when Krishna left the world, after the great war of the Mahabharata.",
+     "Worship of God in temples (<a href=\"{root}daily-puja/\">puja</a>)", "<a href=\"{root}stories/mahabharata/\">Krishna</a>, with his brother Balarama"),
+    ("kali", "Kali Yuga", "कलि युग", "The iron age: now!", "iron", "#6b6f7a", 1, "432,000 years",
+     "The age we live in today. Tradition says it began about 5,000 years ago. Quarrels and selfishness are common, but there is good news: in this age even a little goodness counts for a lot.",
+     "Simply saying or singing God’s name with love", "Kalki, on a white horse, is still to come at the very end. Then the wheel turns and a new Satya Yuga begins!"),
+]
+
+def _yugas_html():
+    bar = '<div class="yuga-bar" aria-hidden="true">' + "".join(f'<span class="yb-{k}">{name.split()[0]}</span>' for k, name, *_ in YUGAS) + '<i>↻</i></div>'
+    cards = []
+    for k, name, dev, what, metal, col, legs, length, life, way, avatars in YUGAS:
+        cards.append(f'<article class="yuga yg-{k}"><p class="yg-metal">{what}</p><h3>{name} <span class="dev">{dev}</span></h3>'
+                     f'{_bull(legs)}<p class="yg-legs">Dharma stands on <b>{["", "one leg", "two legs", "three legs", "four legs"][legs]}</b></p>'
+                     f'<dl><dt>How long</dt><dd>{length}</dd><dt>Life then</dt><dd>{life}</dd><dt>Best way to God</dt><dd>{way}</dd><dt>Avatars of Vishnu</dt><dd>{avatars}</dd></dl></article>')
+    return bar + '<p class="yuga-cap">One full turn of the wheel: each age is shorter than the one before (4 : 3 : 2 : 1), and then it all begins again.</p><div class="yugas">' + "".join(cards) + '</div>'
+
 def big_ideas():
     ideas = []
     ideas.append(section("brahman", 'Brahman: one great reality', f'''
@@ -129,6 +176,17 @@ def big_ideas():
 <p>The karma we create helps to shape the next life. That is one more reason to live kindly.</p>
 {verse("Bhagavad Gita 2.22", "वासांसि जीर्णानि यथा विहाय\nनवानि गृह्णाति नरोऽपराणि।", "vāsāṁsi jīrṇāni yathā vihāya\nnavāni gṛhṇāti naro'parāṇi", "<b>Meaning:</b> Just as a person throws away worn-out clothes and puts on new ones, the soul leaves a worn-out body and takes a new one.")}'''))
 
+    ideas.append(section("yugas", 'The four yugas: the great ages of time', f'''
+<p>Many people picture time as a straight line, from the past to the future. Hindus picture it as a great <b>wheel</b> that turns again and again. Each turn of the wheel has four ages called <b>yugas</b> <span class="dev">(युग)</span>. Each age is shorter than the one before, and in each one goodness grows a little weaker.</p>
+<p>The old stories picture <a href="#dharma">dharma</a>, goodness itself, as a <b>bull</b>. In the first age the bull stands firmly on four legs. In each age after that, it loses one leg. Today, in the fourth age, it is balancing on just one!</p>
+{_yugas_html()}
+<div class="callout families"><b class="h">Don’t mix them up!</b><p>The <b>Kali</b> of Kali Yuga <span class="dev">(कलि)</span> means “quarrel” or “the losing throw of the dice”. It is a different word from the goddess <a href="{root}gods/#kali">Kali</a> <span class="dev">(काली)</span>, who fights evil and protects her devotees.</p></div>
+{tryit("<p>Make a time strip. Draw ten squares in a row. Colour 4 squares gold for Satya Yuga, 3 silver for Treta Yuga, 2 bronze for Dvapara Yuga and 1 grey for Kali Yuga. That is the shape of one turn of the wheel of time. Now draw an arrow from the end back to the start!</p>")}
+{deeper('''<p>The four ages are named after throws in an ancient dice game: <b>Krita</b> (another name for Satya Yuga) was the best throw, worth 4; then <b>Treta</b> (3), <b>Dvapara</b> (2) and <b>Kali</b> (1), the losing throw.</p>
+<p>Add the four ages together and you get one <b>mahayuga</b> (great age) of <b>4,320,000 years</b>. A thousand mahayugas make a <b>kalpa</b>: one single day in the life of <a href="#brahman-vs-brahma">Lord Brahma</a>, about 4.32 billion years. His night is just as long, and while he sleeps the universe rests. Tradition dates the start of Kali Yuga to <b>3102 BCE</b>, when Krishna left the world.</p>
+<p>The Bhagavata Purana names the bull's four legs as <b>tapas</b> (self-discipline), <b>shaucha</b> (cleanliness), <b>daya</b> (compassion) and <b>satya</b> (truthfulness). In Kali Yuga only truthfulness is left, which is why telling the truth matters so much today. The same text says that in this age, singing God's name is enough to reach God.</p>
+<p>Other cultures had similar ideas. The ancient Greek poet Hesiod also described ages of gold, silver, bronze and iron, each worse than the one before.</p>''')}'''))
+
     ideas.append(section("moksha", 'Moksha: freedom', f'''
 <p>The final goal for Hindus is <b>moksha</b> <span class="dev">(मोक्ष)</span>: freedom from the wheel of rebirth. When the soul is free, it is at peace with God for ever, like a river that has finally reached the ocean.</p>
 <p>Hindus say there are several paths to moksha, and people can follow the one that suits them: <b>bhakti</b> (loving devotion to God), <b>karma</b> (doing good work without selfishness) and <b>jnana</b> (seeking true knowledge). Many people mix all three.</p>'''))
@@ -156,10 +214,10 @@ def big_ideas():
 <p>Think of your mother. To you she is “Mum”. To your grandparents she is a daughter. To her pupils she might be “Miss”. She is one person with many roles. In the same way, Vishnu shows God as the protector, Saraswati shows God as wisdom, and Ganesha shows God as the one who clears the way. You can meet them all on the <a href="{root}gods/">Gods and Goddesses</a> page.</p>
 {families("<p>Hindu families are wonderfully varied. Some pray mostly to Krishna or Rama, some to Shiva, and some to the Goddess. Many keep pictures of several deities in their home mandir. Ask your family which forms of God are special to them, and why.</p>")}'''))
 
-    toc = '<ul class="toc">' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in [("brahman","Brahman"),("atman","Atman"),("elements","Five elements"),("dharma","Dharma"),("karma","Karma"),("samsara","Samsara"),("moksha","Moksha"),("goals","Four goals"),("ashramas","Four stages of life"),("many-forms","Many forms")]) + '</ul>'
+    toc = '<ul class="toc">' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in [("brahman","Brahman"),("atman","Atman"),("elements","Five elements"),("dharma","Dharma"),("karma","Karma"),("samsara","Samsara"),("yugas","Four yugas"),("moksha","Moksha"),("goals","Four goals"),("ashramas","Four stages of life"),("many-forms","Many forms")]) + '</ul>'
     body = toc + "".join(ideas)
     return page("big-ideas/", "Big Ideas", M, body,
-                lede="Ten ideas at the heart of Hinduism, explained simply. Open the blue boxes when you're ready to go deeper.",
+                lede="Eleven ideas at the heart of Hinduism, explained simply. Open the blue boxes when you're ready to go deeper.",
                 desc="Brahman, Atman, dharma, karma, samsara and moksha explained for children aged 6 to 15.")
 
 def sacred_texts():
