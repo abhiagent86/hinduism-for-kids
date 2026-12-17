@@ -272,7 +272,7 @@ VALUES = [
   "<b>Hanuman</b> served Rama with total devotion and never asked for a reward. When Rama tried to thank him, Hanuman said that serving was reward enough (<a href=\"{root}gods/#hanuman\">meet Hanuman</a>).",
   "Do one secret good deed this week: something helpful that nobody finds out you did."),
  ("daan", "Daan", "दान", "Giving and sharing", "Sharing what you have: food, money, clothes, time or skills. The best giving is done happily, without showing off.",
-  "Krishna gave his poor friend <a href=\"{root}stories/krishna-sudama/\">Sudama</a> everything, quietly, without being asked.",
+  "Karna, a great warrior in the <a href=\"{root}stories/mahabharata/\">Mahabharata</a>, was called <i>Daanveer</i>, “the hero of giving”, because he never turned away anyone who asked him for help.",
   "Sort out toys or books you've outgrown and give them to children who need them."),
  ("daya", "Daya", "दया", "Compassion", "Feeling other people's pain as if it were your own, and wanting to help.",
   "King <b>Shibi</b> once sheltered a frightened dove from a hungry hawk. When the hawk demanded its meal, Shibi offered to give himself instead of the dove. The hawk and the dove turned out to be gods testing him, and they blessed him for his great kindness.",

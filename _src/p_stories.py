@@ -1,4 +1,4 @@
-"""Stories: a library page and fifteen story pages."""
+"""Stories: a library page and thirteen story pages."""
 from lib import page, fig, deeper, tryit, families, teaches, section, esc, cast
 import art
 
@@ -67,6 +67,22 @@ add(slug="ramayana", title="The Ramayana", dev="रामायण", short="The 
            "Something to think about: Rama is praised for keeping his father's promise, yet that promise caused a lot of pain. When should a promise be kept no matter what?"),
     source="Valmiki Ramayana; Ramcharitmanas of Tulsidas")
 
+add(slug="hanuman-sun", title="Baby Hanuman and the sun", dev="बाल हनुमान", short="A hungry baby, a golden “mango” in the sky, and how Hanuman got his name.", age="6+",
+    img="", cap="",
+    body=P("Long ago, in the forests of Kishkindha, the monkey queen <b>Anjana</b> and her husband <b>Kesari</b> had a baby boy. He was blessed by <b>Vayu</b>, the wind god, and from the very start he was bursting with energy. He could climb any tree and leap from branch to branch faster than the wind.",
+           "One morning the baby woke up very hungry. His mother had gone to gather fruit. He looked around and saw, rising over the hills, something round, glowing and orange. “A ripe mango!” he thought. “The biggest, juiciest mango in the whole world!”",
+           "So the baby crouched down and <b>jumped</b>. Up, up, up he flew, higher than the birds and higher than the clouds, racing towards the sun. The sun should have burned him, but <b>Surya</b>, the sun god, saw that this was only a playful child and cooled his rays. The baby reached the sun, opened his mouth wide, and <b>swallowed it!</b> At once the whole world went dark. Birds stopped singing, and people everywhere looked up in fright.",
+           "That day the shadow-demon <b>Rahu</b> had been planning to swallow the sun himself, in an eclipse. When he found a baby monkey had got there first, he rushed off to complain to <b>Indra</b>, king of the gods. Indra rode out on his white elephant, <b>Airavata</b>. The baby saw the elephant and thought, “Another fruit!” To stop him, Indra threw his thunderbolt, the <b>vajra</b>. It struck the baby on the jaw. Out popped the sun, light filled the world again, and the baby tumbled all the way down to Earth.",
+           "The Sanskrit word for jaw is <i>hanu</i>, and from that day he was called <b>Hanuman</b>: “the one with the mighty jaw”.",
+           "When Vayu saw his little son lying still, he was heartbroken and angry. He gathered up all the air in the world and hid in a cave with the child. Without the wind, nobody could breathe! The gods hurried to the cave. <b>Brahma</b> gently touched the baby, and he woke up, as good as new. Then every god gave Hanuman a gift. Indra made his body as strong as the thunderbolt. Brahma promised that no weapon would ever hurt him. Agni and Varuna kept him safe from fire and water, and Surya promised to be his teacher. Vayu smiled, and the air flowed again.",
+           "But little Hanuman grew up very naughty. He used his powers to tease the sages in the forest, tugging their beards and knocking over their water pots. At last the sages said, “You will forget how strong you are, until someone reminds you at the right time.” And he did forget, until the day, many years later, when old Jambavan reminded him on the beach, and he leapt across the ocean to find Sita (<a href=\"{root}stories/ramayana/#ch5\">Ramayana, chapter 5</a>)."),
+    teaches=["Being curious and brave is wonderful, but think before you leap!", "Great strength should be used to help others, never to tease them.", "Sometimes we forget how much we can do. A friend who believes in us can help us remember."],
+    links=[("Meet Hanuman", "{root}gods/#hanuman"), ("Hanuman's great leap", "{root}stories/ramayana/#ch5"), ("Hanuman Jayanti", "{root}festivals/#hanuman"), ("Hanuman Chalisa", "{root}daily-puja/#chalisa")],
+    deep=P("This story is told in the <b>Valmiki Ramayana</b>. Jambavan tells it to Hanuman on the beach to remind him of his powers, and the sage Agastya tells it again to Rama in the last book, the Uttara Kanda.",
+           "The <b>Hanuman Chalisa</b> remembers it too: <span class=\"dev\">जुग सहस्र जोजन पर भानू। लील्यो ताहि मधुर फल जानू॥</span> (<i>juga sahasra jojana para bhānū, līlyo tāhi madhura phala jānū</i>): “The sun was thousands of miles away, yet you swallowed it, thinking it was a sweet fruit.”",
+           "Surya kept his promise and became Hanuman's teacher. Because the sun can never stop moving across the sky, Hanuman flew backwards in front of him all day long, always facing his guru, and learned the Vedas and every kind of knowledge. That is why Hanuman is honoured as wise as well as strong."),
+    source="Valmiki Ramayana (Kishkindha and Uttara Kandas); Hanuman Chalisa")
+
 add(slug="krishna-vrindavan", title="Krishna in Vrindavan", dev="वृन्दावन", short="The butter thief, the serpent in the river and the mountain held up on one finger.", age="6+",
     img="govardhan", cap="Krishna lifts Mount Govardhan to shelter the people of Vrindavan.",
     body=P("In the city of Mathura there lived a cruel king called <b>Kamsa</b>. A voice from the sky had warned him: “The eighth son of your sister Devaki will defeat you.” So Kamsa locked Devaki and her husband <b>Vasudeva</b> in prison.",
@@ -80,19 +96,6 @@ add(slug="krishna-vrindavan", title="Krishna in Vrindavan", dev="वृन्द
            "When Krishna grew up he returned to Mathura and defeated Kamsa, freeing his parents. Later he became the king of Dwarka and the friend and guide of the Pandavas in the <a href=\"{root}stories/mahabharata/\">Mahabharata</a>."),
     source="Bhagavata Purana, book 10")
 
-add(slug="krishna-sudama", title="Krishna and Sudama", dev="कृष्ण-सुदामा", short="A poor friend, a handful of rice, and a king who never forgot.", age="6+",
-    img="sudama", cap="Krishna runs to welcome his old friend Sudama.",
-    body=P("When Krishna was a boy, he went to study at the school of the sage Sandipani. There he made a best friend called <b>Sudama</b>. They shared everything: lessons, chores, jokes and food.",
-           "Years passed. Krishna became the king of the golden city of <b>Dwarka</b>. Sudama became a teacher, a good man but very poor. Some days his family had nothing to eat. His wife said gently, “Your old friend is a king now. Why not visit him? Perhaps he will help us.”",
-           "Sudama felt shy. What would a king want with a poor man in torn clothes? And he had no gift to bring. His wife borrowed a few handfuls of flattened rice, called <i>poha</i>, and tied them in an old cloth. Sudama set off on the long walk to Dwarka.",
-           "At the palace gates the guards looked at his ragged clothes and nearly sent him away. But the moment Krishna heard Sudama's name, he leapt up from his throne and ran barefoot to the gate, with tears of joy in his eyes. He hugged Sudama, led him inside, sat him on his own throne and washed his tired, dusty feet.",
-           "Sudama was too embarrassed to offer his little bundle of rice. But Krishna spotted it. “What did you bring me?” he asked, untying it. He ate a handful and said, “This is the most delicious thing I have ever tasted!” He was about to eat a second handful when Queen Rukmini smiled and held his hand, because Krishna's blessings were already overflowing.",
-           "Sudama stayed happily for a few days but never asked for anything. On his way home he thought, “It doesn't matter. My friend loves me, and that is enough.” But when he reached his village, his little hut had turned into a beautiful house, and his family was waiting at the door, safe and happy."),
-    teaches=["True friendship doesn't care about money or status.", "A small gift given with love is worth more than a rich one (compare <a href=\"{root}gita/#v9-26\">Gita 9.26</a>).", "Be humble, and be generous to those who have less."],
-    links=[("Values: giving", "{root}values/#daan"), ("Meet Krishna", "{root}gods/#krishna")],
-    deep=P("The story comes from the <b>Bhagavata Purana</b>. In some regions Sudama is called Kuchela. Many teachers read it as a picture of <b>bhakti</b>, loving devotion: Sudama asks for nothing, and God gives him everything. Ask yourself: is there someone you could reach out to, the way Krishna ran to the gate?"),
-    source="Bhagavata Purana, book 10")
-
 add(slug="mahabharata", title="The Mahabharata", dev="महाभारत", short="Two families of cousins, a game of dice, and the battle where Krishna spoke the Gita.", age="8+",
     img="chariot", cap="Krishna drives Arjuna's chariot at Kurukshetra.",
     body=P("Long ago in the kingdom of Hastinapura there were two families of cousins. The five <b>Pandava</b> brothers were <b>Yudhishthira</b>, who always told the truth; <b>Bhima</b>, who was enormously strong; <b>Arjuna</b>, the finest archer in the world; and the twins <b>Nakula</b> and <b>Sahadeva</b>. Their hundred cousins, the <b>Kauravas</b>, were led by <b>Duryodhana</b>, who was jealous of the Pandavas from childhood.",
@@ -103,7 +106,7 @@ add(slug="mahabharata", title="The Mahabharata", dev="महाभारत", sh
            "Right there, between the two armies, Krishna spoke to him. He taught Arjuna about the soul that never dies, about doing your duty without selfishness, and about love for God. This conversation is the <a href=\"{root}gita/\"><b>Bhagavad Gita</b></a>. Arjuna's doubts melted away. The battle lasted eighteen days, and in the end the Pandavas won. Yudhishthira became king and ruled with fairness and kindness."),
     teaches=["Jealousy and greed can destroy a family (Duryodhana).", "Focus brings success (Arjuna and the bird's eye).", "When you face a hard choice, ask what is right, not what is easy (the Gita)."],
     links=[("Bhagavad Gita", "{root}gita/"), ("Kurukshetra", "{root}holy-places/#kurukshetra"), ("Meet Krishna", "{root}gods/#krishna")],
-    deep=P("The Mahabharata is said to have been composed by the sage <b>Vyasa</b>, with Ganesha as his scribe. It is one of the longest poems in the world, with about 100,000 verses in 18 books. It also contains many smaller stories, including the tale of <a href=\"{root}stories/savitri/\">Savitri</a> and the Bhagavad Gita itself.",
+    deep=P("The Mahabharata is said to have been composed by the sage <b>Vyasa</b>, with Ganesha as his scribe. It is one of the longest poems in the world, with about 100,000 verses in 18 books. It also contains many smaller stories, including the tale of Savitri, the princess who out-talked the god of death, and the Bhagavad Gita itself.",
            "The Mahabharata does not have simple heroes and villains. Good people make mistakes: Yudhishthira gambles away his family, and the Pandavas win some fights by bending the rules. The great warrior <b>Karna</b>, who fought for the Kauravas, was generous and brave but trapped by loyalty. People still argue about who was right, which is part of the epic's power. A well-known saying claims, “Whatever is here may be found elsewhere; what is not here is nowhere.”"),
     source="Mahabharata of Vyasa")
 
@@ -201,20 +204,6 @@ add(slug="parvati-shiva", title="Parvati's devotion", dev="पार्वती
            "Many people celebrate the marriage of Shiva and Parvati on <b>Maha Shivaratri</b>, and women in North India honour Parvati's devotion during <b>Teej</b> and <b>Karva Chauth</b>."),
     source="Shiva Purana; Kalidasa's Kumarasambhava")
 
-add(slug="savitri", title="Savitri and Satyavan", dev="सावित्री", short="A clever princess who out-talked the god of death.", age="8+",
-    img="savitri", cap="Savitri pleads with Yama, the god of death.",
-    body=P("<b>Savitri</b> was a wise and beautiful princess. When it was time for her to marry, her father told her to choose her own husband. She travelled far and chose <b>Satyavan</b>, a kind young man who lived in the forest with his blind father, a king who had lost his kingdom.",
-           "The sage Narada warned her: “Satyavan is good in every way, but he has only one year to live.” Savitri answered firmly, “I have chosen him, and I will not choose again.” So they were married, and Savitri lived happily in the forest, caring for Satyavan and his parents. But she never forgot the warning.",
-           "As the last day came closer, Savitri fasted and prayed. On that day she followed Satyavan into the forest to chop wood. Suddenly he felt dizzy, lay down with his head in her lap, and grew still. A tall, dark figure appeared, holding a noose. It was <b>Yama</b>, the god of death, and he gently drew out Satyavan's soul and began to walk south.",
-           "Savitri followed him. “Go back, child,” said Yama. But she kept walking and spoke such wise words about dharma and friendship that Yama was impressed. “Ask for any wish, except your husband's life,” he said. She asked for her father-in-law's sight to return. Granted. She kept following, kept talking wisely. A second wish: that her father-in-law get his kingdom back. Granted. A third: that her own father have many sons. Granted.",
-           "Still she followed. Yama, amazed, offered one last wish, “anything but Satyavan's life”. Savitri said, “Then let me have many children with Satyavan.” Yama had already said yes before he realised that this could only happen if Satyavan lived! He laughed, praised her cleverness and devotion, and returned Satyavan's soul.",
-           "Satyavan woke up as if from a deep sleep. All three wishes came true, and the family lived long and happy lives."),
-    teaches=["Determination and a clever mind can change what seems impossible.", "Speaking calmly and wisely is more powerful than shouting.", "Loyal love is a kind of strength."],
-    links=[("Meet Sita and other strong women", "{root}gods/#sita"), ("Nachiketa, who also met Yama", "{root}stories/nachiketa/")],
-    deep=P("The story of Savitri is told in the <b>Mahabharata</b> (Vana Parva), when a sage tells it to the Pandavas in the forest. Married women in North India keep the fast of <b>Vat Savitri</b>, praying under a banyan tree for their husbands' long lives, in her honour.",
-           "Notice that Savitri wins not by force, but by argument and good character. Yama, the god of death, is not a villain here. He is fair and keeps his word."),
-    source="Mahabharata, Vana Parva")
-
 add(slug="dhruva", title="Dhruva, the pole star", dev="ध्रुव", short="A little boy whose determination put him in the sky.", age="6+",
     img="dhruva", cap="Vishnu appears to the young Dhruva.",
     body=P("King <b>Uttanapada</b> had two wives and two sons. The king loved his younger queen, <b>Suruchi</b>, and her son <b>Uttama</b>, much more than his older queen, <b>Suniti</b>, and her son <b>Dhruva</b>.",
@@ -242,21 +231,7 @@ add(slug="shravan-kumar", title="Shravan Kumar", dev="श्रवण कुम�
            "In India, someone who looks after their parents with great devotion is still called “a real Shravan Kumar”."),
     source="Valmiki Ramayana, Ayodhya Kanda")
 
-add(slug="nachiketa", title="Nachiketa and the god of death", dev="नचिकेता", short="A boy who asked the biggest question of all.", age="10+",
-    img="nachiketa", cap="Nachiketa listens to Yama.",
-    body=P("A man called <b>Vajashravas</b> held a great ceremony, promising to give away everything he owned. But his son <b>Nachiketa</b> noticed that he was only giving away old cows that could no longer give milk. Nachiketa thought, “That's not a real gift.” He asked his father, “To whom will you give me?” His father ignored him. Nachiketa asked again, and again. At last his father snapped angrily, “I give you to Death!”",
-           "Nachiketa took his father's words seriously. He went to the home of <b>Yama</b>, the god of death. Yama was away, so Nachiketa waited at the door for three days and three nights, without food or water.",
-           "When Yama returned, he was upset that a guest had been kept waiting. “For each night you waited, I will grant you a wish,” he said. For his first wish, Nachiketa asked that his father would be calm and happy to see him again. For his second, he asked to learn a special fire ceremony that leads to heaven. Yama taught it to him gladly.",
-           "For his third wish, Nachiketa asked: “When a person dies, some say they still exist, and some say they don't. Teach me the truth.” Yama tried to change his mind. “Ask for anything else: gold, horses, a long life, kingdoms, music!” But Nachiketa said, “All these things fade. Keep them. I only want to know the truth.”",
-           "Yama was delighted by such a wise young student. He taught Nachiketa that the true Self, the <b>Atman</b>, is never born and never dies. It is hidden in the heart of every being. He compared the body to a chariot, the senses to horses, the mind to the reins, and the Self to the rider. A wise person keeps the reins firm and the horses under control, and reaches the goal.",
-           "Nachiketa returned home, full of peace and wisdom."),
-    teaches=["Ask big questions, and don't be satisfied with easy answers.", "Choose what is truly good over what is only pleasant.", "Keep your mind in charge of your senses, like a good chariot driver."],
-    links=[("Atman", "{root}big-ideas/#atman"), ("Bhagavad Gita 2.20", "{root}gita/#v2-20"), ("Sacred texts: Upanishads", "{root}sacred-texts/")],
-    deep=P("This story is the frame of the <b>Katha Upanishad</b>, one of the most important Upanishads. Yama explains the difference between <b>shreyas</b> (what is good) and <b>preyas</b> (what is pleasant): the wise choose the good.",
-           "The chariot image in the Katha Upanishad later inspired the Bhagavad Gita, where Krishna literally drives Arjuna's chariot. A famous line from this Upanishad, “Arise, awake, and stop not until the goal is reached”, became Swami Vivekananda's best-known motto."),
-    source="Katha Upanishad")
-
-STORY_CAST = {'krishna-vrindavan': ['krishna', 'radha'], 'krishna-sudama': ['krishna'], 'mahabharata': ['krishna'], 'prahlad-holika': ['vishnu'], 'durga-mahishasura': ['durga', 'kali'], 'ganesha-birth': ['parvati', 'ganesha', 'shiva'], 'ganesha-race': ['ganesha', 'parvati', 'shiva'], 'ganga-to-earth': ['ganga', 'shiva'], 'churning-ocean': ['vishnu', 'lakshmi', 'shiva'], 'parvati-shiva': ['parvati', 'shiva'], 'dhruva': ['vishnu'], 'ramayana': ['rama', 'sita', 'hanuman']}
+STORY_CAST = {'hanuman-sun': ['hanuman'], 'krishna-vrindavan': ['krishna', 'radha'], 'mahabharata': ['krishna'], 'prahlad-holika': ['vishnu'], 'durga-mahishasura': ['durga', 'kali'], 'ganesha-birth': ['parvati', 'ganesha', 'shiva'], 'ganesha-race': ['ganesha', 'parvati', 'shiva'], 'ganga-to-earth': ['ganga', 'shiva'], 'churning-ocean': ['vishnu', 'lakshmi', 'shiva'], 'parvati-shiva': ['parvati', 'shiva'], 'dhruva': ['vishnu'], 'ramayana': ['rama', 'sita', 'hanuman']}
 
 def story_page(i, s):
     prev_s = STORIES[i - 1] if i > 0 else None
@@ -293,11 +268,11 @@ def library():
         cards.append(f'''<li><a href="{root}stories/{s["slug"]}/"><img class="{cls}" src="{src}" alt="" loading="lazy" onerror="HFKimg(this)">
 <span class="t">{s["title"]}</span><span class="d">{s["short"]}</span><span class="go">Read · ages {s["age"]}</span></a></li>''')
     body = f'''<style>.tiles .thumb{{width:calc(100% + 32px);max-width:none;margin:-16px -16px 8px;height:170px;object-fit:cover;border-radius:16px 16px 0 0;background:#f4e4c4}}.tiles .drawn-thumb{{object-position:50% 18%}}</style>
-<p class="intro">Fifteen of the best-loved Hindu stories, retold simply. Each one ends with what it teaches, links to the festival or place it belongs to, and a blue “Go deeper” box for older readers.</p>
+<p class="intro">Thirteen of the best-loved Hindu stories, retold simply. Each one ends with what it teaches, links to the festival or place it belongs to, and a blue “Go deeper” box for older readers.</p>
 <ul class="tiles">{"".join(cards)}</ul>
 {tryit('<p>After you read a story, tell it back to someone in your own words, or act it out with your family. Then try <a href="{root}who-am-i/">Who Am I?</a>, where every clue comes from these stories.</p>')}'''
-    return page("stories/", "Stories", M, body, lede="Fifteen stories from the Ramayana, the Mahabharata and the Puranas, retold for young readers.",
-                desc="Fifteen Hindu stories for children: the Ramayana, Krishna, Ganesha, Durga, Prahlad and more.")
+    return page("stories/", "Stories", M, body, lede="Thirteen stories from the Ramayana, the Mahabharata and the Puranas, retold for young readers.",
+                desc="Thirteen Hindu stories for children: the Ramayana, Krishna, Ganesha, Hanuman, Durga, Prahlad and more.")
 
 def build():
     out = [library()]
