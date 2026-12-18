@@ -54,6 +54,10 @@ PLACES = [
   "The pilgrimage happens only in summer, during the month of Shravan, and takes several days on foot or by pony.",
   "A story says Shiva told Parvati the secret of immortality in this cave.", [("Meet Shiva", "{root}gods/#shiva"), ("Parvati's devotion", "{root}stories/parvati-shiva/")], (14, -4)),
 ]
+# Numbering on the map and the cards: the four Char Dham first (as in the Char Dham box), then the rest.
+_ORDER = ["badrinath", "dwarka", "puri", "rameswaram", "varanasi", "ayodhya", "vrindavan", "prayagraj", "tirupati", "vaishno", "kedarnath", "amarnath"]
+assert sorted(_ORDER) == sorted(p[0] for p in PLACES)
+PLACES = sorted(PLACES, key=lambda p: _ORDER.index(p[0]))
 
 # Pins so close on the map that they would cover each other are pushed slightly apart (Kedarnath stays west of Badrinath)
 NUDGE = {"kedarnath": (-14, 8), "badrinath": (12, -6)}
