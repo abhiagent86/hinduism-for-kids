@@ -102,7 +102,7 @@ def holy_places():
     for i, (id_, name, dev, state, lat, lon, img, cap, why, what, fact, links, _off) in enumerate(PLACES, 1):
         l = " · ".join(f'<a href="{h}">{t}</a>' for t, h in links)
         dham = ' dham' if id_ in DHAM else ''
-        cards.append(f'''<article class="card place{dham}" id="{id_}"><div class="place-top">{fig(img, cap, "", 560)}<div>
+        cards.append(f'''<article class="card place{dham}" id="{id_}"><div class="place-top">{fig(img, cap, "top" if id_ == "puri" else "", 560)}<div>
 <span class="tag">{i} · {state}</span><h3>{name} <span class="dev">{dev}</span></h3><p><b>Why it's holy:</b> {why}</p></div></div>
 <p><b>What pilgrims do:</b> {what}</p><p class="small"><b>Did you know?</b> {fact}</p><p class="small"><b>Read:</b> {l}</p></article>''')
     more = "".join(f'<div class="card more-place" id="{i}"><h3>{n}</h3><p class="small muted">{s}</p><p>{t}</p></div>' for i, n, s, t in MORE)
@@ -113,6 +113,7 @@ def holy_places():
 .place-top{{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:start}}
 @media (max-width:680px){{.place-top{{grid-template-columns:1fr}}}}
 .place figure.real img{{max-height:230px}}
+.place figure.real.top img{{object-position:50% 8%}}
 .mapwrap{{max-width:600px;margin:0 auto}}
 .mapwrap a:hover circle{{fill:#7a1f2b}}
 .jl-list{{columns:2;column-gap:28px;padding-left:1.4em;margin:14px 0}}
