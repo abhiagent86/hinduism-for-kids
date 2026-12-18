@@ -28,7 +28,7 @@ def stages():
          "items": [badge("quiz:grand", "Score 12 or more out of 15 in the Grand Quiz", "quiz/")]},
     ]
 
-EASY_STORIES = ["ramayana", "krishna-vrindavan", "ganesha-birth", "ganesha-race", "prahlad-holika", "durga-mahishasura"]
+EASY_STORIES = ["hanuman-sun", "krishna-vrindavan", "ganesha-birth", "ganesha-race", "prahlad-holika", "durga-mahishasura"]
 
 def easy_stages():
     """The Easy quest: the gods, six favourite stories, festivals, symbols and holy places."""

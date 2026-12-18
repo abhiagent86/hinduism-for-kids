@@ -44,7 +44,6 @@ def build():
   <div class="qs-prog"><div class="qs-bar" role="presentation"><i id="q-bar"></i></div><p><b id="q-done">0</b> of <b id="q-total">0</b> steps complete · <b id="q-pct">0%</b></p></div>
   <p class="qs-next" id="q-next"></p>
 </div>
-<div class="card badge-shelf" id="badges"><div class="bs-head"><h3>My badges</h3><p id="bs-count"></p></div><p class="bs-intro">Win games and quizzes to collect all nine. Badges you have won shine in gold.</p><ul class="bs-list" id="bs-list"></ul></div>
 <div class="stages" id="quest-map"></div>
 <div id="certificate" class="certificate" hidden>
   <div class="cert-controls"><label for="cert-input"><b>Your name for the certificate:</b></label> <input id="cert-input" type="text" maxlength="40" autocomplete="off" placeholder="A first name or nickname"> <button class="btn" type="button" id="cert-print">Print my certificate</button><p class="small muted cert-note">Your name stays on this device only. <a href="{root}privacy/">How we look after your privacy</a>.</p></div>
@@ -59,6 +58,7 @@ def build():
     <div class="c-foot"><span id="cert-date"></span><span class="c-seal">{art.om()}</span><span>ॐ शान्तिः</span></div>
   </div>
 </div>
+<div class="card badge-shelf" id="badges"><div class="bs-head"><h3>My badges</h3><p id="bs-count"></p></div><p class="bs-intro">Win games and quizzes to collect all nine. Badges you have won shine in gold.</p><ul class="bs-list" id="bs-list"></ul></div>
 <div class="btn-row"><button class="btn ghost" type="button" id="reset-quest">Start both quests again</button></div>
 </section>
 <section class="section" id="one-minute"><h2>Hinduism in one minute</h2>
