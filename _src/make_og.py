@@ -15,14 +15,14 @@ html,body{{margin:0;width:1200px;height:630px;overflow:hidden}}
 .og h1 span{{background:linear-gradient(180deg,#ffe9a3,#ffb627 60%,#f28c28);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}}
 .og .m{{font:40px "Tiro Devanagari Sanskrit";color:#ffd56b;margin:0;text-shadow:0 0 14px rgba(255,200,90,.6)}}
 .og .t{{font:700 27px/1.35 Nunito;color:#fff4fb;margin:16px 0 0;text-shadow:0 1px 3px rgba(20,8,40,.9),0 0 12px rgba(20,8,40,.8)}}
-.og .md{{position:absolute;right:70px;top:70px;width:380px;z-index:1}}
-.og .md svg{{width:380px;height:auto}}
+.og .md{{position:absolute;right:100px;top:62px;width:320px;z-index:1;filter:drop-shadow(0 0 28px rgba(255,190,90,.45))}}
+.og .md img{{width:320px;height:320px;display:block}}
 .og .hh-mandala .r1,.og .hh-mandala .r2{{animation:none}}
 </style></head><body><div class="og">{art_hero.sky()}{art_hero.bank()}
-<div class="txt"><p class="kicker">For children aged 6 to 15</p><h1>Hinduism <span>for Kids</span></h1>
+<div class="txt"><p class="kicker">Hinduism for kids aged 6 to 15</p><h1>Hindu<span>Quest</span></h1>
 <p class="m">तमसो मा ज्योतिर्गमय</p>
 <p class="t">Gods and goddesses, great stories, festivals, holy places, quests and games</p></div>
-<div class="md">{art_hero.mandala()}</div></div></body></html>'''
+<div class="md"><img src="/assets/brand-mark.svg" alt=""></div></div></body></html>'''
 if __name__ == "__main__":
     open(os.path.join(ROOT, "_og.html"), "w").write(html)
     H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)

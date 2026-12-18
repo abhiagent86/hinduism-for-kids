@@ -94,9 +94,9 @@ def nav(root, current_path, current_menu):
         else:
             ul = f'<ul class="sub">{"".join(_sub_link(root, current_path, sl, sp, hint) for sl, sp, hint in target)}</ul>'
         items.append(f'<li{cur}><details><summary>{esc(label)}</summary>{ul}</details></li>')
-    brand_svg = art.diya("nv", "")
+    brand_svg = BRAND_MARK
     return f'''<nav class="site-nav" aria-label="Main"><div class="nav-in">
-<a class="brand" href="{root}">{brand_svg}Hinduism <span>for Kids</span></a>
+<a class="brand" href="{root}">{brand_svg}<span class="bn">Hindu<b>Quest</b></span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menus">Menu</button>
 <ul class="menus" id="menus">{"".join(items)}</ul></div></nav>
 {tabs(root, current_path)}'''
@@ -128,7 +128,7 @@ def subnav(root, current_path, current_menu):
     return ""
 
 FOOT = '''<footer class="site-foot"><div class="in">
-<p><b>Hinduism for Kids</b> · for children aged 6 to 15 and their families · written with a North Indian focus.</p>
+<p><b>HinduQuest</b> · Hinduism for children aged 6 to 15 and their families · written with a North Indian focus.</p>
 <p class="byline">Presented by <b>Abhinav Singhal</b></p>
 <p>Hindu families follow many traditions, and the same festival or prayer can look different from home to home. Coloured labels show what is <a href="{root}about/#labels">widely shared, from a particular text, regional or the view of one tradition</a>. When in doubt, ask your parents, grandparents or your family pandit.</p>
 <p>Paintings and photos come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; each one is credited under the picture. Drawings on this site are original.</p>
@@ -153,13 +153,16 @@ def slug(t):
     import re
     return re.sub(r"[^a-z]+", "-", t.lower()).strip("-")
 
+_bm = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "brand-mark.svg")).read()
+BRAND_MARK = _bm.replace('<svg xmlns="http://www.w3.org/2000/svg" ', '<svg aria-hidden="true" focusable="false" ', 1)
+
 def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=(), emblem=None, hero=None):
     depth = path.count("/")
     root = "../" * depth
     emb = (emblem or EMBLEMS.get(menu, EMBLEMS["Home"]))()
     emb = emb.replace("<svg ", '<svg class="emblem" ', 1)
     scr = "".join(f'<script src="{root}assets/{s}?v={V}" defer></script>' for s in scripts)
-    full_title = "HinduQuest · Hinduism for Kids" if not path else f"{title} · Hinduism for Kids"
+    full_title = "HinduQuest · Hinduism for Kids" if not path else f"{title} · HinduQuest"
     og_title = "HinduQuest: Hinduism for kids aged 6 to 15. Gods, stories, festivals and holy places" if not path else full_title
     import re as _re
     og_desc = _re.sub(r"<[^>]+>", "", desc or lede or "") or "A friendly guide to Hinduism for children aged 6 to 15 and their families."
@@ -174,18 +177,24 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 <link rel="stylesheet" href="{root}assets/fonts.css?v={V}">
 <link rel="canonical" href="{SITE_URL}{path}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Hinduism for Kids">
+<meta property="og:site_name" content="HinduQuest">
 <meta property="og:title" content="{esc(og_title)}">
 <meta property="og:description" content="{esc(og_desc)}">
 <meta property="og:url" content="{SITE_URL}{path}">
 <meta property="og:image" content="{SITE_URL}assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hinduism for Kids: a dusk sky over temples and a river of floating diyas, with a glowing Om">
+<meta property="og:image:alt" content="HinduQuest, Hinduism for kids aged 6 to 15: the Om Compass logo over a dusk sky with temples and a river of floating diyas">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{root}assets/style.css?v={V}">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{root}assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{root}assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="{root}manifest.webmanifest">
+<meta name="theme-color" content="#5c1622">
+<meta name="application-name" content="HinduQuest">
+<meta name="apple-mobile-web-app-title" content="HinduQuest">
 <script>window.HFKimg=function(i){{if(!i.dataset.r){{i.dataset.r=1;setTimeout(function(){{i.src=i.dataset.alt||i.src+(i.src.indexOf("?")>-1?"&":"?")+"r=1";}},1200+Math.random()*1800);}}else{{var f=i.closest("figure");if(f)f.hidden=true;else i.remove();}}}};</script>
 </head>
 <body>

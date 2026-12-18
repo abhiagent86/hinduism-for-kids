@@ -17,7 +17,7 @@ def _ext(href, label):
 
 # ---------------------------------------------------------------- About
 def about():
-    body = f'''<p class="intro">Hinduism for Kids is a friendly introduction to Hinduism for children aged 6 to 15 and their families. It explains rather than preaches, and it is written with a North Indian focus. Hindu families follow many traditions, so whenever something is not shared by all Hindus, we try to say so.</p>
+    body = f'''<p class="intro">HinduQuest is a friendly introduction to Hinduism for children aged 6 to 15 and their families. It explains rather than preaches, and it is written with a North Indian focus. Hindu families follow many traditions, so whenever something is not shared by all Hindus, we try to say so.</p>
 <ul class="toc"><li><a href="#labels">How to read the labels</a></li><li><a href="#approach">Our approach</a></li><li><a href="#feedback">Send us feedback</a></li><li><a href="{{root}}sources/">Sources</a></li><li><a href="{{root}}privacy/">Privacy</a></li></ul>
 {section("labels", "How to read the labels", P("Hinduism has no single founder and no single holy book. Beliefs and practices differ between families, regions, communities and schools of thought. Across the site, small coloured labels tell you where an idea comes from:") + key_html() + P("Here is how they work together. That Hanuman is Rama's greatest devotee is " + tl("shared") + " and also " + tl("text", "Valmiki Ramayana") + ". That Hanuman is an avatar of Shiva is " + tl("text", "Shiva Purana") + ", believed widely in North India but not by every Hindu. That Diwali remembers Rama's return is " + tl("region", "North India") + "; in South India it especially remembers Krishna's victory over Narakasura.") + P("A label does not mean one view is right and another wrong. It simply shows that Hindus have many ways of telling the same great stories."))}
 {section("approach", "Our approach", P("Our stories are short retellings for children, based on the Sanskrit epics and Puranas and on the way the stories are told in North Indian homes today. Each story page has a box called <b>Where this story comes from</b>, which shows what is found in the old texts and what comes from later retellings.",
@@ -26,7 +26,7 @@ def about():
 {section("feedback", "Send us feedback", _feedback())}'''
     return page("about/", "About this site", M, body, kicker="About",
                 lede="How to read the labels on this site, how we tell the stories, and how to send us feedback.",
-                desc="About Hinduism for Kids: how the site marks shared beliefs, particular texts, regional practices and schools of thought, and how to send feedback.",
+                desc="About HinduQuest: how the site marks shared beliefs, particular texts, regional practices and schools of thought, and how to send feedback.",
                 scripts=("about.js",))
 
 
@@ -127,7 +127,7 @@ def sources():
 .bib-links{margin:6px 0 0;padding-left:18px}.bib p{margin:6px 0 0}.mini{list-style:none;margin:0;padding:0;display:grid;gap:4px}.story-src td{vertical-align:top}.story-src td:first-child{white-space:nowrap;font-weight:700}</style>'''
     return page("sources/", "Sources and references", M, css + body, kicker="About",
                 lede="The texts behind this site, with links to free translations, and which parts of each story come from the old texts or from later retellings.",
-                desc="Sources and references for Hinduism for Kids: the Ramayana, Mahabharata, Bhagavad Gita, Vedas, Upanishads and Puranas, with links to free translations, and retellings.")
+                desc="Sources and references for HinduQuest: the Ramayana, Mahabharata, Bhagavad Gita, Vedas, Upanishads and Puranas, with links to free translations, and retellings.")
 
 
 # ---------------------------------------------------------------- Privacy
@@ -149,7 +149,7 @@ def privacy():
 {section("contact", "Questions", P(f'Questions about this page? <a href="{{root}}about/#feedback">Contact us through the feedback page</a>.'))}'''
     return page("privacy/", "Privacy", M, body, kicker="About",
                 lede="What this site saves, where it is kept, and how to delete it.",
-                desc="Privacy for Hinduism for Kids: no accounts, no tracking, no cookies. Quest progress and certificate names stay on your own device.",
+                desc="Privacy for HinduQuest: no accounts, no tracking, no cookies. Quest progress and certificate names stay on your own device.",
                 scripts=("about.js",))
 
 

@@ -37,8 +37,8 @@ p{margin:0 0 1em}
 .site-nav{position:sticky;top:0;z-index:50;background:var(--maroon-deep);color:#fff3d6;border-bottom:3px solid var(--marigold);box-shadow:0 4px 14px -8px rgba(0,0,0,.5)}
 .nav-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 12px}
 .brand{display:flex;align-items:center;gap:8px;color:#fff3d6;text-decoration:none;font-family:var(--font-display);font-weight:800;font-size:1.15rem;white-space:nowrap;margin-right:auto}
-.brand svg{width:34px;height:34px}
-.brand span{color:var(--marigold)}
+.brand svg{width:38px;height:38px;flex:none}
+.brand b{color:var(--marigold);font-weight:inherit}
 .menu-btn{display:none;font:800 1rem var(--font-display);background:var(--marigold);color:var(--maroon-deep);border:0;border-radius:999px;padding:6px 16px;cursor:pointer}
 .menus{list-style:none;margin:0;padding:0;display:flex;gap:2px;align-items:center}
 .menus>li{position:relative}

@@ -1,4 +1,4 @@
-/* Hinduism for Kids — navigation and the badge store shared by the games. */
+/* HinduQuest — navigation and the badge store shared by the games. */
 (function () {
   var nav = document.querySelector('.site-nav');
   if (nav) {

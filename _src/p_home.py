@@ -49,11 +49,11 @@ def build():
   <div class="cert-controls"><label for="cert-input"><b>Your name for the certificate:</b></label> <input id="cert-input" type="text" maxlength="40" autocomplete="off" placeholder="A first name or nickname"> <button class="btn" type="button" id="cert-print">Print my certificate</button><p class="small muted cert-note">Your name stays on this device only. <a href="{root}privacy/">How we look after your privacy</a>.</p></div>
   <div class="cert-card">
     <div class="c-art">{art.diya('cert')}</div>
-    <p class="c-sub">Hinduism for Kids</p>
+    <p class="c-sub">HinduQuest</p>
     <h3>Certificate of Completion</h3>
     <p>This is to certify that</p>
     <div class="c-name" id="cert-name">A brave young seeker</div>
-    <p id="cert-text">has completed the <b>Challenge quest</b> of Hinduism for Kids: reading every page, finishing every game and passing the Grand Quiz, and is now a</p>
+    <p id="cert-text">has completed the <b>Challenge quest</b> of HinduQuest: reading every page, finishing every game and passing the Grand Quiz, and is now a</p>
     <p class="c-sub" style="font-size:1.2rem" id="cert-rank">Quest Master · ज्ञानी</p>
     <div class="c-foot"><span id="cert-date"></span><span class="c-seal">{art.om()}</span><span>ॐ शान्तिः</span></div>
   </div>

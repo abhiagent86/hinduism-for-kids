@@ -6,7 +6,7 @@
   var form = document.getElementById('fb-form');
   if (form) {
     var link = document.getElementById('fb-mail');
-    if (link) { link.textContent = to; link.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Hinduism for Kids: feedback'); }
+    if (link) { link.textContent = to; link.href = 'mailto:' + to + '?subject=' + encodeURIComponent('HinduQuest: feedback'); }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var star = form.querySelector('input[name="fb-stars"]:checked');
@@ -14,7 +14,7 @@
       var who = document.getElementById('fb-who').value;
       var pg = document.getElementById('fb-page').value.trim();
       var msg = document.getElementById('fb-text').value.trim();
-      var subject = 'Hinduism for Kids: feedback' + (n ? ' (' + n + ' of 5 stars)' : '');
+      var subject = 'HinduQuest: feedback' + (n ? ' (' + n + ' of 5 stars)' : '');
       var lines = [];
       if (n) lines.push('Rating: ' + '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n) + ' (' + n + ' of 5)');
       if (who) lines.push('I am a: ' + who);

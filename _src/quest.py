@@ -53,11 +53,11 @@ def quests():
     return {
         "easy": {"title": "Easy quest", "ages": "Ages 6–9", "icon": "🌼", "stages": easy_stages(),
                  "master": ["Junior Quest Master", "बाल ज्ञानी Bal Gyani"],
-                 "cert": "has completed the <b>Easy quest</b> of Hinduism for Kids: meeting the gods and goddesses, reading six great stories, discovering the festivals and symbols, and visiting the holy places, and is now a",
+                 "cert": "has completed the <b>Easy quest</b> of HinduQuest: meeting the gods and goddesses, reading six great stories, discovering the festivals and symbols, and visiting the holy places, and is now a",
                  "certRank": "Junior Quest Master · बाल ज्ञानी"},
         "hard": {"title": "Challenge quest", "ages": "Ages 10–15", "icon": "🔥", "stages": stages(),
                  "master": ["Quest Master", "ज्ञानी Gyani"],
-                 "cert": "has completed the <b>Challenge quest</b> of Hinduism for Kids: reading every page, finishing every game and passing the Grand Quiz, and is now a",
+                 "cert": "has completed the <b>Challenge quest</b> of HinduQuest: reading every page, finishing every game and passing the Grand Quiz, and is now a",
                  "certRank": "Quest Master · ज्ञानी"},
     }
 

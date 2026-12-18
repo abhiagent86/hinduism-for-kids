@@ -1,6 +1,6 @@
-# Hinduism for Kids
+# HinduQuest
 
-A friendly guide to Hinduism for children aged 6 to 15, with a North Indian focus.
+Hinduism for kids: a friendly guide for children aged 6 to 15, with a North Indian focus.
 
 **Live site:** https://www.hinduquest.com/
 
@@ -27,5 +27,7 @@ python3 _src/build.py
 ```
 
 The site is published by GitHub Pages from the `gh-pages` branch, which mirrors `main`. The link-preview picture (`assets/og-image.jpg`) is drawn by `_src/make_og.py`; the custom domain is set by the `CNAME` file and `SITE_URL` in `_src/lib.py`.
+
+The logo is the Om Compass, drawn in `_src/logo_art.py` (with the other options considered). `python3 _src/logo_art.py --brand` writes the logo mark, favicon and home-screen icons into `assets/` (needs fontTools and Playwright); `build.py` writes `manifest.webmanifest`, which names the app HinduQuest and uses the home page purple behind the icon.
 
 Paintings and photos are loaded from Wikimedia Commons and credited under each picture. All drawings are original.

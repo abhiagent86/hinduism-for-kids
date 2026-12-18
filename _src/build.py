@@ -13,7 +13,19 @@ def write_assets():
     import art_hero
     open(os.path.join(a, "skyline.svg"), "w").write(art_hero.skyline_tile())
     open(os.path.join(a, "lotus-mark.svg"), "w").write(art.lotus_mark())
-    open(os.path.join(a, "favicon.svg"), "w").write(art.favicon())
+    # favicon, app icons and the logo mark come from logo_art.py --brand
+    import json
+    open(os.path.join(lib.ROOT_OUT, "manifest.webmanifest"), "w").write(json.dumps({
+        "name": "HinduQuest", "short_name": "HinduQuest",
+        "description": "Hinduism for kids aged 6 to 15: gods and goddesses, stories, festivals, holy places, quests and games.",
+        "start_url": "./", "scope": "./", "display": "minimal-ui", "lang": "en-GB",
+        "background_color": "#241452", "theme_color": "#5c1622",
+        "icons": [
+            {"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+            {"src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]},
+        indent=1, ensure_ascii=False))
     import art_figs
     os.makedirs(os.path.join(a, "gods"), exist_ok=True)
     # head-and-shoulders crops of each full figure, for small round thumbnails
