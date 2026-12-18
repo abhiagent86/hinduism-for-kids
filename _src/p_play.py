@@ -86,6 +86,7 @@ Q = {
   "easy": [
    ("How long did Rama live in the forest?", ["14 years", "7 years", "12 years", "40 years"], "Rama kept his father's promise and lived in the forest for fourteen years."),
    ("Who leapt across the ocean to Lanka?", ["Hanuman", "Lakshmana", "Jatayu", "Sugriva"], "Hanuman made the great leap to find Sita."),
+   ("Who was Shiva's first wife, later born again as Parvati?", ["Sati", "Sita", "Radha", "Saraswati"], "Sati was the daughter of King Daksha. She was born again as Parvati."),
    ("What did little Krishna love to steal?", ["Butter", "Mangoes", "Laddoos", "Flowers"], "That's why he's called Makhan Chor, the butter thief."),
    ("What did Krishna lift on his little finger?", ["Govardhan hill", "A chariot", "A lotus", "Mount Kailash"], "He held up the hill like an umbrella during a seven-day storm."),
    ("Who was saved from the fire when Holika burned?", ["Prahlad", "Dhruva", "Lakshmana", "Arjuna"], "The magic shawl flew from Holika to Prahlad."),

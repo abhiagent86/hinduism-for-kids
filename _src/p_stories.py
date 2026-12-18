@@ -1,4 +1,4 @@
-"""Stories: a library page and thirteen story pages."""
+"""Stories: a library page and fourteen story pages."""
 from lib import page, fig, deeper, tryit, families, teaches, section, esc, cast
 import art
 
@@ -191,6 +191,21 @@ add(slug="churning-ocean", title="The churning of the ocean", dev="समुद�
            "Many teachers read the story as a picture of the mind: when we “churn” ourselves through hard work or meditation, both bad things (the poison) and good things (the treasures) come up, and patience brings the sweetest reward at the end."),
     source="Bhagavata Purana, book 8; Vishnu Purana; Mahabharata")
 
+add(slug="sati-shakti-peethas", title="Sati and the Shakti Peethas", dev="सती और शक्तिपीठ", short="Shiva's first wife, a proud king's insult, and how the holy places of the Goddess came to be.", age="8+",
+    img="sati", cap="Sati, Shiva's first wife.",
+    body=P("Long ago, King <b>Daksha</b>, a son of Brahma, had a daughter called <b>Sati</b>. From the time she was a little girl, Sati loved <b>Shiva</b>, the great yogi of Mount Kailash. She prayed to him with all her heart, and in time Shiva married her. They lived happily together on Kailash.",
+           "But Daksha did not like his son-in-law. “Shiva wears ash and snakes and wanders with ghosts,” he grumbled. “He is not good enough for my daughter.” Daksha was proud, and he wanted everyone to bow to him.",
+           "One day Daksha held a grand <b>yagna</b>, a great fire ceremony. He invited all the gods, the sages and the kings: everyone except Shiva and Sati. When Sati heard about it, she wanted to go. “He is my father,” she said. “A daughter doesn't need an invitation to her own father's home.” Shiva gently warned her: “Your father will not welcome you. Please stay.” But Sati's heart pulled her home, and she went.",
+           "At the yagna, Daksha would not even look at her. Then, in front of all the guests, he began to mock and insult Shiva. Sati was heartbroken. She could not bear to hear her husband dishonoured, and she no longer wanted the body her father had given her. Sitting by the sacred fire, she closed her eyes and, through the power of her yoga, gave up her life.",
+           "When Shiva heard, his sorrow and anger shook the mountains. From a lock of his hair sprang a fierce warrior, <b>Virabhadra</b>, who rushed to the yagna and broke it apart, and Daksha was punished for his pride. Later, when Shiva's anger cooled, the gods begged him for mercy. Shiva forgave Daksha and brought him back to life, but with the head of a goat! At last Daksha bowed to Shiva, and the yagna was finished properly.",
+           "Shiva's grief did not end so easily. He lifted Sati in his arms and wandered across the whole world, lost in sorrow, until the universe began to tremble. To help him, <b>Vishnu</b> sent his spinning disc, the <b>Sudarshana Chakra</b>. Piece by piece, it gently divided Sati's body, and the pieces fell to Earth in many different places. With his burden gone, Shiva grew calm again and returned to meditate on Kailash.",
+           "Wherever a part of Sati fell, the land became holy. These places are called the <b>Shakti Peethas</b>, “the seats of the Goddess”, and people still travel to them today. And Sati herself? She was born again as <b>Parvati</b>, daughter of the mountain king, and won Shiva's heart once more. Read what happened next in <a href=\"{root}stories/parvati-shiva/\">Parvati's devotion</a>."),
+    teaches=["Pride and disrespect hurt everyone, even the proud person.", "Respect the people your family loves, even if they are different from you.", "True love does not end: Sati and Shiva found each other again."],
+    links=[("Meet Shiva", "{root}gods/#shiva"), ("Meet Parvati", "{root}gods/#parvati"), ("Mahadevi, the Great Goddess", "{root}gods/#mahadevi"), ("Navratri", "{root}festivals/#navratri")],
+    deep=P("The story is told in the Shiva Purana, the Bhagavata Purana and the Devi Bhagavata Purana, and the versions differ in their details. The best-known lists count <b>51 Shakti Peethas</b>, often linked to the 51 letters of the Sanskrit alphabet; other lists count 52, or even 108. Shiva is said to guard each one in his form as <b>Bhairava</b>, and Virabhadra is one of <a href=\"{root}gods/#shiva-avatars\">Shiva's avatars</a>.",
+           "Some famous Shakti Peethas: <b>Jwala Ji</b> in Kangra, Himachal Pradesh, where natural flames burn from the rock and Sati's tongue is said to have fallen; <b>Naina Devi</b> in Himachal Pradesh, linked to her eyes; <b>Kalighat</b> in Kolkata, linked to the toes of her right foot; and <b>Kamakhya</b> in Assam, one of the most important of all. Many people also count <a href=\"{root}holy-places/#vaishno\">Vaishno Devi</a>. Pilgrims crowd these temples during <a href=\"{root}festivals/#navratri\">Navratri</a>."),
+    source="Shiva Purana; Bhagavata Purana, book 4; Devi Bhagavata Purana")
+
 add(slug="parvati-shiva", title="Parvati's devotion", dev="पार्वती-शिव", short="How the mountain princess won the heart of the great yogi.", age="6+",
     img="shivaparvati", cap="Shiva and Parvati with Nandi the bull.",
     body=P("High in the Himalayas lived the mountain king <b>Himavan</b> and his daughter <b>Parvati</b>. From the time she was a little girl, Parvati loved only one person: <b>Shiva</b>, the great yogi who sat meditating in the snow, his eyes closed, thinking of nothing but God.",
@@ -199,7 +214,7 @@ add(slug="parvati-shiva", title="Parvati's devotion", dev="पार्वती
            "One day a young holy man came to her. “Why waste your life on Shiva?” he said. “He lives in graveyards, wears snakes and has no money!” Parvati was furious. “Don't say a word against him,” she said. “I love him for who he is.” The holy man smiled and changed shape. It was Shiva himself! He had come to test her love.",
            "Shiva and Parvati were married in a great celebration attended by all the gods. Shiva also brought Kamadeva back to life. Together, Shiva and Parvati are a picture of perfect balance: stillness and energy, calm and love."),
     teaches=["Real love sees past how someone looks or what they own.", "Patience and hard work can achieve what tricks cannot.", "Discipline makes us strong."],
-    links=[("Maha Shivaratri", "{root}festivals/#shivaratri"), ("Meet Parvati", "{root}gods/#parvati"), ("Meet Shiva", "{root}gods/#shiva")],
+    links=[("Before this: Sati", "{root}stories/sati-shakti-peethas/"), ("Maha Shivaratri", "{root}festivals/#shivaratri"), ("Meet Parvati", "{root}gods/#parvati"), ("Meet Shiva", "{root}gods/#shiva")],
     deep=P("This story is told in the Shiva Purana and in the great Sanskrit poem <b>Kumarasambhava</b> by the poet Kalidasa. Parvati's long prayer, or <i>tapas</i>, earned her the name <b>Aparna</b>, “the one who did not even eat leaves”.",
            "Many people celebrate the marriage of Shiva and Parvati on <b>Maha Shivaratri</b>, and women in North India honour Parvati's devotion during <b>Teej</b> and <b>Karva Chauth</b>."),
     source="Shiva Purana; Kalidasa's Kumarasambhava")
@@ -231,7 +246,7 @@ add(slug="shravan-kumar", title="Shravan Kumar", dev="श्रवण कुम�
            "In India, someone who looks after their parents with great devotion is still called “a real Shravan Kumar”."),
     source="Valmiki Ramayana, Ayodhya Kanda")
 
-STORY_CAST = {'hanuman-sun': ['hanuman'], 'shravan-kumar': ['shravan'], 'krishna-vrindavan': ['krishna', 'radha'], 'mahabharata': ['krishna'], 'prahlad-holika': ['vishnu'], 'durga-mahishasura': ['durga', 'kali'], 'ganesha-birth': ['parvati', 'ganesha', 'shiva'], 'ganesha-race': ['ganesha', 'kartikeya', 'shiva'], 'ganga-to-earth': ['ganga', 'shiva'], 'churning-ocean': ['vishnu', 'lakshmi', 'shiva'], 'parvati-shiva': ['parvati', 'shiva'], 'dhruva': ['vishnu'], 'ramayana': ['rama', 'sita', 'hanuman']}
+STORY_CAST = {'sati-shakti-peethas': ['sati', 'shiva'], 'hanuman-sun': ['hanuman'], 'shravan-kumar': ['shravan'], 'krishna-vrindavan': ['krishna', 'radha'], 'mahabharata': ['krishna'], 'prahlad-holika': ['vishnu'], 'durga-mahishasura': ['durga', 'kali'], 'ganesha-birth': ['parvati', 'ganesha', 'shiva'], 'ganesha-race': ['ganesha', 'kartikeya', 'shiva'], 'ganga-to-earth': ['ganga', 'shiva'], 'churning-ocean': ['vishnu', 'lakshmi', 'shiva'], 'parvati-shiva': ['parvati', 'shiva'], 'dhruva': ['vishnu'], 'ramayana': ['rama', 'sita', 'hanuman']}
 
 def story_page(i, s):
     prev_s = STORIES[i - 1] if i > 0 else None
@@ -268,11 +283,11 @@ def library():
         cards.append(f'''<li><a href="{root}stories/{s["slug"]}/"><img class="{cls}" src="{src}" alt="" loading="lazy" onerror="HFKimg(this)">
 <span class="t">{s["title"]}</span><span class="d">{s["short"]}</span><span class="go">Read · ages {s["age"]}</span></a></li>''')
     body = f'''<style>.tiles .thumb{{width:calc(100% + 32px);max-width:none;margin:-16px -16px 8px;height:170px;object-fit:cover;border-radius:16px 16px 0 0;background:#f4e4c4}}.tiles .drawn-thumb{{object-position:50% 18%}}</style>
-<p class="intro">Thirteen of the best-loved Hindu stories, retold simply. Each one ends with what it teaches, links to the festival or place it belongs to, and a blue “Go deeper” box for older readers.</p>
+<p class="intro">Fourteen of the best-loved Hindu stories, retold simply. Each one ends with what it teaches, links to the festival or place it belongs to, and a blue “Go deeper” box for older readers.</p>
 <ul class="tiles">{"".join(cards)}</ul>
 {tryit('<p>After you read a story, tell it back to someone in your own words, or act it out with your family. Then try <a href="{root}who-am-i/">Who Am I?</a>, where every clue comes from these stories.</p>')}'''
-    return page("stories/", "Stories", M, body, lede="Thirteen stories from the Ramayana, the Mahabharata and the Puranas, retold for young readers.",
-                desc="Thirteen Hindu stories for children: the Ramayana, Krishna, Ganesha, Hanuman, Durga, Prahlad and more.")
+    return page("stories/", "Stories", M, body, lede="Fourteen stories from the Ramayana, the Mahabharata and the Puranas, retold for young readers.",
+                desc="Fourteen Hindu stories for children: the Ramayana, Krishna, Ganesha, Hanuman, Durga, Prahlad and more.")
 
 def build():
     out = [library()]

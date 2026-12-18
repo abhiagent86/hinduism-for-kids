@@ -14,9 +14,9 @@ def stages():
     life = [(l, p) for l, p, _ in m["Day to Day Life"]]
     sites = [(l, p) for l, p, _ in m["Sacred Sites"]]
     return [
-        {"id": "gods", "icon": "🪷", "title": "Gods and Goddesses", "blurb": "Meet fourteen gods and goddesses and Vishnu's avatars.",
+        {"id": "gods", "icon": "🪷", "title": "Gods and Goddesses", "blurb": "Meet fifteen gods and goddesses and Vishnu's avatars.",
          "items": reads([("Gods and Goddesses", "gods/")]) + [badge("quiz:gods", "Score 8 or more in the Gods and Goddesses quiz", "quiz/")]},
-        {"id": "stories", "icon": "📜", "title": "Stories", "blurb": "Read all thirteen stories, then become a Story Detective.",
+        {"id": "stories", "icon": "📜", "title": "Stories", "blurb": "Read all fourteen stories, then become a Story Detective.",
          "items": reads([(s["title"], f"stories/{s['slug']}/") for s in STORIES]) + [badge("quiz:stories", "Score 8 or more in the Stories quiz", "quiz/"), badge("whoami", "Win the Story Detective badge in Who Am I?", "who-am-i/")]},
         {"id": "life", "icon": "🪔", "title": "Day to Day Life", "blurb": "Discover puja, symbols, festivals and values, then lead a puja and a havan.",
          "items": reads(life) + [badge("quiz:life", "Score 8 or more in the Day to Day Life quiz", "quiz/"), badge("pandit:puja", "Lead the Ganesh–Lakshmi Puja in Be the Pandit-ji", "pandit-ji/"), badge("pandit:havan", "Lead the Havan in Be the Pandit-ji", "pandit-ji/")]},

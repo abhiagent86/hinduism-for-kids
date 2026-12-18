@@ -606,9 +606,22 @@ def shravan():
                   arms_front=[([SL, (90, 176), (84, 136)], "fist"), ([SR, (210, 176), (216, 136)], "fist")],
                   over=basket(66, False) + basket(234, True))
 
+def sati():
+    """Sati, Shiva's first wife (born again as Parvati): red sari, both hands holding a lotus in prayer, Kailash behind."""
+    u, skin = "sa", "#f2c6a0"
+    head = std_head(skin, female=True, face_kw={"lips": "#c0392b"}, forehead=female_hair(sindoor=True) + bindi(), top=crown_small(u, 100))
+    lower = skirt("#b5172b", "#ffcf3f") + feet(skin, y=320, spread=12, w=8)
+    upper = blouse("#f0a830", "#b5172b") + pallu("#b5172b", "#ffcf3f") + chain(long=True)
+    blossoms = "".join(o_flower(x, y, 0.65, "#f26a8a") for x, y in [(54, 128), (246, 128), (48, 190), (252, 190)])
+    return figure(u, outer="#8b1a2b", inner="#ffe9e2", glow="#ffcf6b", skin=skin, female=True,
+                  back=mountains(250, "#b9c7d8") + blossoms, behind=veil_back("#b5172b", "#ffcf3f"),
+                  hair=std_hair(female=True), lower=lower, upper=upper, head=head, base=lotus_base(326, 54),
+                  arms_front=[([FSL, (112, 190), (138, 184)], "fist"), ([FSR, (188, 190), (162, 184)], "fist")],
+                  objects_front=o_lotus(150, 170, 0.8) + fist_s(138, 184, skin) + fist_s(162, 184, skin))
+
 FIGS = {"ganesha": ganesha, "shiva": shiva, "parvati": parvati, "vishnu": vishnu, "lakshmi": lakshmi, "brahma": brahma,
         "saraswati": saraswati, "rama": rama, "sita": sita, "hanuman": hanuman, "krishna": krishna, "radha": radha,
-        "durga": durga, "kali": kali, "ganga": ganga, "kartikeya": kartikeya, "shravan": shravan}
+        "durga": durga, "kali": kali, "ganga": ganga, "kartikeya": kartikeya, "shravan": shravan, "sati": sati}
 
 
 def adishakti_emblem(size=120):

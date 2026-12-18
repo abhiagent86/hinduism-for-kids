@@ -85,7 +85,7 @@ DEITIES = [
   "A lion, in her stronger forms.","Daughter of Himavan, king of the mountains; wife of Shiva; mother of Ganesha and Kartikeya.",
   ("Teej and Navratri","{root}festivals/#navratri"),"For a happy family and strength inside.",
   ("ॐ पार्वत्यै नमः","Om Parvatyai Namah","Om, I bow to Parvati."),
-  [("parvati-shiva","Parvati's devotion"),("ganesha-birth","How Ganesha got his elephant head")],
+  [("sati-shakti-peethas","Sati and the Shakti Peethas"),("parvati-shiva","Parvati's devotion"),("ganesha-birth","How Ganesha got his elephant head")],
   "<p>Parvati is a form of <b>Shakti</b>, the energy of the universe. Hindus say Shiva and Shakti go together like the sun and its light. One famous image, <b>Ardhanarishvara</b>, shows a figure that is half Shiva and half Parvati. Durga and Kali are Parvati's fierce, protective forms.</p>"),
  ("ganesha","Ganesha","गणेश","ganesha","Ganpati, Vinayaka, Vighnaharta (remover of obstacles)",
   "Wisdom, new beginnings and clearing obstacles out of the way.",
@@ -230,7 +230,7 @@ def card(d):
 SHIVA_AVATARS = [
     ("Hanuman", "हनुमान", "The mighty devotee", 'Born to Anjana and Kesari to help Rama. The Shiva Purana counts him among Shiva’s avatars, and many call him the eleventh <i>Rudra</i>, a form of Shiva. <a href="#hanuman">Meet Hanuman</a>.'),
     ("Nandi", "नन्दी", "The faithful follower", "The sage Shilada prayed for a son, and Shiva was born as Nandi. He became Shiva’s closest follower and guards Mount Kailash. Look for his statue facing Shiva in every Shiva temple; people whisper their wishes in his ear!"),
-    ("Virabhadra", "वीरभद्र", "The warrior", "A mighty warrior who sprang from Shiva’s anger when King Daksha insulted Shiva and his own daughter, Sati."),
+    ("Virabhadra", "वीरभद्र", "The warrior", 'A mighty warrior who sprang from Shiva’s anger when King Daksha insulted Shiva and his own daughter, Sati. <a href="{root}stories/sati-shakti-peethas/">Read the story</a>.'),
     ("Bhairava", "भैरव", "The fierce protector", "A fierce form who humbled Brahma’s pride. He is the guardian of Kashi (Varanasi), and many temples have a small Bhairava shrine to protect them."),
     ("Sharabha", "शरभ", "Part lion, part bird", "A giant creature who calmed the fierce Narasimha after his battle, so that the world could be at peace again."),
     ("Kirata", "किरात", "The hunter", 'In the <a href="{root}stories/mahabharata/">Mahabharata</a>, Shiva came as a hunter to test the archer Arjuna’s courage, then rewarded him with a mighty weapon.'),
@@ -263,13 +263,13 @@ def adi_shakti_html():
             '<div class="callout families"><b class="h">Shiva and Shakti</b><p>A famous saying plays with the Sanskrit letters. Take the little “i” sound out of <span class="dev">शिव</span> (<i>Shiva</i>) and you get <span class="dev">शव</span> (<i>shava</i>), a lifeless body. '
             'Without Shakti, even Shiva could not move! That is why Shiva and Parvati are sometimes shown as one figure, half man and half woman: Ardhanarishvara.</p></div>'
             f'<div class="adi-grid">{forms}</div>'
-            '<h3 class="adi-h">Where her stories come from</h3><ul class="adi-src">'
-            '<li><b>Devi Mahatmya</b> (also called the <i>Durga Saptashati</i> or <i>Chandi Path</i>): 700 verses in chapters 81 to 93 of the Markandeya Purana. It tells how the Goddess, made from the radiance of all the gods, defeats Mahishasura and other demons. Families recite it during Navratri.</li>'
-            '<li><b>Devi Bhagavata Purana</b>: twelve books that praise the Goddess as the mother of all and the source of the whole universe.</li>'
-            '<li><b>Lalita Sahasranama</b>: a hymn of a thousand names of the Goddess, from the Brahmanda Purana.</li>'
-            '<li><b>Saundarya Lahari</b>: a much-loved hymn to the Goddess, traditionally said to be by the teacher Adi Shankaracharya.</li></ul>'
-            + deeper('<p>The Devi Mahatmya shows the Goddess as three great powers: <b>Mahakali</b>, <b>Mahalakshmi</b> and <b>Mahasaraswati</b>. Later traditions also honour ten “wisdom goddesses”, the <b>Mahavidyas</b>, beginning with Kali.</p>'
-                     '<p>An old story tells how Sati, Shiva’s first wife, gave up her life, and how pieces of her body fell to Earth in many places. These became the <b>Shakti Peethas</b>, the seats of the Goddess. Famous shrines of the Goddess include <a href="{root}holy-places/#vaishno">Vaishno Devi</a> in the hills of Jammu and Kamakhya in Assam.</p>'))
+            + deeper('<h4>Where her stories come from</h4><ul class="adi-src">'
+                     '<li><b>Devi Mahatmya</b> (also called the <i>Durga Saptashati</i> or <i>Chandi Path</i>): 700 verses in chapters 81 to 93 of the Markandeya Purana. It tells how the Goddess, made from the radiance of all the gods, defeats Mahishasura and other demons. Families recite it during Navratri.</li>'
+                     '<li><b>Devi Bhagavata Purana</b>: twelve books that praise the Goddess as the mother of all and the source of the whole universe.</li>'
+                     '<li><b>Lalita Sahasranama</b>: a hymn of a thousand names of the Goddess, from the Brahmanda Purana.</li>'
+                     '<li><b>Saundarya Lahari</b>: a much-loved hymn to the Goddess, traditionally said to be by the teacher Adi Shankaracharya.</li></ul>'
+                     '<p>The Devi Mahatmya shows the Goddess as three great powers: <b>Mahakali</b>, <b>Mahalakshmi</b> and <b>Mahasaraswati</b>. Later traditions also honour ten “wisdom goddesses”, the <b>Mahavidyas</b>, beginning with Kali.</p>'
+                     '<p>The story of <a href="{root}stories/sati-shakti-peethas/">Sati</a>, Shiva’s first wife, tells how pieces of her body fell to Earth in many places. These became the <b>Shakti Peethas</b>, the seats of the Goddess. Famous shrines of the Goddess include <a href="{root}holy-places/#vaishno">Vaishno Devi</a> in the hills of Jammu and Kamakhya in Assam.</p>'))
 
 def build_page():
     cards = "".join(card(d) for d in DEITIES)
