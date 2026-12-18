@@ -96,8 +96,8 @@ PUJA = {
          "why": "The aarti celebrates God’s light.", "hint": "Time to celebrate God’s light with a song.",
          "tokens": ["aarti"], "tasks": [
             {"t": "circle", "token": "aarti", "target": "deities", "turns": 3,
-             "ins": "Hold the <b>aarti thali</b> and move it in <b>three big circles</b> in front of Ganesha and Lakshmi, going <b>clockwise</b>, like the hands of a clock. Don’t let go until the ring is complete!",
-             "pop": "Om Jai Jagdish Hare!"},
+             "ins": "Everyone sings <i>Om Jai Jagdish Hare</i>! Hold the <b>aarti thali</b> and move it in <b>three big circles</b> in front of Ganesha and Lakshmi, going <b>clockwise</b>, like the hands of a clock. Don’t let go until the ring is complete!",
+             "pop": "Om Jai Jagdish Hare!", "say": "Everyone sings: <i>Om Jai Jagdish Hare, Swami Jai Jagdish Hare, bhakt janon ke sankat, kshan mein door kare.</i> “Glory to the Lord of the universe, who takes away his devotees’ troubles in a moment.”"},
             {"t": "drop", "token": "bell", "target": "deities", "ins": "Ring the <b>bell</b>!", "pop": "Ting! Ting!"}]},
         {"t": "Share the prasad", "d": "Give everyone a sweet.",
          "why": "Blessings are meant to be shared with everyone.", "hint": "Blessings are for sharing!",
@@ -214,8 +214,8 @@ HAVAN = {
          "why": "Thanking God with light and song.", "hint": "Thank God with light and song.",
          "tokens": ["aarti"], "tasks": [
             {"t": "circle", "token": "aarti", "target": "ganesha", "turns": 3,
-             "ins": "Hold the <b>aarti thali</b> and move it in <b>three circles</b> around Ganesha, going <b>clockwise</b>, like the hands of a clock. Don’t let go until the ring is complete!",
-             "pop": "Jai!"}]},
+             "ins": "Everyone sings <i>Om Jai Jagdish Hare</i>! Hold the <b>aarti thali</b> and move it in <b>three circles</b> around Ganesha, going <b>clockwise</b>, like the hands of a clock. Don’t let go until the ring is complete!",
+             "pop": "Om Jai Jagdish Hare!", "say": "Everyone sings: <i>Om Jai Jagdish Hare, Swami Jai Jagdish Hare, bhakt janon ke sankat, kshan mein door kare.</i> “Glory to the Lord of the universe, who takes away his devotees’ troubles in a moment.”"}]},
         {"t": "Shanti Path", "d": "Chant the peace prayer for the whole world.",
          "why": "It asks for peace in the sky, the air, the earth, the waters and all plants.", "hint": "Ask for peace everywhere.",
          "tokens": ["petals"], "tasks": [

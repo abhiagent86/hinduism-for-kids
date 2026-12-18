@@ -17,7 +17,7 @@ def daily_puja():
         ("Offer tilak", "Put a little sandalwood paste or kumkum on the murti or picture, and on your own forehead.", "Earth · Prithvi"),
         ("Offer flowers", "Place fresh flowers or a single flower at God's feet.", "Space · Akasha"),
         ("Light incense", "Light an incense stick or dhoop and wave it gently in a circle so its fragrance fills the air.", "Air · Vayu"),
-        ("Offer food and do aarti", "Offer a fruit, a sweet or a little water (called bhog). Then wave the diya in circles and sing an aarti. Afterwards, share the food as prasad.", "Water · Jal"),
+        ("Offer food and do aarti", "Offer a fruit, a sweet or a little water (called bhog). Then wave the diya in circles and sing an aarti, such as Om Jai Jagdish Hare. Afterwards, share the food as prasad.", "Water · Jal"),
     ]
     steps_html = "".join(f'<li><div class="n">{i}</div><div><h4>{t}</h4><p>{d}</p>{f"<span class=\'el-tag\'>{e}</span>" if e else ""}</div></li>' for i, (t, d, e) in enumerate(steps, 1))
     mantras = [
@@ -47,9 +47,38 @@ def daily_puja():
          "Lead me from what is untrue to what is true. Lead me from darkness to light. Lead me from death to what lives for ever. Om, peace, peace, peace."),
     ]
     mantra_html = "".join(verse(r, s, t, "<b>Meaning:</b> " + m) for r, s, t, m in mantras)
-    aarti = verse("Om Jai Jagdish Hare · first verse", "ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे।\nभक्त जनों के संकट, दास जनों के संकट, क्षण में दूर करे॥\nॐ जय जगदीश हरे॥",
+    JAGDISH = [
+        ("जो ध्यावे फल पावे, दुःख बिनसे मन का, स्वामी दुःख बिनसे मन का।\nसुख सम्पति घर आवे, कष्ट मिटे तन का॥",
+         "jo dhyāve phal pāve, dukh binse man kā, svāmī dukh binse man kā\nsukh sampati ghar āve, kaṣṭ miṭe tan kā",
+         "Whoever thinks of you is rewarded: sadness leaves the mind, happiness and plenty come into the home, and the body's pain goes away."),
+        ("मात पिता तुम मेरे, शरण गहूँ मैं किसकी, स्वामी शरण गहूँ मैं किसकी।\nतुम बिन और न दूजा, आस करूँ मैं जिसकी॥",
+         "māt pitā tum mere, śaraṇ gahūṁ maiṁ kiskī, svāmī śaraṇ gahūṁ maiṁ kiskī\ntum bin aur na dūjā, ās karūṁ maiṁ jiskī",
+         "You are my mother and my father. Whose shelter could I look for, if not yours? There is no one else I can put my hope in."),
+        ("तुम पूरण परमात्मा, तुम अन्तर्यामी, स्वामी तुम अन्तर्यामी।\nपारब्रह्म परमेश्वर, तुम सब के स्वामी॥",
+         "tum pūraṇ paramātmā, tum antaryāmī, svāmī tum antaryāmī\npārabrahma parameśvar, tum sab ke svāmī",
+         "You are the complete, supreme soul, and you know what is inside every heart. You are the highest God, the Lord of everyone."),
+        ("तुम करुणा के सागर, तुम पालनकर्ता, स्वामी तुम पालनकर्ता।\nमैं मूरख फलकामी, मैं सेवक तुम स्वामी, कृपा करो भर्ता॥",
+         "tum karuṇā ke sāgar, tum pālankartā, svāmī tum pālankartā\nmaiṁ mūrakh phalkāmī, maiṁ sevak tum svāmī, kṛpā karo bhartā",
+         "You are an ocean of kindness, and you look after everyone. I am foolish and always wanting rewards; I am your servant and you are my master. Please be kind to me, O protector."),
+        ("तुम हो एक अगोचर, सबके प्राणपति, स्वामी सबके प्राणपति।\nकिस विधि मिलूँ दयामय, तुमको मैं कुमति॥",
+         "tum ho ek agocar, sab ke prāṇpati, svāmī sab ke prāṇpati\nkis vidhi milūṁ dayāmay, tumko maiṁ kumati",
+         "You are one, and beyond what our eyes can see; you are the life of every living being. How can I, with my small mind, find you, O kind one?"),
+        ("दीनबन्धु दुःखहर्ता, ठाकुर तुम मेरे, स्वामी रक्षक तुम मेरे।\nअपने हाथ उठाओ, अपनी शरण लगाओ, द्वार पड़ा तेरे॥",
+         "dīnbandhu dukhhartā, ṭhākur tum mere, svāmī rakṣak tum mere\napne hāth uṭhāo, apnī śaraṇ lagāo, dvār paṛā tere",
+         "Friend of the poor and remover of sorrow, you are my Lord and my protector. Raise your hand to bless me and keep me close; I am waiting at your door."),
+        ("विषय-विकार मिटाओ, पाप हरो देवा, स्वामी पाप हरो देवा।\nश्रद्धा-भक्ति बढ़ाओ, सन्तन की सेवा॥",
+         "viṣay-vikār miṭāo, pāp haro devā, svāmī pāp haro devā\nśraddhā-bhakti baṛhāo, santan kī sevā",
+         "Take away my bad habits and wrong thoughts, and wash away my mistakes, O God. Make my faith and devotion grow, and help me to serve good people."),
+    ]
+    aarti = verse("Om Jai Jagdish Hare · the chorus and first verse", "ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे।\nभक्त जनों के संकट, दास जनों के संकट, क्षण में दूर करे॥\nॐ जय जगदीश हरे॥",
                   "om jai jagdīś hare, svāmī jai jagdīś hare\nbhakt janoṁ ke saṅkaṭ, dās janoṁ ke saṅkaṭ, kṣaṇ meṁ dūr kare\nom jai jagdīś hare",
-                  "<b>Meaning:</b> Glory to you, Lord of the universe! You take away the troubles of those who love you in a single moment. <i>This aarti, in Hindi, was written in the 1870s by Pandit Shardha Ram Phillauri and is sung in homes and temples all over North India.</i>")
+                  "<b>Meaning:</b> Glory to you, Lord of the universe! In a single moment, you take away the troubles of those who love and serve you.")
+    aarti += ('<details class="deeper"><summary>Sing the whole aarti: all eight verses</summary><div class="body">' + 
+        "<p>After every verse, everyone sings the chorus again: <b><i>Om Jai Jagdish Hare</i></b>.</p>"
+        + "".join(verse(f"Verse {n}", sa + "\nॐ जय जगदीश हरे॥", tr + "\nom jai jagdīś hare", "<b>Meaning:</b> " + m) for n, (sa, tr, m) in enumerate(JAGDISH, 2))
+        + "<p><b>About this aarti.</b> <i>Om Jai Jagdish Hare</i> was written in Hindi around 1870 by Pandit Shardha Ram Phillauri, and it is sung to Vishnu, the Lord of the universe, in homes and temples all over North India. "
+          "Its tune is so loved that other aartis use the same melody, such as <i>Om Jai Lakshmi Mata</i> and <i>Om Jai Shiva Omkara</i>. Many families add one more verse at the end, beginning <i>Tan man dhan sab hai tera</i>: “my body, mind and wealth are all yours”.</p>"
+        + "</div></details>")
     chalisa = verse("Hanuman Chalisa · opening verses", "श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥\nबुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार।\nबल बुधि बिद्या देहु मोहिं, हरहु कलेस बिकार॥\nजय हनुमान ज्ञान गुन सागर। जय कपीस तिहुँ लोक उजागर॥\nराम दूत अतुलित बल धामा। अंजनि-पुत्र पवनसुत नामा॥",
                     "śrī guru caran saroj raj, nij manu mukuru sudhāri\nbaranauṁ raghubar bimal jasu, jo dāyaku phal cāri\nbuddhihīn tanu jānike, sumirauṁ pavan-kumār\nbal budhi bidyā dehu mohiṁ, harahu kales bikār\njai hanumān gyān gun sāgar, jai kapīs tihuṁ lok ujāgar\nrām dūt atulit bal dhāmā, añjani-putra pavanasut nāmā",
                     "<b>Meaning:</b> With the dust of my guru's lotus feet I polish the mirror of my mind, and then I sing the pure glory of Rama, which brings the four goals of life. Knowing I am not very wise, I remember Hanuman, son of the wind: give me strength, wisdom and knowledge, and take away my troubles and faults. Glory to Hanuman, ocean of wisdom and goodness! Glory to the lord of the monkeys, who lights up the three worlds! You are Rama's messenger, home of unmatched strength, known as Anjani's son and son of the wind. <i>The Chalisa, in Awadhi, is linked to Tulsidas. It has 40 verses (“chalis” means forty).</i>")
@@ -77,7 +106,7 @@ def daily_puja():
     (art.tilak(), "Puja thali", "with kumkum, rice, flowers and incense")]) + '</div>' + families("<p>Some families do a long puja every morning; others simply light a lamp and fold their hands for a minute. Both are fine. What matters most is doing it with love and attention.</p>"))}
 {section("steps", "A simple daily puja in 7 steps", f'<ol class="steps">{steps_html}</ol>' + tryit('<p>Notice the blue tags: these offerings stand for the <a href="{root}big-ideas/#elements">five elements</a>. When you offer them, you are offering a little of the whole universe back to God.</p>', "The five elements in your puja") + safety("<p>Always light diyas and incense with an adult nearby. Keep hair, sleeves and paper away from flames, and never leave a lamp burning alone.</p>") + f'<p>Want to practise? Play <a href="{root}pandit-ji/">Be the Pandit-ji</a> and lead a puja yourself.</p>', "Puja means worship. A daily puja can take five minutes. Here is one simple way, used in many homes.")}
 {section("mantras", "Mantras for everyday life", mantra_html + deeper("<p>A <b>mantra</b> is a sacred word or verse that is repeated. The word is often explained as “a tool for the mind” (<i>man</i> = mind, <i>tra</i> = tool). Most mantras are in Sanskrit, and many begin with <b>Om</b>. Some people count mantras on a string of 108 beads called a <b>mala</b>.</p><p>The Gayatri Mantra is addressed to Savitri, the divine power of the sun. Traditionally it is chanted at dawn, noon and dusk.</p>"), "Short prayers for waking, eating, studying and starting something new. Say them slowly; the meaning matters more than speed.")}
-{section("aarti", "Aarti: the song of light", P("<b>Aarti</b> is a short song sung while a lamp is waved in circles in front of God, usually clockwise. Someone rings a bell, others clap. At the end, the lamp is carried around and each person cups their hands over the flame, then touches their eyes and head to receive its blessing.") + aarti)}
+{section("aarti", "Aarti: the song of light", P("<b>Aarti</b> is a short song sung while a lamp is waved in circles in front of God, usually clockwise. Someone rings a bell, others clap. At the end, the lamp is carried around and each person cups their hands over the flame, then touches their eyes and head to receive its blessing.", "The best-loved aarti in North India is <b>Om Jai Jagdish Hare</b>. Here is its chorus and first verse; open the box below to sing all eight verses.") + aarti)}
 {section("chalisa", "The Hanuman Chalisa", P("Millions of people recite the <b>Hanuman Chalisa</b>, especially on Tuesdays and Saturdays, or whenever they feel afraid. Here are its opening lines.") + chalisa + f'<p>Meet <a href="{root}gods/#hanuman">Hanuman</a> and read about his <a href="{root}stories/ramayana/#ch5">great leap</a>.</p>')}
 {section("vrat", "Fasting days (vrat)", P("A <b>vrat</b> is a day of fasting and prayer. People fast to show devotion, to practise self-control, and to keep their mind on God. A fast can mean eating no grains, eating only fruit and milk (<i>phalahar</i>), eating one simple meal, or, for some adults, not eating at all until evening.",
     "Common fasting days include <b>Ekadashi</b> (the eleventh day of each half of the moon's cycle, for Vishnu), <b>Navratri</b>, <b>Maha Shivaratri</b>, <b>Janmashtami</b> and Mondays in the month of <b>Sawan</b>, for Shiva.") + safety("<p>Children are not expected to fast. If you want to join in, ask a parent first. A “fruit-only” morning or giving up one treat is a good way to take part safely.</p>", "For children"))}'''
