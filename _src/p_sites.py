@@ -125,18 +125,18 @@ def holy_places():
 .dham-grid a small{{display:block;font:700 .75rem var(--font-body);color:var(--ink-soft)}}
 @media (max-width:560px){{.dham-grid{{grid-template-columns:repeat(2,1fr)}}}}
 </style>
-<p class="intro">A journey to a holy place is called a <b>tirtha yatra</b>. <i>Tirtha</i> means a “crossing place”, like a ford in a river, where heaven and Earth feel close. Here are ten of the most important pilgrimage places across India, from the Himalayas to the southern sea, including the four <b>Char Dham</b>. Tap a number on the map to jump to it.</p>
-<ul class="toc"><li><a href="#map">Map of India</a></li><li><a href="#chardham">The Char Dham</a></li><li><a href="#places">Ten holy places</a></li><li><a href="#jyotirlingas">Shiva's twelve jyotirlingas</a></li><li><a href="#more">More holy places</a></li><li><a href="#world">Around the world</a></li></ul>
+<p class="intro">A journey to a holy place is called a <b>tirtha yatra</b>. <i>Tirtha</i> means a “crossing place”, like a ford in a river, where heaven and Earth feel close. Here are twelve of the most important pilgrimage places across India, from the Himalayas to the southern sea, including the four <b>Char Dham</b>. Tap a number on the map to jump to it.</p>
+<ul class="toc"><li><a href="#map">Map of India</a></li><li><a href="#chardham">The Char Dham</a></li><li><a href="#places">Twelve holy places</a></li><li><a href="#jyotirlingas">Shiva's twelve jyotirlingas</a></li><li><a href="#more">More holy places</a></li><li><a href="#world">Around the world</a></li></ul>
 {section("map", "Pilgrimage map of India", '<div class="card mapwrap">' + pmap() + '<p class="note">A simple picture map: the places are in their real positions, but the coasts, mountains and rivers are drawn simply, and no borders are shown.</p></div>')}
 {section("chardham", "The Char Dham: four homes of God", P("<b>Char Dham</b> means “four homes” of God. The all-India Char Dham marks the four corners of the country, and many Hindus hope to visit all four in their lifetime:") + '<div class="dham-grid"><a href="#badrinath">Badrinath<small>North · Vishnu</small></a><a href="#dwarka">Dwarka<small>West · Krishna</small></a><a href="#puri">Puri<small>East · Jagannath</small></a><a href="#rameswaram">Rameswaram<small>South · Shiva</small></a></div>' + P("There is also a “little” Char Dham, the <b>Chota Char Dham</b>, in the Himalayas of Uttarakhand: <b>Yamunotri</b> and <b>Gangotri</b>, where the Yamuna and the Ganga begin, then <a href=\"#kedarnath\">Kedarnath</a> and Badrinath.") + deeper("<p>The all-India Char Dham is linked to the great teacher <b>Adi Shankaracharya</b>, who is said to have set up important monasteries (<i>mathas</i>) at the four corners of India. Three of the four dhams honour Vishnu or Krishna, and Rameswaram honours Shiva, worshipped there by Rama himself.</p>"))}
-{section("places", "Ten holy places across India", "".join(cards))}
+{section("places", "Twelve holy places across India", "".join(cards))}
 {section("jyotirlingas", "Shiva's twelve jyotirlingas", jyotirlingas_html(P, deeper))}
 {section("more", "More holy places", '<p>India has thousands of holy places. Here are a few more you may hear about.</p><div class="grid two">' + more + '</div>')}
 {section("world", "Hindu temples around the world", '<p>Hindus live all over the world, and so do their temples. Here are four famous ones.</p><div class="grid two">' + world + '</div>')}
 {tryit("<p>Ask your family which holy places they have visited, and find them on the map with your finger. Which one would you most like to visit, and why? Can you find all four Char Dham, one in each corner of India?</p>")}'''
     return page("holy-places/", "Holy Places", M, body,
-                lede="A picture map of ten pilgrimage places across India, including the four Char Dham and Shiva's twelve jyotirlingas, and famous temples around the world.",
-                desc="Ten Hindu holy places across India for children, with a picture map: the Char Dham of Badrinath, Dwarka, Puri and Rameswaram, plus Varanasi, Ayodhya, Vrindavan, Prayagraj, Tirupati, Vaishno Devi and the twelve jyotirlingas.")
+                lede="A picture map of twelve pilgrimage places across India, including the four Char Dham and Shiva's twelve jyotirlingas, and famous temples around the world.",
+                desc="Twelve Hindu holy places across India for children, with a picture map: the Char Dham of Badrinath, Dwarka, Puri and Rameswaram, plus Varanasi, Ayodhya, Vrindavan, Prayagraj, Tirupati, Vaishno Devi, Kedarnath, Amarnath and the twelve jyotirlingas.")
 
 def build():
     return [mandir(), holy_places()]

@@ -8,7 +8,7 @@ A friendly guide to Hinduism for children aged 6 to 15, with a North Indian focu
 - **Gods and Goddesses** – 15 deities, a family tree, the avatars of Vishnu and Shiva, and Mahadevi
 - **Stories** – 15 stories, including the Ramayana in seven chapters and the Mahabharata in eight
 - **Day to Day Life** – Daily puja and prayers, 10 symbols (including the rudraksha), 12 festivals with 2027 dates, values to live by
-- **Sacred Sites** – Inside a mandir, and a picture map of 10 holy places across India, the Char Dham and the 12 jyotirlingas
+- **Sacred Sites** – Inside a mandir, and a picture map of 12 holy places across India, the Char Dham and the 12 jyotirlingas
 - **Core Beliefs** – Big Ideas (including the five elements, the four stages of life and the four yugas), Sacred Texts, 12 Bhagavad Gita verses, the 16 samskaras
 - **Play** – Quizzes at two levels, *Be the Pandit-ji* (puja and havan) and *Who Am I?*
 

@@ -1,4 +1,4 @@
-"""Holy Places: ten pilgrimage places across India (with the all-India Char Dham), Shiva's twelve jyotirlingas, an all-India picture map."""
+"""Holy Places: twelve pilgrimage places across India (with the all-India Char Dham), Shiva's twelve jyotirlingas, an all-India picture map."""
 from lib import esc
 
 DHAM = {"badrinath", "dwarka", "puri", "rameswaram"}
@@ -45,15 +45,24 @@ PLACES = [
   "A cave shrine of the Goddess in the Trikuta mountains. Inside, she is worshipped as three natural rock forms, for Mahakali, Mahalakshmi and Mahasaraswati.",
   "Millions of pilgrims walk the mountain path of about 12 kilometres from the town of Katra, calling out “Jai Mata Di!”",
   "It is one of the most visited pilgrimage sites in India.", [("Meet Durga", "{root}gods/#durga"), ("Mahadevi", "{root}gods/#mahadevi")], (14, 5)),
+ ("kedarnath", "Kedarnath", "केदारनाथ", "Uttarakhand", 30.73, 79.07, "kedarnath", "Kedarnath temple below the snowy peaks.",
+  "A stone temple to <a href=\"{root}gods/#shiva\">Shiva</a>, high in the Himalayas at about 3,580 metres. It is one of Shiva's twelve <a href=\"#jyotirlingas\">jyotirlingas</a> and one of the “little” Char Dham of Uttarakhand.",
+  "Pilgrims trek about 16 kilometres up the mountain, on foot or on ponies. Snow closes the temple in winter, and it reopens in spring.",
+  "Tradition says the Pandavas came here to seek Shiva's blessing after the Mahabharata war.", [("Meet Shiva", "{root}gods/#shiva"), ("The Mahabharata", "{root}stories/mahabharata/")], (-92, -8)),
+ ("amarnath", "Amarnath", "अमरनाथ", "Jammu and Kashmir", 34.21, 75.50, "amarnath", "The cave of Amarnath.",
+  "A cave high in the Himalayas, at almost 3,900 metres, where a natural pillar of ice forms each year. Devotees honour it as a lingam of <a href=\"{root}gods/#shiva\">Shiva</a>.",
+  "The pilgrimage happens only in summer, during the month of Shravan, and takes several days on foot or by pony.",
+  "A story says Shiva told Parvati the secret of immortality in this cave.", [("Meet Shiva", "{root}gods/#shiva"), ("Parvati's devotion", "{root}stories/parvati-shiva/")], (14, -4)),
 ]
+
+# Pins so close on the map that they would cover each other are pushed slightly apart (Kedarnath stays west of Badrinath)
+NUDGE = {"kedarnath": (-14, 8), "badrinath": (12, -6)}
 
 # More holy places, in brief (their ids keep older links working)
 MORE = [
  ("haridwar", "Haridwar and Rishikesh", "Uttarakhand", "Where the Ganga leaves the Himalayas. Every evening at Har Ki Pauri, priests wave huge flaming lamps over the river; Haridwar is also one of the four homes of the Kumbh Mela. Many families bring children here for their <a href=\"{root}samskaras/#chudakarana\">mundan</a>."),
- ("kedarnath", "Kedarnath", "Uttarakhand", "A stone temple to Shiva at about 3,580 metres, one of the twelve jyotirlingas and one of the “little” Char Dham of Uttarakhand. Pilgrims trek about 16 kilometres up the mountain."),
  ("kurukshetra", "Kurukshetra", "Haryana", "The battlefield of the Mahabharata, where Krishna spoke the <a href=\"{root}gita/\">Bhagavad Gita</a> to Arjuna. At Jyotisar, a banyan tree is said to grow where the Gita was spoken."),
  ("ujjain", "Ujjain", "Madhya Pradesh", "Home of the Mahakaleshwar jyotirlinga, famous for its Bhasma Aarti before dawn, and one of the four homes of the Kumbh Mela."),
- ("amarnath", "Amarnath", "Jammu and Kashmir", "A Himalayan cave where a natural pillar of ice forms each year, honoured as a lingam of Shiva. Pilgrims visit only in summer."),
  ("pushkar", "Pushkar", "Rajasthan", "A holy lake in the desert with one of the very few temples to <a href=\"{root}gods/#brahma\">Brahma</a>. At the full moon of Kartik, a famous fair fills the desert with camels and pilgrims."),
  ("kamakhya", "Kamakhya", "Assam", "A temple of the Goddess on Nilachal hill, one of the most important <a href=\"{root}stories/sati-shakti-peethas/\">Shakti Peethas</a>."),
  ("madurai", "Madurai", "Tamil Nadu", "The great Meenakshi temple, for the goddess Meenakshi (a form of Parvati) and Shiva as Sundareswarar, with towering gateways covered in colourful carved figures."),
@@ -125,6 +134,7 @@ def pmap():
     pins = []
     for i, (id_, name, dev, state, lat, lon, *_rest, (dx, dy)) in enumerate(PLACES, 1):
         x, y = project(lat, lon)
+        nx, ny = NUDGE.get(id_, (0, 0)); x += nx; y += ny
         short = name.split(" (")[0].replace("Mathura and Vrindavan", "Mathura · Vrindavan")
         dham = id_ in DHAM
         fill, ring = ("#c8922f", '<circle cx="%.1f" cy="%.1f" r="15" fill="none" stroke="#c8922f" stroke-width="2"/>' % (x, y)) if dham else ("#d9381e", "")
@@ -140,7 +150,7 @@ def pmap():
               '<circle cx="4" cy="0" r="8" fill="#d9381e" stroke="#fff" stroke-width="2"/><text x="18" y="4">Holy place</text>'
               '<circle cx="4" cy="24" r="8" fill="#c8922f" stroke="#fff" stroke-width="2"/><circle cx="4" cy="24" r="11.5" fill="none" stroke="#c8922f" stroke-width="1.6"/><text x="18" y="28">Char Dham</text>'
               '<path d="M4 41 L9 48 L4 55 L-1 48Z" fill="#2f6db0" stroke="#fff" stroke-width="1.4"/><text x="18" y="52">Jyotirlinga of Shiva</text></g>')
-    return f'''<svg viewBox="0 0 {W} {H}" role="img" aria-label="Picture map of India showing ten holy places, the four Char Dham and Shiva's twelve jyotirlingas">
+    return f'''<svg viewBox="0 0 {W} {H}" role="img" aria-label="Picture map of India showing twelve holy places, the four Char Dham and Shiva's twelve jyotirlingas">
 <rect width="{W}" height="{H}" rx="20" fill="#fbecd0"/>
 <path d="{sea}" fill="#cfe6f2"/>
 <path d="{_path(LANKA, True)}" fill="#fbecd0" stroke="#a9cde0" stroke-width="1.5"/>
