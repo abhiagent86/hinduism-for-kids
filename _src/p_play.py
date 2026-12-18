@@ -180,8 +180,8 @@ def quiz():
     <h2>Choose your quiz</h2>
     <p>First choose your level, then tap a topic to start. Each quiz has 10 questions; the Grand Quiz has 15 from every topic. Score 8 out of 10 or better to win a badge.</p>
     <div class="level-row" role="radiogroup" aria-label="Level">
-      <button type="button" class="level on" data-level="easy" aria-pressed="true">Easy <small>ages 6–9</small></button>
-      <button type="button" class="level" data-level="challenge" aria-pressed="false">Challenge <small>ages 10–15</small></button>
+      <button type="button" class="level on" data-level="easy" aria-pressed="true">Easy<span class="vh"> · </span> <small>Ages 6–9</small></button>
+      <button type="button" class="level" data-level="challenge" aria-pressed="false">Challenge<span class="vh"> · </span> <small>Ages 10–15</small></button>
     </div>
     <div class="choice-grid" id="quiz-topics"></div>
   </div>
@@ -214,8 +214,8 @@ def pandit():
   <div class="pandit-row"><div class="pandit-art">{art.pandit()}</div><div class="bubble" id="pj-say" aria-live="polite">Namaste! I'm Pandit-ji. Shall we lead a puja together? Choose one to begin.</div></div>
   <div class="screen" data-screen="start">
     <div class="choice-grid two">
-      <button type="button" class="choice" data-ritual="puja"><span class="ci">🪔</span><b>Ganesh–Lakshmi Puja</b><small>Easy · ages 6–9 · 8 steps</small><small>Diwali evening at home</small></button>
-      <button type="button" class="choice" data-ritual="havan"><span class="ci">🔥</span><b>Havan</b><small>Challenge · ages 10–15 · 10 steps</small><small>Sunrise on New Year’s morning</small></button>
+      <button type="button" class="choice" data-ritual="puja"><span class="ci">🪔</span><b>Ganesh–Lakshmi Puja</b><small>Easy · Ages 6–9 · 8 steps</small><small>Diwali evening at home</small></button>
+      <button type="button" class="choice" data-ritual="havan"><span class="ci">🔥</span><b>Havan</b><small>Challenge · Ages 10–15 · 10 steps</small><small>Sunrise on New Year’s morning</small></button>
     </div>
     <p class="note">First gather what you need, then lead every step yourself: drag things into place, light the lamp (with an adult!), wave the aarti and share the prasad. A wrong choice gets a hint from Pandit-ji, never a restart.</p>
   </div>

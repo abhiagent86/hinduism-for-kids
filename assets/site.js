@@ -85,7 +85,7 @@ window.HFK = (function () {
       btn.textContent = on ? '✓ Read! (tap to undo)' : '✓ I’ve read this page';
       if (stage) {
         var d = stage.items.filter(isDone).length;
-        st.textContent = (on ? 'Ticked off! ' : 'Finished? Tick it off. ') + stage.title + ' stage' + (other ? ' of the Difficult quest' : '') + ': ' + d + ' of ' + stage.items.length + ' steps done.';
+        st.textContent = (on ? 'Ticked off! ' : 'Finished? Tick it off. ') + stage.title + ' stage' + (other ? ' of the Challenge quest' : '') + ': ' + d + ' of ' + stage.items.length + ' steps done.';
       }
       var n = next(p), qt = esc(QS[MODE].title), here = !!findStage(Q, p);
       if (n) {
@@ -94,7 +94,7 @@ window.HFK = (function () {
         nx.innerHTML = 'This is the last step of your ' + qt + '. Tick it off to finish!';
       } else if (MODE !== 'hard') {
         var h = next(p, QS.hard.stages);
-        nx.innerHTML = h ? '🎉 You finished the ' + qt + '! <a href="' + ROOT + '#quest">Get your certificate</a>, then try the Difficult quest: <a href="' + href(h.item) + '">' + esc(h.item.label) + '</a>'
+        nx.innerHTML = h ? '🎉 You finished the ' + qt + '! <a href="' + ROOT + '#quest">Get your certificate</a>, then try the Challenge quest: <a href="' + href(h.item) + '">' + esc(h.item.label) + '</a>'
                          : '🎉 You have completed both quests! <a href="' + ROOT + '#quest">Get your certificates</a>';
       } else {
         nx.innerHTML = '🎉 You have completed the whole ' + qt + '! <a href="' + ROOT + '#quest">Get your certificate</a>';
@@ -147,7 +147,7 @@ window.HFK = (function () {
     }).join('');
     var nx = document.getElementById('q-next');
     nx.innerHTML = n ? '<b>Your next step:</b> <a class="btn alt" href="' + href(n.item) + '">' + esc(n.item.label) + ' →</a>'
-                     : '<b>🎉 ' + esc(QS[MODE].title) + ' complete!</b> ' + (MODE === 'easy' ? '<button class="btn alt" type="button" id="go-hard">Start the Difficult quest →</button>' : 'Every page read and every activity finished.');
+                     : '<b>🎉 ' + esc(QS[MODE].title) + ' complete!</b> ' + (MODE === 'easy' ? '<button class="btn alt" type="button" id="go-hard">Start the Challenge quest →</button>' : 'Every page read and every activity finished.');
     var gh = document.getElementById('go-hard'); if (gh) gh.addEventListener('click', function () { var b = document.querySelector('.qp[data-mode=hard]'); if (b) { b.click(); b.focus(); } });
     var cert = document.getElementById('certificate');
     cert.hidden = pct < 1;

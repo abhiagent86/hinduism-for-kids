@@ -34,10 +34,10 @@ def build():
     for label, items in groups:
         html.append(f'<section class="tile-group"><h2>{esc(label)}</h2><ul class="tiles">{"".join(items)}</ul></section>')
     body = f'''<section class="section" id="quest"><h2>Your quest</h2>
-<p class="intro">Choose your quest! The <b>Easy quest</b> meets the gods and goddesses, six favourite stories, the festivals, the sacred symbols and the holy places. The <b>Difficult quest</b> covers every page and every game. Tick off each page with the button at the bottom; games tick themselves off when you win. Anything you finish counts towards both quests, and your progress is saved on this device.</p>
+<p class="intro">Choose your quest! The <b>Easy quest</b> meets the gods and goddesses, six favourite stories, the festivals, the sacred symbols and the holy places. The <b>Challenge quest</b> covers every page and every game. Tick off each page with the button at the bottom; games tick themselves off when you win. Anything you finish counts towards both quests, and your progress is saved on this device.</p>
 <div class="qpick" role="group" aria-label="Choose your quest">
-  <button type="button" class="qp" data-mode="easy" aria-pressed="false"><span class="qp-ic" aria-hidden="true">🌼</span><span><b>Easy quest</b><small>ages 6–9 · <span class="qp-prog" data-for="easy"></span></small></span></button>
-  <button type="button" class="qp" data-mode="hard" aria-pressed="false"><span class="qp-ic" aria-hidden="true">🔥</span><span><b>Difficult quest</b><small>ages 10–15 · <span class="qp-prog" data-for="hard"></span></small></span></button>
+  <button type="button" class="qp" data-mode="easy" aria-pressed="false"><span class="qp-ic" aria-hidden="true">🌼</span><span><b>Easy quest</b><span class="vh"> · </span><small>Ages 6–9 · <span class="qp-prog" data-for="easy"></span></small></span></button>
+  <button type="button" class="qp" data-mode="hard" aria-pressed="false"><span class="qp-ic" aria-hidden="true">🔥</span><span><b>Challenge quest</b><span class="vh"> · </span><small>Ages 10–15 · <span class="qp-prog" data-for="hard"></span></small></span></button>
 </div>
 <div class="card quest-sum">
   <div class="qs-rank"><span class="qs-ic" aria-hidden="true">🪔</span><div><small>Your rank</small><b id="q-rank">Seeker</b><span id="q-rank-hi" class="dev"></span></div></div>
@@ -46,14 +46,14 @@ def build():
 </div>
 <div class="stages" id="quest-map"></div>
 <div id="certificate" class="certificate" hidden>
-  <div class="cert-controls"><label for="cert-input"><b>Your name for the certificate:</b></label> <input id="cert-input" type="text" maxlength="40" autocomplete="off" placeholder="Type your name"> <button class="btn" type="button" id="cert-print">Print my certificate</button></div>
+  <div class="cert-controls"><label for="cert-input"><b>Your name for the certificate:</b></label> <input id="cert-input" type="text" maxlength="40" autocomplete="off" placeholder="A first name or nickname"> <button class="btn" type="button" id="cert-print">Print my certificate</button><p class="small muted cert-note">Your name stays on this device only. <a href="{root}privacy/">How we look after your privacy</a>.</p></div>
   <div class="cert-card">
     <div class="c-art">{art.diya('cert')}</div>
     <p class="c-sub">Hinduism for Kids</p>
     <h3>Certificate of Completion</h3>
     <p>This is to certify that</p>
     <div class="c-name" id="cert-name">A brave young seeker</div>
-    <p id="cert-text">has completed the <b>Difficult quest</b> of Hinduism for Kids: reading every page, finishing every game and passing the Grand Quiz, and is now a</p>
+    <p id="cert-text">has completed the <b>Challenge quest</b> of Hinduism for Kids: reading every page, finishing every game and passing the Grand Quiz, and is now a</p>
     <p class="c-sub" style="font-size:1.2rem" id="cert-rank">Quest Master · ज्ञानी</p>
     <div class="c-foot"><span id="cert-date"></span><span class="c-seal">{art.om()}</span><span>ॐ शान्तिः</span></div>
   </div>
@@ -68,7 +68,7 @@ def build():
 <div class="card"><span class="tag">Everyday life</span><h3>Home, temple and festival</h3><p>Hinduism is lived at home as much as in the temple: a lamp lit each morning, prayers, festivals, food and family.</p></div>
 </div></section>
 {"".join(html)}
-{families("<p>This site follows common North Indian traditions, and it explains rather than preaches. Every family does things a little differently. Use it as a starting point for conversations at home, and ask your elders how your family does things.</p>", "A note for families")}
+{families("<p>This site follows common North Indian traditions, and it explains rather than preaches. Every family does things a little differently. Use it as a starting point for conversations at home, and ask your elders how your family does things. Coloured labels show where ideas come from, and <a href=\"{root}sources/\">our sources</a> link to the old texts themselves. Spotted something to fix? <a href=\"{root}about/#feedback\">Send us feedback</a>.</p>", "A note for families")}
 '''
     import art_hero
     hero = f'''<header class="hero home-hero"><div class="toran" aria-hidden="true"></div>{art_hero.sky()}{art_hero.bank()}

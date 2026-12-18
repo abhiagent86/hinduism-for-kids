@@ -1,4 +1,5 @@
 """Gods and Goddesses: family tree, 15 deity cards, ten avatars, who to pray to."""
+from traditions import srcline, legend_strip, GOD_SRC, TREE_SRC, AVATAR_SRC, SHIVA_AV_SRC, MAHADEVI_SRC, TRADITIONS_CALLOUT
 from lib import page, fig, deeper, tryit, families, section, esc, img_url, drawn
 import json
 
@@ -210,7 +211,7 @@ def tree():
 .adi-card h4{margin:2px 0 6px;color:var(--maroon)}.adi-card p{font-size:.95rem;margin:0}
 .adi-h{margin:18px 0 6px}.adi-src li{margin-bottom:6px}
 </style>'''
-    return css + f'<div class="tree">{"".join(html)}</div>'
+    return css + f'<div class="tree">{"".join(html)}</div>' + srcline(TREE_SRC, "In this family tree")
 
 def card(d):
     (id_, name, dev, img, also, stands, look, rides, fam, (fest, fest_link), pray, (m_dev, m_tr, m_mean), stories, deep) = d
@@ -225,7 +226,7 @@ def card(d):
 <dl class="facts"><dt>Look for</dt><dd>{look}</dd><dt>Rides</dt><dd>{rides}</dd><dt>Family</dt><dd>{fam}</dd>
 <dt>Festival</dt><dd>{(f'<a href="{fest_link}">{fest}</a>' if fest_link else fest)}</dd><dt>Pray when</dt><dd>{pray}</dd></dl>
 <div class="mantra"><span class="dev">{m_dev}</span><i>{m_tr}</i><span class="small">{m_mean}</span></div>
-{st}</div></div>{deeper(deep)}</article>'''
+{st}{srcline(GOD_SRC.get(id_, []))}</div></div>{deeper(deep)}</article>'''
 
 SHIVA_AVATARS = [
     ("Hanuman", "हनुमान", "The mighty devotee", 'Born to Anjana and Kesari to help Rama. The Shiva Purana counts him among Shiva’s avatars, and many call him the eleventh <i>Rudra</i>, a form of Shiva. <a href="#hanuman">Meet Hanuman</a>.'),
@@ -257,7 +258,7 @@ def shiva_avatars_html():
           'Vishnu dived down as a boar and Brahma flew up as a swan, but neither could find its end. Shiva is worshipped as that light at twelve places across India, '
           'from Kedarnath in the Himalayas to Rameswaram by the southern sea, and from Somnath in the west to Vaidyanath in the east. '
           '<a href="{root}holy-places/#jyotirlingas">See all twelve on the map</a>.</p></div>')
-    return intro + f'<div class="avatar-grid">{cards}</div>' + jl + deep
+    return intro + srcline(SHIVA_AV_SRC) + f'<div class="avatar-grid">{cards}</div>' + jl + deep
 
 def adi_shakti_html():
     from art_figs import adishakti_emblem
@@ -268,7 +269,7 @@ def adi_shakti_html():
             'Every goddess is one of her forms, and even Brahma, Vishnu and Shiva draw their power from her.</p></div>'
             '<div class="callout families"><b class="h">Shiva and Shakti</b><p>A famous saying plays with the Sanskrit letters. Take the little “i” sound out of <span class="dev">शिव</span> (<i>Shiva</i>) and you get <span class="dev">शव</span> (<i>shava</i>), a lifeless body. '
             'Without Shakti, even Shiva could not move! That is why Shiva and Parvati are sometimes shown as one figure, half man and half woman: Ardhanarishvara.</p></div>'
-            f'<div class="adi-grid">{forms}</div>'
+            + srcline(MAHADEVI_SRC) + f'<div class="adi-grid">{forms}</div>'
             + deeper('<h4>Where her stories come from</h4><ul class="adi-src">'
                      '<li><b>Devi Mahatmya</b> (also called the <i>Durga Saptashati</i> or <i>Chandi Path</i>): 700 verses in chapters 81 to 93 of the Markandeya Purana. It tells how the Goddess, made from the radiance of all the gods, defeats Mahishasura and other demons. Families recite it during Navratri.</li>'
                      '<li><b>Devi Bhagavata Purana</b>: twelve books that praise the Goddess as the mother of all and the source of the whole universe.</li>'
@@ -295,10 +296,12 @@ def build_page():
     ]
     rows = "".join(f'<tr><td>{s}</td><td><a href="{("#" + i) if i != "ganga" else root + "stories/ganga-to-earth/"}">{g}</a></td></tr>' for s, g, i in when)
     body = f'''<p class="intro">Hindus believe in one great reality, or supreme power, called <a href="{root}big-ideas/#brahman">Brahman</a>, worshipped in many forms. There are three principal gods, Brahma, Vishnu and Mahesh (Shiva), linked with creation, preservation and transformation. Many Hindus also believe in <a href="#mahadevi">Adi Shakti</a>, the supreme goddess power, and see her forms as the source of all energy. Here are some of the most popular gods and goddesses in Hinduism.</p>
+{TRADITIONS_CALLOUT}
+{legend_strip()}
 {toc}
 {section("family-tree", "The family tree", tree())}
 {section("meet", "Meet the gods and goddesses", cards)}
-{section("avatars", "Vishnu's ten avatars", f'<div class="avatar-intro">{drawn("vishnu", "Vishnu, who comes to Earth as the avatars")}<p>An <b>avatar</b> is a form God takes when coming down to Earth. The Bhagavad Gita says Vishnu comes “whenever goodness grows weak” (<a href="{root}gita/#v4-7-8">Gita 4.7–8</a>). These ten are called the <b>Dashavatara</b>. They come in different <a href="{root}big-ideas/#yugas">yugas</a>, the great ages of time.</p></div><div class="avatar-grid">{avatars}</div>' + deeper("<p>Some people notice that the order of the avatars looks a little like the story of life on Earth: first a fish in the water, then a turtle that lives in water and on land, then a land animal, a half-animal, a small human, and finally great human heroes. The old texts don't say this themselves, but it is a fun idea to discuss.</p><p>Lists of avatars differ: the Bhagavata Purana names over twenty. The list of ten is the best known.</p>"))}
+{section("avatars", "Vishnu's ten avatars", f'<div class="avatar-intro">{drawn("vishnu", "Vishnu, who comes to Earth as the avatars")}<p>An <b>avatar</b> is a form God takes when coming down to Earth. The Bhagavad Gita says Vishnu comes “whenever goodness grows weak” (<a href="{root}gita/#v4-7-8">Gita 4.7–8</a>). These ten are called the <b>Dashavatara</b>. They come in different <a href="{root}big-ideas/#yugas">yugas</a>, the great ages of time.</p></div>{srcline(AVATAR_SRC)}<div class="avatar-grid">{avatars}</div>' + deeper("<p>Some people notice that the order of the avatars looks a little like the story of life on Earth: first a fish in the water, then a turtle that lives in water and on land, then a land animal, a half-animal, a small human, and finally great human heroes. The old texts don't say this themselves, but it is a fun idea to discuss.</p><p>Lists of avatars differ: the Bhagavata Purana names over twenty. The list of ten is the best known.</p>"))}
 {section("shiva-avatars", "Shiva's avatars", shiva_avatars_html())}
 {section("mahadevi", "Mahadevi, the Great Goddess", adi_shakti_html())}
 {section("when", "Who do we pray to, and when?", f'<div class="scroll-x"><table class="plain"><thead><tr><th>When</th><th>Many families pray to</th></tr></thead><tbody>{rows}</tbody></table></div>' + families("<p>This is a general guide, not a rule. Many families have a <i>kul devta</i> or <i>kul devi</i>, a family deity honoured for generations, and some pray mostly to one form of God for everything. Ask your family who your kul devta is.</p>"))}

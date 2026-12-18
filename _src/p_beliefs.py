@@ -1,4 +1,5 @@
 """Core Beliefs: Big Ideas, Sacred Texts, Bhagavad Gita, Symbols."""
+from traditions import srcline, legend_strip, BELIEF_SRC, SYM_SRC, SCHOOLS_HTML
 from lib import page, fig, deeper, tryit, families, verse, section, esc, drawn
 import art
 from texts_extra import vedas_html, upanishads_html, puranas_html
@@ -128,9 +129,12 @@ def _yugas_html():
                      f'<dl><dt>How long</dt><dd>{length}</dd><dt>Life then</dt><dd>{life}</dd><dt>Best way to God</dt><dd>{way}</dd><dt>Avatars of Vishnu</dt><dd>{avatars}</dd></dl></article>')
     return bar + '<p class="yuga-cap">One full turn of the wheel: each age is shorter than the one before (4 : 3 : 2 : 1), and then it all begins again.</p><div class="yugas">' + "".join(cards) + '</div>'
 
+def _sec(id_, title, inner, *a):
+    return section(id_, title, (srcline(BELIEF_SRC[id_]) if id_ in BELIEF_SRC else "") + inner, *a)
+
 def big_ideas():
     ideas = []
-    ideas.append(section("brahman", 'Brahman: one great reality', f'''
+    ideas.append(_sec("brahman", 'Brahman: one great reality', f'''
 <div class="clearfix">
 <p>Hindus believe that behind everything in the universe there is one great reality. It is called <b>Brahman</b> <span class="dev">(ब्रह्म)</span>. Brahman is in the stars, the oceans, the animals, the trees and in every person. It has no beginning and no end.</p>
 <p>Brahman is too big for our eyes to see or our words to describe. So Hindus pray to Brahman in many forms, with many names: Vishnu, Shiva, Durga, Krishna, Ganesha and more. Think of the sun. There is one sun, but its rays reach every window in every house. The gods and goddesses are like those rays: many lights from one source.</p>
@@ -141,14 +145,14 @@ def big_ideas():
 {deeper('''<p>Hindu thinkers describe Brahman in two ways. <b>Nirguna Brahman</b> means Brahman “without qualities”: beyond shape, name and time. <b>Saguna Brahman</b> means Brahman “with qualities”: God with a form you can picture and love, such as Rama or Durga.</p>
 <p>Many Hindus choose one form of God as their own special focus. This is called an <b>ishta devata</b>, a “chosen deity”. A family may love Krishna most, or Shiva, or the Goddess, while still respecting all the others. Because of this, Hinduism has never needed one single way of praying that everybody must follow.</p>''')}'''))
 
-    ideas.append(section("atman", 'Atman: the spark inside you', f'''
+    ideas.append(_sec("atman", 'Atman: the spark inside you', f'''
 <p>Hindus believe that every living being has a soul, called the <b>Atman</b> <span class="dev">(आत्मन्)</span>. Your body grows and changes. Your thoughts and feelings change every day. But the Atman, the real “you” inside, does not change.</p>
 <p>The Atman is like a spark of Brahman. That is why many Hindus greet each other with folded hands and say <b>“Namaste”</b>. It means “I bow to you”, and many people explain it as “the divine in me bows to the divine in you”. Since every person and animal has this spark, every life deserves respect.</p>
 {tryit("<p>Stir a spoon of salt into a glass of water. Where has the salt gone? You cannot see it, but if you taste a drop from the top, the middle or the bottom, it is salty everywhere. A teacher in the Upanishads used this very experiment to show his son that Brahman is hidden in everything.</p>", "Try the salt-water experiment")}
 {deeper('''<p>The salt experiment comes from the <b>Chandogya Upanishad</b>. The teacher Uddalaka asks his son Shvetaketu to put salt in water overnight. In the morning the salt cannot be seen, yet the water tastes of it everywhere. Uddalaka then says the famous words <span class="dev">तत् त्वम् असि</span> (<i>tat tvam asi</i>), “You are that”. He means the hidden reality in everything is also the deepest part of you.</p>
-<p>Different Hindu schools explain the link between Atman and Brahman differently. <b>Advaita</b> (taught by Adi Shankaracharya) says they are one and the same. Other schools, such as those of Ramanuja and Madhvacharya, say the soul is close to God, like a ray to the sun or a child to a parent, but not exactly the same.</p>''')}'''))
+<p>Different Hindu schools explain the link between Atman and Brahman differently. <b>Advaita</b> (taught by Adi Shankaracharya) says they are one and the same. Other schools, such as those of Ramanuja and Madhvacharya, say the soul is close to God, like a ray to the sun or a child to a parent, but not exactly the same.</p>'''+SCHOOLS_HTML)}'''))
 
-    ideas.append(section("elements", 'The five elements: what everything is made of', f'''
+    ideas.append(_sec("elements", 'The five elements: what everything is made of', f'''
 <p>Hindu teachers say that everything we can see and touch, from mountains to our own bodies, is made from five building blocks. They are called the <b>Pancha Mahabhuta</b> <span class="dev">(पञ्च महाभूत)</span>, the “five great elements”.</p>
 <div class="el-grid">{ELEMENTS_HTML}</div>
 <p>Your body is made of all five: bones and muscles (earth), blood (water), body heat (fire), breath (air) and the spaces inside you (space). When a person dies, Hindus believe the body returns to the five elements, while the Atman travels on.</p>
@@ -157,7 +161,7 @@ def big_ideas():
 <p>The elements also appear in worship. In a simple five-step puja, many teachers link each offering to one element: sandalwood paste to earth, a flower to space, incense to air, the lamp to fire, and food or water to water. See <a href="{root}daily-puja/#steps">daily puja</a>. Each element also has a deity in the Vedas: Prithvi (earth), Varuna (water), Agni (fire) and Vayu (air).</p>
 <p>Ayurveda, traditional Indian medicine, groups the elements into three <i>doshas</i>, or body types, and yoga teachers often use the elements to describe balance in the body and mind.</p>''')}'''))
 
-    ideas.append(section("dharma", 'Dharma: doing what is right', f'''
+    ideas.append(_sec("dharma", 'Dharma: doing what is right', f'''
 <p><b>Dharma</b> <span class="dev">(धर्म)</span> is one of the most important words in Hinduism. It means doing the right thing: your duty, and living in a way that keeps the world in balance. Many Hindus call their religion <b>Sanatana Dharma</b>, “the eternal way”.</p>
 <p>Dharma is different for different people. A teacher's dharma is to teach well. A doctor's dharma is to heal. For a child, dharma can mean:</p>
 <ul class="ticks"><li>telling the truth, even when it is hard</li><li>being kind to people and animals</li><li>listening to parents and teachers, and working hard at school</li><li>helping at home without being asked</li><li>sharing with others</li></ul>
@@ -165,19 +169,19 @@ def big_ideas():
 {deeper('''<p>Hindu texts talk about <b>sva-dharma</b>, your own duty, which depends on your age, your role and your situation. In the Bhagavad Gita, Krishna tells Arjuna it is better to do your own duty imperfectly than someone else's duty perfectly. There is also <b>sadharana dharma</b>, the duties everyone shares, such as truthfulness, non-violence and self-control.</p>
 <p>Deciding what dharma asks of you is not always easy. The Mahabharata is full of hard choices where two duties pull in different directions, which is one reason it is still discussed today.</p>''')}'''))
 
-    ideas.append(section("karma", 'Karma: what you do comes back', f'''
+    ideas.append(_sec("karma", 'Karma: what you do comes back', f'''
 <p><b>Karma</b> <span class="dev">(कर्म)</span> means “action”. Hindus believe every action has a result, a bit like a seed. Plant a mango seed and a mango tree grows, not a thorn bush. Kind actions bring good results; unkind actions bring unhappy ones, sometimes straight away and sometimes much later.</p>
 <p>Karma is not a punishment from God, and it is not fixed luck. It is more like a law of nature. The best part is that you can always choose your next action. Every day is a chance to plant good seeds.</p>
 {tryit("<p>Keep a “good seeds” list for one week. Each evening, write down one kind thing you did and one thing you could do better tomorrow.</p>")}
 {deeper('''<p>The Bhagavad Gita teaches <b>nishkama karma</b>: doing your duty well without being anxious about the reward. You try your hardest in an exam, then let go of worrying about the mark. Krishna says this frees the mind from fear and greed (see <a href="{root}gita/#v2-47">Gita 2.47</a>).</p>
 <p>Hindu thinkers also say that karma explains why life seems unfair at times, but they warn against using it to blame people who are suffering. The right response to someone in trouble is always compassion and help.</p>''')}'''))
 
-    ideas.append(section("samsara", 'Samsara: the wheel of life', f'''
+    ideas.append(_sec("samsara", 'Samsara: the wheel of life', f'''
 <p>Hindus believe that when the body dies, the Atman does not die. It moves on to a new body and a new life. This journey from life to life is called <b>samsara</b> <span class="dev">(संसार)</span>, the wheel of birth and rebirth. The Bhagavad Gita says it is like a person taking off old clothes and putting on new ones.</p>
 <p>The karma we create helps to shape the next life. That is one more reason to live kindly.</p>
 {verse("Bhagavad Gita 2.22", "वासांसि जीर्णानि यथा विहाय\nनवानि गृह्णाति नरोऽपराणि।", "vāsāṁsi jīrṇāni yathā vihāya\nnavāni gṛhṇāti naro'parāṇi", "<b>Meaning:</b> Just as a person throws away worn-out clothes and puts on new ones, the soul leaves a worn-out body and takes a new one.")}'''))
 
-    ideas.append(section("yugas", 'The four yugas: the great ages of time', f'''
+    ideas.append(_sec("yugas", 'The four yugas: the great ages of time', f'''
 <p>Many people picture time as a straight line, from the past to the future. Hindus picture it as a great <b>wheel</b> that turns again and again. Each turn of the wheel has four ages called <b>yugas</b> <span class="dev">(युग)</span>. Each age is shorter than the one before, and in each one goodness grows a little weaker.</p>
 <p>The old stories picture <a href="#dharma">dharma</a>, goodness itself, as a <b>bull</b>. In the first age the bull stands firmly on four legs. In each age after that, it loses one leg. Today, in the fourth age, it is balancing on just one!</p>
 {_yugas_html()}
@@ -188,11 +192,11 @@ def big_ideas():
 <p>The Bhagavata Purana names the bull's four legs as <b>tapas</b> (self-discipline), <b>shaucha</b> (cleanliness), <b>daya</b> (compassion) and <b>satya</b> (truthfulness). In Kali Yuga only truthfulness is left, which is why telling the truth matters so much today. The same text says that in this age, singing God's name is enough to reach God.</p>
 <p>Other cultures had similar ideas. The ancient Greek poet Hesiod also described ages of gold, silver, bronze and iron, each worse than the one before.</p>''')}'''))
 
-    ideas.append(section("moksha", 'Moksha: freedom', f'''
+    ideas.append(_sec("moksha", 'Moksha: freedom', f'''
 <p>The final goal for Hindus is <b>moksha</b> <span class="dev">(मोक्ष)</span>: freedom from the wheel of rebirth. When the soul is free, it is at peace with God for ever, like a river that has finally reached the ocean.</p>
 <p>Hindus say there are several paths to moksha, and people can follow the one that suits them: <b>bhakti</b> (loving devotion to God), <b>karma</b> (doing good work without selfishness) and <b>jnana</b> (seeking true knowledge). Many people mix all three.</p>'''))
 
-    ideas.append(section("goals", 'Four goals of a good life', f'''
+    ideas.append(_sec("goals", 'Four goals of a good life', f'''
 <p>Hindu texts describe four goals of life, called the <b>purusharthas</b>. They show that Hinduism is not only about prayer. It is also about living a full, happy and useful life.</p>
 <div class="grid">
 <div class="card"><span class="tag">1</span><h3>Dharma <span class="dev">धर्म</span></h3><p>Being good and doing your duty. This goal guides all the others.</p></div>
@@ -203,20 +207,20 @@ def big_ideas():
 <p>Hindu texts also divide a whole life into four stages, the <a href="#ashramas">ashramas</a>, each with its own focus.</p>'''))
 
 
-    ideas.append(section("ashramas", 'The four stages of life: ashramas', f'''
+    ideas.append(_sec("ashramas", 'The four stages of life: ashramas', f'''
 <p>Hindu tradition divides a long life into four stages called <b>ashramas</b> <span class="dev">(आश्रम)</span>. Each stage has its own job, a bit like the seasons of a year. The old texts imagine a life of about 100 years, split into four parts of about 25 years each.</p>
 <div class="ash-path">{ASHRAMA_HTML}</div>
 {tryit("<p>Draw your family as a little chart of the four stages. Who is a student? Who is a householder? Are any grandparents in the third stage? Ask them what they enjoy most about it.</p>", "Map your family")}
 {deeper('''<p>The ages are only a traditional guide, and very few people follow the stages strictly today. But the idea is still useful: each part of life has its own duties and joys, and it is good to move gracefully from one to the next.</p>
 <p>The householder stage, <b>grihastha</b>, is often called the most important, because householders feed, support and look after everyone else: children, elders, guests, teachers and people in need. The stages also match the <a href="#goals">four goals of life</a>: learning dharma as a student, artha and kama as a householder, and turning more and more towards moksha in the last two stages. The <a href="{root}samskaras/">samskaras</a> mark the doors between the stages, such as the sacred thread at the start of student life and the wedding at the start of family life.</p>''')}'''))
 
-    ideas.append(section("many-forms", 'Why so many gods and goddesses?', f'''
+    ideas.append(_sec("many-forms", 'Why so many gods and goddesses?', f'''
 <p>People are sometimes surprised that Hindus pray to so many gods and goddesses. Most Hindus explain it like this: God is one, but God can be known in many ways.</p>
 <p>Think of your mother. To you she is “Mum”. To your grandparents she is a daughter. To her pupils she might be “Miss”. She is one person with many roles. In the same way, Vishnu shows God as the protector, Saraswati shows God as wisdom, and Ganesha shows God as the one who clears the way. You can meet them all on the <a href="{root}gods/">Gods and Goddesses</a> page.</p>
 {families("<p>Hindu families are wonderfully varied. Some pray mostly to Krishna or Rama, some to Shiva, and some to the Goddess. Many keep pictures of several deities in their home mandir. Ask your family which forms of God are special to them, and why.</p>")}'''))
 
     toc = '<ul class="toc">' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in [("brahman","Brahman"),("atman","Atman"),("elements","Five elements"),("dharma","Dharma"),("karma","Karma"),("samsara","Samsara"),("yugas","Four yugas"),("moksha","Moksha"),("goals","Four goals"),("ashramas","Four stages of life"),("many-forms","Many forms")]) + '</ul>'
-    body = toc + "".join(ideas)
+    body = toc + legend_strip() + "".join(ideas)
     return page("big-ideas/", "Big Ideas", M, body,
                 lede="Eleven ideas at the heart of Hinduism, explained simply. Open the blue boxes when you're ready to go deeper.",
                 desc="Brahman, Atman, dharma, karma, samsara and moksha explained for children aged 6 to 15.")
@@ -386,7 +390,7 @@ def symbols():
     for id_, name, dev, draw, what, where, deep in SYMBOLS:
         svg = draw().replace("<svg ", '<svg class="sym" ', 1)
         cards.append(f'''<div class="card sym-card" id="{id_}"><div class="sym-art">{svg}</div>
-<h3>{name} <span class="dev">{dev}</span></h3><p>{what}</p><p class="small"><b>Where you'll see it:</b> {where}</p>{deeper(f"<p>{deep}</p>")}</div>''')
+<h3>{name} <span class="dev">{dev}</span></h3><p>{what}</p><p class="small"><b>Where you'll see it:</b> {where}</p>{srcline(SYM_SRC.get(id_, []))}{deeper(f"<p>{deep}</p>")}</div>''')
     body = f'''<style>.sym-art{{display:grid;place-items:center;height:130px;background:var(--paper-2);border-radius:14px;margin-bottom:12px}}.sym-art svg{{max-height:110px;width:auto}}</style>
 <p class="intro">Symbols are pictures that hold big ideas. You'll see these ten everywhere: in temples, at home, at weddings and at festivals.</p>
 <div class="grid">{"".join(cards)}</div>

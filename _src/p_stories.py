@@ -1,4 +1,5 @@
 """Stories: a library page and fifteen story pages."""
+from traditions import srcbox, STORY_SRC
 from lib import page, fig, deeper, tryit, families, teaches, section, esc, cast
 import art
 
@@ -124,7 +125,7 @@ add(slug="prahlad-holika", title="Prahlad and Holika", dev="प्रह्ल�
     links=[("Holi", "{root}festivals/#holi"), ("Vishnu's avatars", "{root}gods/#avatars")],
     deep=P("This story appears in the <b>Bhagavata Purana</b> and the Vishnu Purana. Narasimha is Vishnu's fourth avatar. The clever way each condition of the blessing is met shows a big idea: no amount of power can protect someone who uses it to hurt others.",
            "Prahlad is honoured as one of the greatest <b>bhaktas</b> (devotees). Notice that he never fights back with anger. His only weapon is his calm faith."),
-    source="Bhagavata Purana, book 7; Vishnu Purana")
+    source="Bhagavata Purana, book 7; Vishnu Purana; Holika: later popular tradition")
 
 add(slug="durga-mahishasura", title="Durga and the buffalo demon", dev="महिषासुरमर्दिनी", short="Nine nights of battle and the victory celebrated at Navratri.", age="6+",
     img="durgabattle", cap="Durga rides into battle against the demons.",
@@ -178,7 +179,7 @@ add(slug="ganesha-race", title="The race around the world", dev="गणेश-�
     links=[("Meet Ganesha", "{root}gods/#ganesha"), ("Values: respect", "{root}values/#respect")],
     deep=P("This is one of the most popular children's stories about Ganesha, and it is told in many forms. Some versions make the prize a mango, others a fruit of knowledge, and some say the winner would be honoured first in every puja.",
            "Kartikeya, also called Skanda or Murugan, is especially loved in Tamil Nadu. His temple at Palani, on a hill, is linked to this very story."),
-    source="Traditional, told in several Puranic versions")
+    source="Popular tradition, especially in Tamil Nadu; a related version in the Shiva Purana")
 
 add(slug="ganga-to-earth", title="How Ganga came to Earth", dev="गंगावतरण", short="A king's long prayer, a river from heaven and Shiva's tangled hair.", age="6+",
     img="gangadescent", cap="Ganga falls from heaven into Shiva's hair.",
@@ -260,7 +261,7 @@ add(slug="shravan-kumar", title="Shravan Kumar", dev="श्रवण कुम�
     links=[("The Ramayana", "{root}stories/ramayana/"), ("Values: respect for elders", "{root}values/#respect")],
     deep=P("The story is told in the <b>Valmiki Ramayana</b> (Ayodhya Kanda). Dasharatha remembers it on the night he dies, after Rama has gone to the forest. It shows how actions, even accidental ones, have results, the idea of <a href=\"{root}big-ideas/#karma\">karma</a>.",
            "In India, someone who looks after their parents with great devotion is still called “a real Shravan Kumar”."),
-    source="Valmiki Ramayana, Ayodhya Kanda")
+    source="Valmiki Ramayana, Ayodhya Kanda; the name Shravan Kumar: later retellings")
 
 STORY_CAST = {'kali-raktabija': ['kali', 'durga', 'shiva'], 'sati-shakti-peethas': ['sati', 'shiva'], 'hanuman-sun': ['hanuman'], 'shravan-kumar': ['shravan'], 'krishna-vrindavan': ['krishna', 'radha'], 'mahabharata': ['arjuna'], 'prahlad-holika': ['vishnu'], 'durga-mahishasura': ['durga', 'kali'], 'ganesha-birth': ['parvati', 'ganesha', 'shiva'], 'ganesha-race': ['ganesha', 'kartikeya', 'shiva'], 'ganga-to-earth': ['ganga', 'shiva'], 'churning-ocean': ['manthan'], 'parvati-shiva': ['parvati', 'shiva'], 'dhruva': ['vishnu'], 'ramayana': ['rama', 'sita', 'hanuman']}
 
@@ -286,9 +287,10 @@ def story_page(i, s):
     if next_s: nav += f'<a href="{root}stories/{next_s["slug"]}/">{next_s["title"]} →</a>'
     nav += '</nav>'
     body = f'''<style>.story-nav{{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:28px;padding-top:16px;border-top:2px dashed var(--sand)}}.story-nav a{{font:800 1rem var(--font-display)}}.storytext{{font-size:1.08rem}}.chapter{{margin-bottom:30px}}</style>
-<p class="muted small">Source: {s["source"]} · Best for ages {s["age"]}</p>
+<p class="muted small">Best for ages {s["age"]} · <a href="#where-from">Where this story comes from</a></p>
 <div class="storytext clearfix">{top}{s["body"]}</div>
 {teaches(s["teaches"])}
+{srcbox(STORY_SRC[s["slug"]][0], note=STORY_SRC[s["slug"]][1]) if s["slug"] in STORY_SRC else ""}
 <p><b>Linked to:</b> {links}</p>
 {deeper(s["deep"])}
 {nav}'''

@@ -17,6 +17,9 @@ def _asset_version():
     return h.hexdigest()[:8]
 V = _asset_version()
 
+# Public address of the site, used for link previews. Change this when a custom domain is set up.
+SITE_URL = "https://abhiagent86.github.io/hinduism-for-kids/"
+
 # (menu label, either a path or a list of (label, path, hint))
 MENUS = [
     ("Gods and Goddesses", "gods/"),
@@ -127,12 +130,12 @@ def subnav(root, current_path, current_menu):
 FOOT = '''<footer class="site-foot"><div class="in">
 <p><b>Hinduism for Kids</b> · for children aged 6 to 15 and their families · written with a North Indian focus.</p>
 <p class="byline">Presented by <b>Abhinav Singhal</b></p>
-<p>Hindu families follow many traditions, and the same festival or prayer can look different from home to home. When in doubt, ask your parents, grandparents or your family pandit.</p>
+<p>Hindu families follow many traditions, and the same festival or prayer can look different from home to home. Coloured labels show what is <a href="{root}about/#labels">widely shared, from a particular text, regional or the view of one tradition</a>. When in doubt, ask your parents, grandparents or your family pandit.</p>
 <p>Paintings and photos come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; each one is credited under the picture. Drawings on this site are original.</p>
-<p><a href="{root}">Home</a> · <a href="{root}stories/">Stories</a> · <a href="{root}quiz/">Quizzes</a></p>
+<p class="foot-links"><a href="{root}">Home</a> · <a href="{root}stories/">Stories</a> · <a href="{root}quiz/">Quizzes</a> · <a href="{root}about/">About this site</a> · <a href="{root}sources/">Sources</a> · <a href="{root}privacy/">Privacy</a> · <a href="{root}about/#feedback">Send feedback</a></p>
 </div></footer>'''
 
-GAME_PAGES = {"", "stories/", "quiz/", "pandit-ji/", "who-am-i/"}
+GAME_PAGES = {"", "stories/", "quiz/", "pandit-ji/", "who-am-i/", "about/", "sources/", "privacy/"}
 
 def read_block(path):
     if path in GAME_PAGES:
@@ -157,6 +160,9 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
     emb = emb.replace("<svg ", '<svg class="emblem" ', 1)
     scr = "".join(f'<script src="{root}assets/{s}?v={V}" defer></script>' for s in scripts)
     full_title = "Hinduism for Kids" if not path else f"{title} · Hinduism for Kids"
+    og_title = "Hinduism for Kids: gods, stories, festivals and holy places for ages 6 to 15" if not path else full_title
+    import re as _re
+    og_desc = _re.sub(r"<[^>]+>", "", desc or lede or "") or "A friendly guide to Hinduism for children aged 6 to 15 and their families."
     doc = f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -165,8 +171,19 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc or lede)}">
 <meta name="author" content="Abhinav Singhal">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{root}assets/fonts.css?v={V}">
+<link rel="canonical" href="{SITE_URL}{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hinduism for Kids">
+<meta property="og:title" content="{esc(og_title)}">
+<meta property="og:description" content="{esc(og_desc)}">
+<meta property="og:url" content="{SITE_URL}{path}">
+<meta property="og:image" content="{SITE_URL}assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hinduism for Kids: a dusk sky over temples and a river of floating diyas, with a glowing Om">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{root}assets/style.css?v={V}">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <script>window.HFKimg=function(i){{if(!i.dataset.r){{i.dataset.r=1;setTimeout(function(){{i.src=i.dataset.alt||i.src+(i.src.indexOf("?")>-1?"&":"?")+"r=1";}},1200+Math.random()*1800);}}else{{var f=i.closest("figure");if(f)f.hidden=true;else i.remove();}}}};</script>
@@ -239,7 +256,7 @@ def cast(ids, note=""):
     return f'<div class="cast cast-{len(ids)}">{figs}</div>'
 
 def deeper(inner, label="Go deeper"):
-    return (f'<details class="deeper"><summary>{label} <span class="age">ages 10–15</span></summary>'
+    return (f'<details class="deeper"><summary>{label} <span class="age">Ages 10–15</span></summary>'
             f'<div class="body">{inner}</div></details>')
 
 def tryit(inner, head="Try this at home"):

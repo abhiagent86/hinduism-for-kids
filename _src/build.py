@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import art, lib
 import importlib
 
-MODULES = ["p_home", "p_beliefs", "p_gods", "p_stories", "p_life", "p_sites", "p_play"]
+MODULES = ["p_home", "p_beliefs", "p_gods", "p_stories", "p_life", "p_sites", "p_play", "p_about"]
 
 def write_assets():
     a = os.path.join(lib.ROOT_OUT, "assets")
