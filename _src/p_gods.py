@@ -154,9 +154,15 @@ def tree():
         ("The preserver", couple(("vishnu","Vishnu"),("lakshmi","Lakshmi")),
          [("avatars of Vishnu", [node("rama","Rama","7th avatar") + node("sita","Sita","his wife"), node("krishna","Krishna","8th avatar") + node("radha","Radha","his beloved")])],
          'Vishnu comes to Earth as avatars; Lakshmi comes with him. <a href="#avatars">Meet all ten</a>.'),
-        ("The transformer", couple(("shiva","Shiva"),("parvati","Parvati")),
-         [("their sons", [node("ganesha","Ganesha","") + node("kartikeya","Kartikeya","")]),
-          ("an avatar of Shiva", [node("hanuman","Hanuman","the 11th Rudra")])],
+        # Hanuman sits beside Shiva, joined to him alone by a dashed "avatar" line, so he is not read as
+        # a child of the sons; the sons hang from Shiva and Parvati together.
+        ("The transformer",
+         '<div class="fork"><div class="fork-side">' + node("hanuman", "Hanuman", "Shiva&#8217;s avatar") + '</div>'
+         '<span class="av-link" aria-hidden="true"></span>'
+         '<div class="fork-main">' + couple(("shiva","Shiva"),("parvati","Parvati"))
+         + '<div class="link">their sons</div><div class="row">' + node("ganesha","Ganesha","") + node("kartikeya","Kartikeya","") + '</div></div></div>'
+         '<p class="vh">Hanuman is an avatar of Shiva, the eleventh Rudra. Ganesha and Kartikeya are the sons of Shiva and Parvati.</p>',
+         [],
          'Shiva and Parvati live on Mount Kailash. Shiva takes many forms: <a href="#shiva-avatars">meet his avatars</a>.'),
         ("The Great Goddess", '<div class="couple">' + node("mahadevi", "Mahadevi", "also Adi Shakti", href="#mahadevi") + '</div>',
          [("her fierce forms", [node("durga","Durga","") + node("kali","Kali","")]),
@@ -187,6 +193,12 @@ def tree():
 .link::before{content:"";display:block;width:2px;height:14px;background:var(--gold);margin:0 auto 4px}
 .row{display:flex;justify-content:center;flex-wrap:wrap;gap:2px}
 .fnote{margin:12px 0 0;font-size:.85rem;color:var(--ink-soft)}
+.fork{display:flex;justify-content:center;align-items:flex-start;gap:0}
+.fork-side{padding-top:0}
+.av-link{flex:none;width:26px;margin-top:36px;border-top:3px dashed var(--gold)}
+.fork-main{flex:none;display:flex;flex-direction:column;align-items:center}
+.fork .couple{flex-wrap:nowrap}
+@media (max-width:440px){.fork .node{min-width:68px;padding:6px 4px 8px;margin:2px}.fork .node img{width:44px;height:44px}.fork .node b{font-size:.9rem}.fork .couple{gap:2px}.av-link{width:14px;margin-top:30px}}
 .deity{scroll-margin-top:80px}
 .deity .top{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px;align-items:start}
 @media (max-width:700px){.deity .top{grid-template-columns:1fr}}
