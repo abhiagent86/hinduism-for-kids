@@ -58,17 +58,62 @@ def temple(uid="t", label="A North Indian temple with a tall curved tower"):
 <rect x="2" y="104" width="116" height="8" rx="2" fill="#94602a"/>
 </svg>'''
 
-def conch(uid="c", label="A white conch shell"):
+def conch(uid="c", label="A shankh, the sacred conch shell"):
+    """A dakshinavarti shankh: spire at the top left, a gold band, the pink mouth on the right."""
     return f'''<svg viewBox="0 0 120 120" role="img" aria-label="{label}"><defs>
-{_defs(uid+"w", [(0,"#ffffff"),(1,"#f0dcc0")])}
-{_defs(uid+"k", [(0,"#ffc2b0"),(1,"#e8826a")])}</defs>
-<path d="M24 74 C20 46 44 22 74 22 C96 22 108 38 104 54 C100 68 88 74 76 76 L50 100 C44 106 34 104 32 96Z" fill="url(#{uid}w)" stroke="#c9a77a" stroke-width="2"/>
-<path d="M76 76 C70 64 74 52 86 48 C96 46 100 56 94 62 C90 66 84 64 84 60" fill="none" stroke="#c9a77a" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M30 80 C40 60 58 46 82 40" fill="none" stroke="#e7cfa8" stroke-width="2"/>
-<path d="M34 90 C46 74 62 64 78 60" fill="none" stroke="#e7cfa8" stroke-width="2"/>
-<path d="M50 100 C56 92 62 86 70 82 L76 76 C66 82 56 88 46 96Z" fill="url(#{uid}k)"/>
-<path d="M104 54 C112 50 116 56 112 62" fill="none" stroke="#c9a77a" stroke-width="2"/>
+{_defs(uid+"w", [(0,"#fffdf6"),(.6,"#f6ead2"),(1,"#dcc39a")], x2="1", y2="1")}
+{_defs(uid+"k", [(0,"#ffd9c9"),(1,"#e98b6f")])}
+{_defs(uid+"g", [(0,"#ffe9a3"),(.5,"#f2c14e"),(1,"#b9861f")])}</defs>
+<g transform="rotate(-34 60 60) translate(60 61) scale(.9) translate(-60 -61)">
+<path d="M60 4 C62.5 8 64.5 12 66 16 C69.5 16.5 71.5 19 71 22 C75 23 77.5 26 77 30 C80 31 81 33 79 36 L41 36 C39 33 40 31 43 30 C42.5 26 45 23 49 22 C48.5 19 50.5 16.5 54 16 C55.5 12 57.5 8 60 4Z" fill="url(#{uid}w)" stroke="#b8975f" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M54 16 Q60 19 66 16 M49 22 Q60 26.5 71 22 M43 30 Q60 35 77 30" fill="none" stroke="#b8975f" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M41 36 C26 44 21 62 26 78 C30 92 42 104 55 117 C66 104 80 90 86 73 C92 56 90 42 79 36Z" fill="url(#{uid}w)" stroke="#b8975f" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M78 40 C87 50 89 64 83 78 C77 90 68 101 58 110 C62 96 67 83 69 70 C71 58 71 48 78 40Z" fill="url(#{uid}k)"/>
+<path d="M72 54 Q78 58 81 64 M70 68 Q76 72 78 78 M66 82 Q71 86 73 91" fill="none" stroke="#c96a52" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+<path d="M31 53 Q46 59 62 54 M28 68 Q44 75 63 69 M32 84 Q45 91 60 86 M41 99 Q49 104 57 101" fill="none" stroke="#cdb184" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M41 36 L79 36 L81 42 Q60 47.5 39 42Z" fill="url(#{uid}g)" stroke="#8a6a12" stroke-width="1.2"/>
+<g fill="#d9381e"><circle cx="49" cy="41" r="1.6"/><circle cx="60" cy="42.6" r="1.6"/><circle cx="71" cy="41" r="1.6"/></g>
+<path d="M45 60 V76" stroke="#d9381e" stroke-width="3.2" stroke-linecap="round"/><circle cx="45" cy="55" r="2.4" fill="#d9381e"/>
+</g></svg>'''
+
+
+def god_picture(uid="gp", god="ganesha", label="A framed picture of Ganesha with a marigold garland"):
+    """A home-mandir picture: the site's own drawing of a god in a gold frame, garlanded, on a shelf."""
+    beads = "".join(f'<circle cx="{x}" cy="{y}" r="3.3" fill="{"#ff9f1c" if i % 2 else "#ffc233"}"/>'
+                    for i, (x, y) in enumerate([(32, 14 + k * 7.2) for k in range(8)] + [(88, 14 + k * 7.2) for k in range(8)]
+                                               + [(32 + k * 7, 10) for k in range(1, 8)]))
+    return f'''<svg viewBox="0 0 120 100" role="img" aria-label="{label}"><defs>
+{_defs(uid+"g", [(0,"#ffe9a3"),(.5,"#f2c14e"),(1,"#b9861f")], x2="1", y2="1")}</defs>
+<rect x="14" y="80" width="92" height="8" rx="2" fill="#8a4a1c"/><rect x="14" y="80" width="92" height="2.5" rx="1" fill="#b8692c"/>
+<rect x="32" y="10" width="56" height="70" rx="3" fill="url(#{uid}g)" stroke="#8a6a12" stroke-width="1.6"/>
+<rect x="37" y="15" width="46" height="60" fill="#7a1f2b"/>
+<image href="{{root}}assets/gods/{god}.svg" x="37" y="15" width="46" height="60" preserveAspectRatio="xMidYMid meet"/>
+<rect x="37" y="15" width="46" height="60" fill="none" stroke="#8a6a12" stroke-width="1"/>
+{beads}
+<path d="M29 70 l3 9 l3 -9 M85 70 l3 9 l3 -9" fill="#ff7b00"/>
 </svg>'''
+
+
+def puja_thali(uid="pt", label="A brass puja thali with a diya, kumkum, rice, flowers and incense"):
+    """A round brass plate set for puja, built from the Pandit-ji game's item drawings."""
+    import ritual_art as R
+    def put(key, x, y, size):
+        return f'<svg x="{x-size/2:.0f}" y="{y-size/2:.0f}" width="{size}" height="{size}" viewBox="0 0 60 60" overflow="visible">{R.ICONS[key]}</svg>'
+    return f'''<svg viewBox="0 0 140 100" role="img" aria-label="{label}"><defs>
+<radialGradient id="{uid}p" cx=".5" cy=".38" r=".65"><stop offset="0" stop-color="#fbe39a"/><stop offset=".7" stop-color="#e2b444"/><stop offset="1" stop-color="#b98a1e"/></radialGradient></defs>
+<ellipse cx="70" cy="74" rx="64" ry="22" fill="#8a6a12"/>
+<ellipse cx="70" cy="70" rx="64" ry="22" fill="url(#{uid}p)" stroke="#8a6a12" stroke-width="1.8"/>
+<ellipse cx="70" cy="70" rx="52" ry="16" fill="none" stroke="#a7821e" stroke-width="1.3" stroke-dasharray="2.5 4"/>
+<path d="M44 60 L52 24" stroke="#5a3a1a" stroke-width="2" stroke-linecap="round"/>
+<circle cx="52" cy="24" r="1.8" fill="#ff5a1f"/>
+<path d="M52 21 C48 15 56 12 52 6 M53 21 C58 16 53 11 57 6" fill="none" stroke="#b9b2c6" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>
+{put("roli", 32, 63, 36)}
+{put("akshat", 108, 63, 36)}
+{put("diya", 71, 55, 48)}
+<path d="M91 40 C96.5 48 96.5 53.5 92 57 C87.5 53.5 87.5 48 91 40Z" fill="#ff9d1c"/><path d="M91.5 47 C93.7 50.5 93.7 53.5 91.5 55.2 C89.3 53.5 89.3 50.5 91.5 47Z" fill="#fff1a6"/>
+{put("flowers", 70, 81, 34)}
+</svg>'''
+
 
 def scroll(uid="s", label="A bundle of palm-leaf manuscripts"):
     leaves = "".join(f'<rect x="12" y="{34+i*7}" width="116" height="6" rx="3" fill="{c}"/>' for i, c in enumerate(["#f7e3b5","#f1d79f","#f7e3b5","#efd295"]))
