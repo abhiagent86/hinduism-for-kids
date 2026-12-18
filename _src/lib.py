@@ -159,8 +159,8 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
     emb = (emblem or EMBLEMS.get(menu, EMBLEMS["Home"]))()
     emb = emb.replace("<svg ", '<svg class="emblem" ', 1)
     scr = "".join(f'<script src="{root}assets/{s}?v={V}" defer></script>' for s in scripts)
-    full_title = "Hinduism for Kids" if not path else f"{title} · Hinduism for Kids"
-    og_title = "Hinduism for Kids: gods, stories, festivals and holy places for ages 6 to 15" if not path else full_title
+    full_title = "HinduQuest · Hinduism for Kids" if not path else f"{title} · Hinduism for Kids"
+    og_title = "HinduQuest: Hinduism for kids aged 6 to 15. Gods, stories, festivals and holy places" if not path else full_title
     import re as _re
     og_desc = _re.sub(r"<[^>]+>", "", desc or lede or "") or "A friendly guide to Hinduism for children aged 6 to 15 and their families."
     doc = f'''<!DOCTYPE html>

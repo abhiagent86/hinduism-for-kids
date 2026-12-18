@@ -73,8 +73,8 @@ def build():
     import art_hero
     hero = f'''<header class="hero home-hero"><div class="toran" aria-hidden="true"></div>{art_hero.sky()}{art_hero.bank()}
 <div class="hero-in"><div class="hh-text">
-<p class="kicker">For children aged 6 to 15</p>
-<h1>Hinduism <span>for Kids</span></h1>
+<p class="kicker">Hinduism for kids aged 6 to 15</p>
+<h1>Hindu<span>Quest</span></h1>
 <p class="hh-mantra" lang="sa">तमसो मा ज्योतिर्गमय</p>
 <p class="hh-mean"><i>Tamaso mā jyotir gamaya</i> · “Lead me from darkness to light”</p>
 <p class="lede">Step into a world of gods and goddesses, great stories, festivals of light and sacred rivers, and discover how Hindu families live and celebrate.</p>
