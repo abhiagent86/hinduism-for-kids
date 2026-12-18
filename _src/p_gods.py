@@ -14,7 +14,7 @@ DEITIES = [
   ("Pushkar Fair on Kartik Purnima","{root}holy-places/#pushkar"),"He is honoured in many rituals but rarely prayed to on his own.",
   ("ॐ ब्रह्मणे नमः","Om Brahmane Namah","Om, I bow to Brahma."),
   [],
-  "<p>Brahma, Vishnu and Shiva together are called the <b>Trimurti</b>: creator, preserver and transformer. Strangely, Brahma has very few temples. Different Puranas tell different stories to explain why. The best-known Brahma temple is at <a href=\"{root}holy-places/#pushkar\">Pushkar</a> in Rajasthan.</p>"),
+  "<p>Brahma, Vishnu and Shiva together are called the <b>Trimurti</b>: creator, preserver and transformer. Strangely, Brahma has very few temples. Different Puranas tell different stories to explain why; one is the story of <a href=\"{root}holy-places/#jyotirlingas\">Shiva's pillar of light</a>. The best-known Brahma temple is at <a href=\"{root}holy-places/#pushkar\">Pushkar</a> in Rajasthan.</p>"),
  ("saraswati","Saraswati","सरस्वती","saraswati","Sharada, Vagdevi (goddess of speech)",
   "Knowledge, learning, music, art and speech.",
   "A white sari, a white lotus, a veena (a stringed instrument), a book and prayer beads.",
@@ -251,7 +251,13 @@ def shiva_avatars_html():
              'and different traditions tell their stories in different ways. Here are eight of the best known.</p></div>')
     deep = deeper("<p>Shiva also has <b>five faces</b>: Sadyojata, Vamadeva, Aghora, Tatpurusha and Ishana. The Shiva Purana describes them before his other avatars.</p>"
                   "<p>He is shown in many other famous forms too: <b>Nataraja</b>, the lord of dance, who dances the universe into being and out again; <b>Dakshinamurti</b>, the silent teacher; and <b>Ardhanarishvara</b>, half Shiva and half Parvati, which shows that Shiva and Shakti can never be separated.</p>")
-    return intro + f'<div class="avatar-grid">{cards}</div>' + deep
+    jl = ('<div class="callout families"><b class="h">Shiva’s twelve jyotirlingas</b>'
+          '<p>Just as the Goddess has her <a href="{root}stories/sati-shakti-peethas/">Shakti Peethas</a>, Shiva has his <b>jyotirlingas</b>, “lingams of light”. '
+          'The Shiva Purana says that when Brahma and Vishnu argued about who was greater, Shiva appeared between them as an endless pillar of light. '
+          'Vishnu dived down as a boar and Brahma flew up as a swan, but neither could find its end. Shiva is worshipped as that light at twelve places across India, '
+          'from Kedarnath in the Himalayas to Rameswaram by the southern sea, and from Somnath in the west to Vaidyanath in the east. '
+          '<a href="{root}holy-places/#jyotirlingas">See all twelve on the map</a>.</p></div>')
+    return intro + f'<div class="avatar-grid">{cards}</div>' + jl + deep
 
 def adi_shakti_html():
     from art_figs import adishakti_emblem

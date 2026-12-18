@@ -29,7 +29,7 @@ MENUS = [
     ]),
     ("Sacred Sites", [
         ("Inside a Mandir", "mandir/", "What to do in a temple"),
-        ("Holy Places", "holy-places/", "Pilgrimage map of North India"),
+        ("Holy Places", "holy-places/", "Char Dham, jyotirlingas and a map of India"),
     ]),
     ("Core Beliefs", [
         ("Big Ideas", "big-ideas/", "What Hindus believe, in simple words"),

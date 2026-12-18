@@ -21,9 +21,6 @@ def daily_puja():
     ]
     steps_html = "".join(f'<li><div class="n">{i}</div><div><h4>{t}</h4><p>{d}</p>{f"<span class=\'el-tag\'>{e}</span>" if e else ""}</div></li>' for i, (t, d, e) in enumerate(steps, 1))
     mantras = [
-        ("When you wake up", "कराग्रे वसते लक्ष्मीः करमध्ये सरस्वती।\nकरमूले तु गोविन्दः प्रभाते करदर्शनम्॥",
-         "karāgre vasate lakṣmīḥ karamadhye sarasvatī\nkaramūle tu govindaḥ prabhāte karadarśanam",
-         "Lakshmi lives at the tips of my fingers, Saraswati in the middle of my palm, and Govinda (Krishna) at the base. So in the morning I look at my hands. <i>It reminds you to use your hands for good work all day.</i>"),
         ("Gayatri Mantra · Rig Veda 3.62.10", "ॐ भूर्भुवः स्वः\nतत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि।\nधियो यो नः प्रचोदयात्॥",
          "om bhūr bhuvaḥ svaḥ\ntat savitur vareṇyaṁ bhargo devasya dhīmahi\ndhiyo yo naḥ pracodayāt",
          "We think about the glorious light of the divine sun, which shines on the earth, the sky and the heavens. May it light up our minds. <i>One of the oldest and most loved prayers in the world.</i>"),
@@ -33,15 +30,12 @@ def daily_puja():
         ("To Saraswati, before studying", "सरस्वति महाभागे विद्ये कमललोचने।\nविद्यारूपे विशालाक्षि विद्यां देहि नमोऽस्तु ते॥",
          "sarasvati mahābhāge vidye kamalalocane\nvidyārūpe viśālākṣi vidyāṁ dehi namo'stu te",
          "O blessed Saraswati, goddess of learning with eyes like lotus petals, you are knowledge itself. Wise, wide-eyed goddess, please give me knowledge. I bow to you."),
-        ("To Saraswati, at the start of a lesson", "सरस्वति नमस्तुभ्यं वरदे कामरूपिणि।\nविद्यारम्भं करिष्यामि सिद्धिर्भवतु मे सदा॥",
-         "sarasvati namastubhyaṁ varade kāmarūpiṇi\nvidyārambhaṁ kariṣyāmi siddhir bhavatu me sadā",
-         "O Saraswati, giver of blessings who makes good wishes come true, I bow to you. I am starting to learn; please help me always succeed. <i>Many children say both Saraswati prayers together.</i>"),
-        ("Before eating · Bhagavad Gita 4.24", "ब्रह्मार्पणं ब्रह्म हविर्ब्रह्माग्नौ ब्रह्मणा हुतम्।\nब्रह्मैव तेन गन्तव्यं ब्रह्मकर्मसमाधिना॥",
-         "brahmārpaṇaṁ brahma havir brahmāgnau brahmaṇā hutam\nbrahmaiva tena gantavyaṁ brahma-karma-samādhinā",
-         "The offering is God, the food is God, and it is offered by God into the fire of God. Whoever sees God in everything they do will reach God. <i>The “fire” here is the fire of digestion inside you.</i>"),
-        ("Before a lesson, with your teacher", "ॐ सह नाववतु। सह नौ भुनक्तु। सह वीर्यं करवावहै।\nतेजस्वि नावधीतमस्तु मा विद्विषावहै।\nॐ शान्तिः शान्तिः शान्तिः॥",
-         "om saha nāv avatu, saha nau bhunaktu, saha vīryaṁ karavāvahai\ntejasvi nāv adhītam astu mā vidviṣāvahai\nom śāntiḥ śāntiḥ śāntiḥ",
-         "May God protect us both, teacher and student. May we enjoy learning together and work hard together. May our studies shine, and may we never quarrel. Om, peace, peace, peace."),
+        ("To your teacher (guru)", "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः।\nगुरुः साक्षात् परब्रह्म तस्मै श्री गुरवे नमः॥",
+         "gurur brahmā gurur viṣṇuḥ gurur devo maheśvaraḥ\nguruḥ sākṣāt para-brahma tasmai śrī-gurave namaḥ",
+         "My teacher is like Brahma, who creates; like Vishnu, who protects; and like Shiva, the great Lord. My teacher is truly the highest God. I bow to my respected teacher. <i>Children often say it on Guru Purnima and on Teachers' Day, and at the start of music and dance lessons.</i>"),
+        ("To Shiva, at the end of the aarti", "कर्पूरगौरं करुणावतारं संसारसारं भुजगेन्द्रहारम्।\nसदा वसन्तं हृदयारविन्दे भवं भवानीसहितं नमामि॥",
+         "karpūra-gauraṁ karuṇāvatāraṁ saṁsāra-sāraṁ bhujagendra-hāram\nsadā vasantaṁ hṛdayāravinde bhavaṁ bhavānī-sahitaṁ namāmi",
+         "Shiva is as white as camphor and is kindness itself. He is the heart of the whole world, and he wears the king of snakes as a garland. He lives always in the lotus of our hearts. I bow to Shiva, together with Parvati. <i>Many families sing it right after the aarti.</i>"),
         ("For light and peace · Brihadaranyaka Upanishad", "असतो मा सद्गमय। तमसो मा ज्योतिर्गमय।\nमृत्योर्मा अमृतं गमय।\nॐ शान्तिः शान्तिः शान्तिः॥",
          "asato mā sad gamaya, tamaso mā jyotir gamaya\nmṛtyor mā amṛtaṁ gamaya\nom śāntiḥ śāntiḥ śāntiḥ",
          "Lead me from what is untrue to what is true. Lead me from darkness to light. Lead me from death to what lives for ever. Om, peace, peace, peace."),
@@ -105,7 +99,7 @@ def daily_puja():
     (art.conch("mk5"), "A conch", "blown at aarti in many homes"),
     (art.tilak(), "Puja thali", "with kumkum, rice, flowers and incense")]) + '</div>' + families("<p>Some families do a long puja every morning; others simply light a lamp and fold their hands for a minute. Both are fine. What matters most is doing it with love and attention.</p>"))}
 {section("steps", "A simple daily puja in 7 steps", f'<ol class="steps">{steps_html}</ol>' + tryit('<p>Notice the blue tags: these offerings stand for the <a href="{root}big-ideas/#elements">five elements</a>. When you offer them, you are offering a little of the whole universe back to God.</p>', "The five elements in your puja") + safety("<p>Always light diyas and incense with an adult nearby. Keep hair, sleeves and paper away from flames, and never leave a lamp burning alone.</p>") + f'<p>Want to practise? Play <a href="{root}pandit-ji/">Be the Pandit-ji</a> and lead a puja yourself.</p>', "Puja means worship. A daily puja can take five minutes. Here is one simple way, used in many homes.")}
-{section("mantras", "Mantras for everyday life", mantra_html + deeper("<p>A <b>mantra</b> is a sacred word or verse that is repeated. The word is often explained as “a tool for the mind” (<i>man</i> = mind, <i>tra</i> = tool). Most mantras are in Sanskrit, and many begin with <b>Om</b>. Some people count mantras on a string of 108 beads called a <b>mala</b>.</p><p>The Gayatri Mantra is addressed to Savitri, the divine power of the sun. Traditionally it is chanted at dawn, noon and dusk.</p>"), "Short prayers for waking, eating, studying and starting something new. Say them slowly; the meaning matters more than speed.")}
+{section("mantras", "Mantras for everyday life", mantra_html + deeper("<p>A <b>mantra</b> is a sacred word or verse that is repeated. The word is often explained as “a tool for the mind” (<i>man</i> = mind, <i>tra</i> = tool). Most mantras are in Sanskrit, and many begin with <b>Om</b>. Some people count mantras on a string of 108 beads called a <b>mala</b>.</p><p>The Gayatri Mantra is addressed to Savitri, the divine power of the sun. Traditionally it is chanted at dawn, noon and dusk.</p>"), "Short prayers for starting something new, studying, thanking your teachers and praying to Shiva. Say them slowly; the meaning matters more than speed.")}
 {section("aarti", "Aarti: the song of light", P("<b>Aarti</b> is a short song sung while a lamp is waved in circles in front of God, usually clockwise. Someone rings a bell, others clap. At the end, the lamp is carried around and each person cups their hands over the flame, then touches their eyes and head to receive its blessing.", "The best-loved aarti in North India is <b>Om Jai Jagdish Hare</b>. Here is its chorus and first verse; open the box below to sing all eight verses.") + aarti)}
 {section("chalisa", "The Hanuman Chalisa", P("Millions of people recite the <b>Hanuman Chalisa</b>, especially on Tuesdays and Saturdays, or whenever they feel afraid. Here are its opening lines.") + chalisa + f'<p>Meet <a href="{root}gods/#hanuman">Hanuman</a> and read about his <a href="{root}stories/ramayana/#ch5">great leap</a>.</p>')}
 {section("vrat", "Fasting days (vrat)", P("A <b>vrat</b> is a day of fasting and prayer. People fast to show devotion, to practise self-control, and to keep their mind on God. A fast can mean eating no grains, eating only fruit and milk (<i>phalahar</i>), eating one simple meal, or, for some adults, not eating at all until evening.",

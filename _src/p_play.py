@@ -155,6 +155,8 @@ Q = {
    ("What is the small, dark room with the main murti called?", ["Garbhagriha", "Mandapa", "Shikhara", "Jagati"], "Garbhagriha means “womb house”."),
   ],
   "challenge": [
+   ("What does “jyotirlinga” mean?", ["A lingam of light", "A river of milk", "A golden chariot", "A temple bell"], "Shiva appeared to Brahma and Vishnu as an endless pillar of light."),
+   ("How many jyotirlingas of Shiva are there?", ["Twelve", "Four", "Fifty-one", "Eight"], "They stretch from Kedarnath to Rameswaram, and from Somnath to Vaidyanath."),
    ("What is the tall tower of a North Indian temple called?", ["Shikhara", "Gopuram", "Mandapa", "Amalaka"], "Gopurams are the gateway towers of South Indian temples."),
    ("Which place has one of the very few temples to Brahma?", ["Pushkar", "Ujjain", "Ayodhya", "Badrinath"], "Pushkar, beside its holy lake in Rajasthan."),
    ("Where did Krishna speak the Gita?", ["Kurukshetra", "Vrindavan", "Dwarka", "Hastinapura"], "On the battlefield of Kurukshetra."),
@@ -162,6 +164,7 @@ Q = {
    ("Which three rivers meet at the Triveni Sangam?", ["Ganga, Yamuna and Saraswati", "Ganga, Sarayu and Shipra", "Yamuna, Narmada and Kaveri", "Ganga, Brahmaputra and Indus"], "The Saraswati is said to flow there unseen."),
    ("Where does a natural ice lingam form in a mountain cave?", ["Amarnath", "Vaishno Devi", "Kedarnath", "Pushkar"], "Pilgrims visit in the summer month of Shravan."),
    ("Which of these is in the all-India Char Dham?", ["Puri", "Haridwar", "Ayodhya", "Vrindavan"], "Badrinath, Dwarka, Puri and Rameswaram."),
+   ("At Puri’s Rath Yatra, which god rides out on a giant chariot?", ["Jagannath", "Ganesha", "Hanuman", "Brahma"], "Jagannath, a form of Krishna, rides out with his brother and sister."),
    ("Which temple style has huge gateway towers called gopurams?", ["Dravida (South Indian)", "Nagara (North Indian)", "Vesara", "Shikhara"], "Nagara temples have curved shikhara towers instead."),
    ("Angkor Wat, first built as a temple to Vishnu, is in…", ["Cambodia", "Nepal", "Bali", "Sri Lanka"], "It is the largest religious monument in the world."),
    ("What is the famous dawn aarti at Ujjain's Mahakaleshwar temple called?", ["Bhasma Aarti", "Ganga Aarti", "Sandhya Aarti", "Shayan Aarti"], "Bhasma means sacred ash."),
