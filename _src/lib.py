@@ -133,7 +133,7 @@ FOOT = '''<footer class="site-foot"><div class="in">
 <p class="best-viewed">Best viewed on an iPad or a laptop.</p>
 <p>Hindu families follow many traditions, and the same festival or prayer can look different from home to home. Coloured labels show what is <a href="{root}about/#labels">widely shared, from a particular text, regional or the view of one tradition</a>. When in doubt, ask your parents, grandparents or your family pandit.</p>
 <p>Paintings and photos come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; each one is credited under the picture. Drawings on this site are original.</p>
-<p class="foot-links"><a href="{root}">Home</a> · <a href="{root}stories/">Stories</a> · <a href="{root}quiz/">Quizzes</a> · <a href="{root}about/">About this site</a> · <a href="{root}sources/">Sources</a> · <a href="{root}privacy/">Privacy</a> · <a href="{root}about/#feedback">Send feedback</a></p>
+<p class="foot-links"><a href="{root}">Home</a> · <a href="{root}about/">About this site</a> · <a href="{root}sources/">Sources</a> · <a href="{root}privacy/">Privacy</a> · <a href="{root}about/#feedback">Send feedback</a></p>
 </div></footer>'''
 
 GAME_PAGES = {"", "stories/", "quiz/", "pandit-ji/", "who-am-i/", "about/", "sources/", "privacy/"}
