@@ -84,7 +84,7 @@ DEITIES = [
   "Love, devotion, patience and the power of the Goddess.",
   "Often beside Shiva on Mount Kailash, holding a lotus, sometimes with baby Ganesha.",
   "A lion, in her stronger forms.","Daughter of Himavan, king of the mountains; wife of Shiva; mother of Ganesha and Kartikeya.",
-  ("Teej and Navratri","{root}festivals/#navratri"),"For a happy family and strength inside.",
+  ("Maha Shivaratri, as well as Teej and Navratri","{root}festivals/#shivaratri"),"For a happy family and strength inside.",
   ("ॐ पार्वत्यै नमः","Om Parvatyai Namah","Om, I bow to Parvati."),
   [("sati-shakti-peethas","Sati and the Shakti Peethas"),("parvati-shiva","Parvati's devotion"),("ganesha-birth","How Ganesha got his elephant head")],
   "<p>Parvati is a form of <b>Shakti</b>, the energy of the universe. Hindus say Shiva and Shakti go together like the sun and its light. One famous image, <b>Ardhanarishvara</b>, shows a figure that is half Shiva and half Parvati. Durga and Kali are Parvati's fierce, protective forms.</p>"),
