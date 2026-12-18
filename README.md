@@ -5,7 +5,7 @@ A friendly guide to Hinduism for children aged 6 to 15, with a North Indian focu
 **Live site:** https://abhiagent86.github.io/hinduism-for-kids/
 
 ## What's inside
-- **Gods and Goddesses** – 14 deities, a family tree and Vishnu's ten avatars
+- **Gods and Goddesses** – 15 deities, a family tree, the avatars of Vishnu and Shiva, and Mahadevi
 - **Stories** – 13 stories, including the Ramayana in seven chapters
 - **Day to Day Life** – Daily puja and prayers, 11 symbols (including the rudraksha), 12 festivals with 2027 dates, values to live by
 - **Sacred Sites** – Inside a mandir, and a picture map of 12 holy places

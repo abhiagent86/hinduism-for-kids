@@ -12,7 +12,7 @@ TILE_ART = {
     "quiz/": lambda: art.bell("t10"), "pandit-ji/": lambda: art.pandit(), "who-am-i/": lambda: art.magnifier(),
 }
 DESC = {
-    "gods/": ("Gods and Goddesses", "Fourteen gods and goddesses, a family tree and Vishnu's ten avatars."),
+    "gods/": ("Gods and Goddesses", "Fifteen gods and goddesses, a family tree and Vishnu's ten avatars."),
     "stories/": ("Stories", "Thirteen stories: the Ramayana, Krishna, Ganesha, Hanuman, Durga, Prahlad and more."),
 }
 

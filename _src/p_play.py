@@ -55,6 +55,7 @@ Q = {
   "title": "Gods and Goddesses", "page": "gods/",
   "easy": [
    ("Who has an elephant head?", ["Ganesha", "Hanuman", "Shiva", "Brahma"], "Ganesha got his elephant head from his father Shiva."),
+   ("Which god rides a peacock and carries a spear called the vel?", ["Kartikeya", "Ganesha", "Hanuman", "Rama"], "Kartikeya, Ganesha's brother, is the commander of the gods' army."),
    ("Which goddess do students pray to before exams?", ["Saraswati", "Lakshmi", "Kali", "Durga"], "Saraswati is the goddess of learning and music."),
    ("Which god plays the flute?", ["Krishna", "Rama", "Vishnu", "Shiva"], "Krishna's flute music enchanted everyone in Vrindavan."),
    ("Who rides a lion or a tiger?", ["Durga", "Lakshmi", "Saraswati", "Sita"], "Durga rides a lion or tiger into battle."),
@@ -285,6 +286,8 @@ def pandit():
 CLUES = {
  "ganesha": (["My mother made me from turmeric paste and asked me to guard her door. I wouldn't let anyone in, not even her husband!", "In a race around the world, I simply walked around my parents and said, “You are my whole world.”"],
              "I have a big round belly and one broken tusk, and I ride a little mouse.", "Families bring me home for up to ten days in Bhadrapad and shout “come back soon next year!”"),
+ "kartikeya": (["I raced around the whole world on my peacock, but my brother won the race by walking around our parents!", "Six star-mothers, the Krittikas, looked after me when I was a baby. My name means “of the Krittikas”."],
+             "I carry a shining spear called the vel, and I ride a peacock.", "On Skanda Shashti, especially in South India, people celebrate my victory over a mighty demon."),
  "shiva": (["When the ocean was churned, a terrible poison came out. I drank it to save the world, and my throat turned blue.", "I caught the mighty river Ganga in my tangled hair so she wouldn't smash the Earth."],
            "I hold a trident and a small drum, and a snake curls around my neck.", "Devotees stay awake all night for me on my great night in Phalgun."),
  "parvati": (["I prayed in the freezing Himalayas for years, until the great yogi agreed to marry me.", "I made a little boy from turmeric paste to guard my door while I bathed."],
@@ -314,7 +317,7 @@ CLUES = {
 }
 CONFUSE = {"rama": ["krishna", "vishnu"], "krishna": ["rama", "vishnu"], "lakshmi": ["saraswati", "parvati"], "saraswati": ["lakshmi", "parvati"],
            "durga": ["parvati", "kali"], "parvati": ["durga", "sita"], "kali": ["durga", "parvati"], "shiva": ["vishnu", "brahma"], "vishnu": ["krishna", "brahma"],
-           "brahma": ["vishnu", "shiva"], "sita": ["radha", "lakshmi"], "radha": ["sita", "lakshmi"], "hanuman": ["ganesha", "rama"], "ganesha": ["hanuman", "shiva"]}
+           "brahma": ["vishnu", "shiva"], "sita": ["radha", "lakshmi"], "radha": ["sita", "lakshmi"], "hanuman": ["ganesha", "rama"], "ganesha": ["hanuman", "shiva"], "kartikeya": ["ganesha", "hanuman"]}
 
 def whoami():
     stories = {}

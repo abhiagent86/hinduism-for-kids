@@ -75,7 +75,7 @@ def nav(root, current_path, current_menu):
     for label, target in MENUS:
         cur = ' class="current"' if label == current_menu else ""
         if target == "gods/":
-            subs = [_sub_link(root, current_path, "All gods and goddesses", "gods/", "Meet all fourteen"),
+            subs = [_sub_link(root, current_path, "All gods and goddesses", "gods/", "Meet all fifteen"),
                     _sub_link(root, current_path, "The family tree", "gods/#family-tree", "Who is related to whom"),
                     _sub_link(root, current_path, "Vishnu's ten avatars", "gods/#avatars", "The Dashavatara"),
                     _sub_link(root, current_path, "Shiva's avatars", "gods/#shiva-avatars", "Hanuman, Nandi, Bhairava and more"),

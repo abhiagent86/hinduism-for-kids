@@ -95,6 +95,14 @@ DEITIES = [
   ("ॐ गं गणपतये नमः","Om Gam Ganapataye Namah","Om, I bow to Ganesha."),
   [("ganesha-birth","How Ganesha got his elephant head"),("ganesha-race","The race around the world")],
   "<p>Almost every Hindu puja begins with a prayer to Ganesha, so that it goes smoothly. People explain his shape as lessons: big ears to listen more, a small mouth to speak less, and a big head to think big. One story says he broke off his own tusk to use as a pen, so he could keep writing the Mahabharata as the sage Vyasa told it without stopping.</p>"),
+ ("kartikeya","Kartikeya","कार्तिकेय","kartikeya","Skanda, Kumara, Shanmukha (the six-faced one), and Murugan in South India",
+  "Courage, discipline, and leading the fight of good against evil.",
+  "A young warrior holding a shining spear called the <i>vel</i>, sometimes with six faces, and a rooster on his flag.",
+  "A peacock called Paravani.","Son of Shiva and Parvati; brother of Ganesha. In North India he is usually called the elder brother.",
+  ("Skanda Shashti, celebrated mostly in South India",None),"For courage before a big challenge, a match or a test.",
+  ("ॐ स्कन्दाय नमः","Om Skandaya Namah","Om, I bow to Skanda."),
+  [("ganesha-race","The race around the world")],
+  "<p>A demon called Tarakasura had a boon: only a son of Shiva could defeat him. So Kartikeya was born. Six sparks of light from Shiva became six baby boys, looked after by six star-mothers, the <b>Krittikas</b> (the stars we call the Pleiades). Parvati hugged them together into one boy with six faces. That is why he is called <b>Kartikeya</b>, “of the Krittikas”, and <b>Shanmukha</b>, “the six-faced one”.</p><p>His mother gave him his spear, the vel, and the gods made him the commander of their army. He defeated Tarakasura and brought peace back to the heavens. On the fifth night of <a href=\"{root}festivals/#navratri\">Navratri</a>, Parvati is honoured as <b>Skandamata</b>, “the mother of Skanda”. In South India, as <b>Murugan</b>, he is one of the most loved gods of all, with six famous temples and big festivals such as Thaipusam.</p>"),
  ("hanuman","Hanuman","हनुमान","hanuman","Bajrangbali, Pavanputra (son of the wind), Maruti, Sankat Mochan (rescuer from trouble)",
   "Strength, courage, loyalty and humble devotion.",
   "A monkey face, a mace, and sometimes a whole mountain held in one hand.",
@@ -146,7 +154,7 @@ def tree():
          [("avatars of Vishnu", [node("rama","Rama","7th avatar") + node("sita","Sita","his wife"), node("krishna","Krishna","8th avatar") + node("radha","Radha","his beloved")])],
          'Vishnu comes to Earth as avatars; Lakshmi comes with him. <a href="#avatars">Meet all ten</a>.'),
         ("The transformer", couple(("shiva","Shiva"),("parvati","Parvati")),
-         [("their sons", [node("ganesha","Ganesha","") + node("kartikeya","Kartikeya","", href=root + "stories/ganesha-race/")]),
+         [("their sons", [node("ganesha","Ganesha","") + node("kartikeya","Kartikeya","")]),
           ("an avatar of Shiva", [node("hanuman","Hanuman","the 11th Rudra")])],
          'Shiva and Parvati live on Mount Kailash. Shiva takes many forms: <a href="#shiva-avatars">meet his avatars</a>.'),
         ("The Great Goddess", '<div class="couple">' + node("mahadevi", "Mahadevi", "also Adi Shakti", href="#mahadevi") + '</div>',
@@ -215,7 +223,7 @@ def card(d):
 <div><h3>{name} <span class="dev">{dev}</span></h3><p class="also">Also called {also}</p>
 <p><b>Stands for:</b> {stands}</p>{note}
 <dl class="facts"><dt>Look for</dt><dd>{look}</dd><dt>Rides</dt><dd>{rides}</dd><dt>Family</dt><dd>{fam}</dd>
-<dt>Festival</dt><dd><a href="{fest_link}">{fest}</a></dd><dt>Pray when</dt><dd>{pray}</dd></dl>
+<dt>Festival</dt><dd>{(f'<a href="{fest_link}">{fest}</a>' if fest_link else fest)}</dd><dt>Pray when</dt><dd>{pray}</dd></dl>
 <div class="mantra"><span class="dev">{m_dev}</span><i>{m_tr}</i><span class="small">{m_mean}</span></div>
 {st}</div></div>{deeper(deep)}</article>'''
 
@@ -290,8 +298,8 @@ def build_page():
 {section("when", "Who do we pray to, and when?", f'<div class="scroll-x"><table class="plain"><thead><tr><th>When</th><th>Many families pray to</th></tr></thead><tbody>{rows}</tbody></table></div>' + families("<p>This is a general guide, not a rule. Many families have a <i>kul devta</i> or <i>kul devi</i>, a family deity honoured for generations, and some pray mostly to one form of God for everything. Ask your family who your kul devta is.</p>"))}
 {tryit('<p>Ready to test yourself? Play <a href="{root}who-am-i/">Who Am I?</a> and guess each god or goddess from three clues.</p>', "Play the game")}'''
     return page("gods/", "Gods and Goddesses", M, body,
-                lede="Fourteen forms of the divine, a family tree, the avatars of Vishnu and Shiva, and Mahadevi, the Great Goddess.",
-                desc="Fourteen Hindu gods and goddesses for children, with a family tree, the avatars of Vishnu and Shiva, and Mahadevi, the Great Goddess.")
+                lede="Fifteen forms of the divine, a family tree, the avatars of Vishnu and Shiva, and Mahadevi, the Great Goddess.",
+                desc="Fifteen Hindu gods and goddesses for children, with a family tree, the avatars of Vishnu and Shiva, and Mahadevi, the Great Goddess.")
 
 def build():
     return [build_page()]
