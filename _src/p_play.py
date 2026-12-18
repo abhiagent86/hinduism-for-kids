@@ -132,7 +132,7 @@ Q = {
    ("In a simple puja, the incense stands for which element?", ["Air", "Fire", "Earth", "Water"], "Incense fills the air with fragrance. The diya stands for fire."),
    ("What is the full moon called in the Hindu calendar?", ["Purnima", "Amavasya", "Ekadashi", "Tithi"], "Amavasya is the new moon; Diwali falls on one."),
    ("Which festival honours the sun god with offerings in rivers at sunset and sunrise?", ["Chhath Puja", "Lohri", "Basant Panchami", "Ganesh Chaturthi"], "Chhath is especially loved in Bihar."),
-   ("The Gayatri Mantra is a prayer to the divine light of…", ["The sun", "The moon", "Fire", "The Ganga"], "It asks the light of the divine sun to brighten our minds."),
+   ("What does the Gayatri Mantra ask God for?", ["To guide our minds", "To bring rain", "To win a battle", "To make us rich"], "It asks God’s pure, divine light to guide our minds on the right path."),
    ("What is a vrat?", ["A fast: going without some foods for a day as an offering to God", "A kind of temple bell", "A festival sweet", "A string of prayer beads"], "Many families keep a vrat on special days, such as Ekadashi or Navratri."),
    ("Which festival is celebrated in Punjab with a bonfire, songs and dancing in January?", ["Lohri", "Chhath", "Onam", "Teej"], "Lohri marks the end of winter and the harvest of sugarcane."),
    ("Which value means not harming any living being?", ["Ahimsa", "Satya", "Seva", "Daan"], "Ahimsa means non-violence, in actions, words and even thoughts."),
