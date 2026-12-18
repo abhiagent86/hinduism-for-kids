@@ -64,6 +64,7 @@ Q = {
    ("Who has a blue throat?", ["Shiva", "Krishna", "Vishnu", "Rama"], "Shiva drank the poison from the ocean, and it turned his throat blue."),
    ("What does Shiva ride?", ["Nandi the bull", "Garuda the eagle", "A mouse", "A swan"], "Nandi the bull often sits facing Shiva's shrine in temples."),
    ("Who is Rama's wife in the Ramayana?", ["Sita", "Radha", "Parvati", "Draupadi"], "Sita, daughter of King Janaka."),
+   ("Durga and Kali are forms of which Great Goddess?", ["Mahadevi", "Ganga Maa", "Radha", "Sita"], "Mahadevi, the Great Goddess (also called Adi Shakti), takes many forms, gentle and fierce."),
   ],
   "challenge": [
    ("Which god has four heads?", ["Brahma", "Vishnu", "Shiva", "Ganesha"], "Brahma's four heads face the four directions."),
@@ -73,6 +74,8 @@ Q = {
    ("Which god is called Neelkanth?", ["Shiva", "Krishna", "Vishnu", "Indra"], "Neelkanth means “blue-throated”."),
    ("Which avatar is still to come?", ["Kalki", "Parashurama", "Vamana", "Balarama"], "Kalki will come on a white horse at the end of this dark age."),
    ("Which two things does Vishnu hold?", ["A conch and a discus", "A flute and a feather", "A trident and a drum", "A veena and a book"], "Vishnu holds a conch, a discus, a mace and a lotus."),
+   ("Which of these do many traditions call an avatar of Shiva, the eleventh Rudra?", ["Hanuman", "Ganesha", "Krishna", "Vamana"], "The Shiva Purana counts Hanuman among Shiva's avatars."),
+   ("Mahadevi, the Great Goddess, is also called Adi Shakti. What does Adi Shakti mean?", ["The first power", "Shiva's drum", "The first avatar of Vishnu", "A kind of temple"], "Shakti means power or energy, and adi means first."),
    ("Which god is called Sankat Mochan, the rescuer from trouble?", ["Hanuman", "Ganesha", "Brahma", "Krishna"], "Hanuman rescues people from trouble; Tuesdays are his special day."),
    ("Brahma, Vishnu and Shiva together are called…", ["The Trimurti", "The Navadurga", "The Dashavatara", "The Char Dham"], "Trimurti means “three forms”: creator, preserver and transformer."),
    ("The nine forms of Durga honoured during Navratri are called…", ["Navadurga", "Ashta Lakshmi", "Saptarishi", "Dashavatara"], "Nava means nine. Ashta Lakshmi are Lakshmi's eight forms."),

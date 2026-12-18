@@ -23,6 +23,7 @@ def write_assets():
         svg = f()
         open(os.path.join(a, "gods", k + ".svg"), "w").write(svg)
         open(os.path.join(a, "gods", k + "-head.svg"), "w").write(svg.replace('viewBox="0 0 300 360"', f'viewBox="{crops.get(k, "98 28 104 104")}"', 1))
+    open(os.path.join(a, "gods", "mahadevi-head.svg"), "w").write(art_figs.adishakti_emblem().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
 
 def main(only=None):
     write_assets()

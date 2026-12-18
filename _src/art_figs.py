@@ -609,3 +609,15 @@ def shravan():
 FIGS = {"ganesha": ganesha, "shiva": shiva, "parvati": parvati, "vishnu": vishnu, "lakshmi": lakshmi, "brahma": brahma,
         "saraswati": saraswati, "rama": rama, "sita": sita, "hanuman": hanuman, "krishna": krishna, "radha": radha,
         "durga": durga, "kali": kali, "ganga": ganga, "kartikeya": kartikeya, "shravan": shravan}
+
+
+def adishakti_emblem(size=120):
+    """Adi Shakti: a glowing downward triangle (the Shakti symbol in yantras) with the bindu, inside a lotus of flames."""
+    pet = "".join(f'<path transform="rotate({k*22.5})" d="M0 -40 C10 -46 9 -58 0 -66 C-9 -58 -10 -46 0 -40Z" fill="{["#ffb627","#ff7a3d"][k%2]}" stroke="#c2410c" stroke-width="1"/>' for k in range(16))
+    return (f'<svg viewBox="-75 -75 150 150" width="{size}" height="{size}" role="img" aria-label="An emblem of Mahadevi: a glowing lotus with a downward triangle and a dot at its centre">'
+            '<defs><radialGradient id="as-g"><stop offset="0" stop-color="#fff6c8"/><stop offset=".55" stop-color="#ffcf6b"/><stop offset="1" stop-color="#e0552a"/></radialGradient></defs>'
+            '<circle r="74" fill="#5a1340"/>' + pet +
+            '<circle r="40" fill="url(#as-g)" stroke="#c2410c" stroke-width="2"/>'
+            '<path d="M-26 -14 L26 -14 L0 30Z" fill="#c8102e" stroke="#7a0a1c" stroke-width="2"/>'
+            '<path d="M-17 -8 L17 -8 L0 20Z" fill="none" stroke="#ffcf6b" stroke-width="1.6"/>'
+            '<circle cy="2" r="4.6" fill="#fff6c8" stroke="#7a0a1c" stroke-width="1.2"/></svg>')

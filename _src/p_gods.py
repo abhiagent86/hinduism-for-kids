@@ -82,7 +82,7 @@ DEITIES = [
  ("hanuman","Hanuman","हनुमान","hanuman","Bajrangbali, Pavanputra (son of the wind), Maruti, Sankat Mochan (rescuer from trouble)",
   "Strength, courage, loyalty and humble devotion.",
   "A monkey face, a mace, and sometimes a whole mountain held in one hand.",
-  "He flies himself!","Son of Anjana and Kesari, blessed by Vayu, the wind god; Rama's greatest devotee.",
+  "He flies himself!","Son of Anjana and Kesari, blessed by Vayu, the wind god; Rama's greatest devotee. Many traditions see him as an avatar of Shiva, the eleventh Rudra.",
   ("Hanuman Jayanti","{root}festivals/#hanuman"),"When you feel scared, to feel brave. Tuesdays are his special day.",
   ("ॐ हं हनुमते नमः","Om Ham Hanumate Namah","Om, I bow to Hanuman."),
   [("hanuman-sun","Baby Hanuman and the sun"),("ramayana","The Ramayana in seven chapters")],
@@ -106,7 +106,7 @@ DEITIES = [
  ("durga","Durga","दुर्गा","durga","Mata Rani, Sherawali (lion rider), Ambe, Bhavani",
   "Protection, courage and the power of good over evil.",
   "Many arms holding weapons given by the gods, a calm face, riding a lion or tiger.",
-  "A lion or a tiger.","A form of Parvati, made from the shining power of all the gods together.",
+  "A lion or a tiger.","A form of Mahadevi, the Great Goddess, made from the shining power of all the gods together. Many also see her as a form of Parvati.",
   ("Navratri and Durga Puja","{root}festivals/#navratri"),"For protection and courage. Devotees call out “Jai Mata Di!”",
   ("ॐ दुं दुर्गायै नमः","Om Dum Durgayai Namah","Om, I bow to Durga."),
   [("durga-mahishasura","Durga and the buffalo demon")],
@@ -114,7 +114,7 @@ DEITIES = [
  ("kali","Kali","काली","kali","Mahakali, Kalika, Ma",
   "The fierce power that destroys evil, and the turning of time. Her devotees see her as a loving, protective mother.",
   "Dark skin like the night sky, her tongue sticking out, many arms, often standing on Shiva, who lies calmly beneath her.",
-  "None: she stands on her own.","A fierce form of Parvati and Durga.",
+  "None: she stands on her own.","A fierce form of Mahadevi, the Great Goddess. In the Devi Mahatmya she springs from the Goddess's forehead to fight the demons. Many also see her as a form of Parvati.",
   ("Kali Puja on Diwali night, especially in Bengal","{root}festivals/#diwali"),"To overcome fear.",
   ("ॐ क्रीं कालिकायै नमः","Om Kreem Kalikayai Namah","Om, I bow to Kali."),
   [("durga-mahishasura","Durga and the buffalo demon")],
@@ -143,20 +143,27 @@ def tree():
     cols = [
         ("The creator", couple(("brahma","Brahma"),("saraswati","Saraswati")), [], "Brahma creates; Saraswati brings knowledge."),
         ("The preserver", couple(("vishnu","Vishnu"),("lakshmi","Lakshmi")),
-         [("avatars of Vishnu", [node("rama","Rama","7th avatar") + node("sita","Sita","his wife"), node("krishna","Krishna","8th avatar") + node("radha","Radha","his beloved")]),
-          ("devotee of Rama", [node("hanuman","Hanuman","")])], "Vishnu comes to Earth as avatars; Lakshmi comes with him."),
+         [("avatars of Vishnu", [node("rama","Rama","7th avatar") + node("sita","Sita","his wife"), node("krishna","Krishna","8th avatar") + node("radha","Radha","his beloved")])],
+         'Vishnu comes to Earth as avatars; Lakshmi comes with him. <a href="#avatars">Meet all ten</a>.'),
         ("The transformer", couple(("shiva","Shiva"),("parvati","Parvati")),
          [("their sons", [node("ganesha","Ganesha","") + node("kartikeya","Kartikeya","", href=root + "stories/ganesha-race/")]),
-          ("Parvati's fierce forms", [node("durga","Durga","") + node("kali","Kali","")]),
-], "Shiva and Parvati live on Mount Kailash."),
+          ("an avatar of Shiva", [node("hanuman","Hanuman","the 11th Rudra")])],
+         'Shiva and Parvati live on Mount Kailash. Shiva takes many forms: <a href="#shiva-avatars">meet his avatars</a>.'),
+        ("The Great Goddess", '<div class="couple">' + node("mahadevi", "Mahadevi", "also Adi Shakti", href="#mahadevi") + '</div>',
+         [("her fierce forms", [node("durga","Durga","") + node("kali","Kali","")]),
+          ("her gentle forms", ['<p class="tri"><a href="#saraswati">Saraswati</a> · <a href="#lakshmi">Lakshmi</a> · <a href="#parvati">Parvati</a></p>'])],
+         'The Great Goddess, the power behind everything. <a href="#mahadevi">Read about Mahadevi</a>.'),
     ]
     html = []
     for title, top, rows, note in cols:
         r = "".join(f'<div class="link">{lab}</div><div class="row">{"".join(items)}</div>' for lab, items in rows)
         html.append(f'<div class="fam"><p class="role">{title}</p>{top}{r}<p class="fnote">{note}</p></div>')
     css = '''<style>
-.tree{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 8px}
-@media (max-width:820px){.tree{grid-template-columns:1fr}}
+.tree{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:10px 0 8px}
+@media (max-width:720px){.tree{grid-template-columns:1fr}}
+.fam:last-child{background:linear-gradient(180deg,#fff1f5,#fff);border-color:#e8b4c8}
+.tri{margin:4px 0 0;font:800 .95rem var(--font-display)}
+.node img[src*="mahadevi"]{border-color:#ffb627;box-shadow:0 0 12px rgba(255,140,60,.6)}
 .fam{background:#fff;border:2px solid var(--sand);border-radius:20px;padding:16px 14px;text-align:center;box-shadow:var(--shadow)}
 .fam .role{font:800 .8rem var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--vermilion);margin:0 0 8px}
 .couple{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
@@ -188,6 +195,12 @@ def tree():
 .avatar h4{margin:6px 0 2px;color:var(--maroon)}
 .avatar .form{font:700 .82rem var(--font-display);color:var(--vermilion);margin:0 0 4px}
 .avatar p{font-size:.92rem;margin:0}
+.adi-intro{grid-template-columns:180px 1fr}.adi-emb{display:grid;place-items:center}.adi-emb svg{filter:drop-shadow(0 0 16px rgba(255,140,60,.55))}
+.adi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:14px 0}
+.adi-card{background:#fff;border:2px solid #e8b4c8;border-top:6px solid #c8102e;border-radius:16px;padding:12px 14px}
+.adi-card .form{font:700 .78rem var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--vermilion);margin:0}
+.adi-card h4{margin:2px 0 6px;color:var(--maroon)}.adi-card p{font-size:.95rem;margin:0}
+.adi-h{margin:18px 0 6px}.adi-src li{margin-bottom:6px}
 </style>'''
     return css + f'<div class="tree">{"".join(html)}</div>'
 
@@ -206,9 +219,53 @@ def card(d):
 <div class="mantra"><span class="dev">{m_dev}</span><i>{m_tr}</i><span class="small">{m_mean}</span></div>
 {st}</div></div>{deeper(deep)}</article>'''
 
+SHIVA_AVATARS = [
+    ("Hanuman", "हनुमान", "The mighty devotee", 'Born to Anjana and Kesari to help Rama. The Shiva Purana counts him among Shiva’s avatars, and many call him the eleventh <i>Rudra</i>, a form of Shiva. <a href="#hanuman">Meet Hanuman</a>.'),
+    ("Nandi", "नन्दी", "The faithful follower", "The sage Shilada prayed for a son, and Shiva was born as Nandi. He became Shiva’s closest follower and guards Mount Kailash. Look for his statue facing Shiva in every Shiva temple; people whisper their wishes in his ear!"),
+    ("Virabhadra", "वीरभद्र", "The warrior", "A mighty warrior who sprang from Shiva’s anger when King Daksha insulted Shiva and his own daughter, Sati."),
+    ("Bhairava", "भैरव", "The fierce protector", "A fierce form who humbled Brahma’s pride. He is the guardian of Kashi (Varanasi), and many temples have a small Bhairava shrine to protect them."),
+    ("Sharabha", "शरभ", "Part lion, part bird", "A giant creature who calmed the fierce Narasimha after his battle, so that the world could be at peace again."),
+    ("Kirata", "किरात", "The hunter", 'In the <a href="{root}stories/mahabharata/">Mahabharata</a>, Shiva came as a hunter to test the archer Arjuna’s courage, then rewarded him with a mighty weapon.'),
+    ("Durvasa", "दुर्वासा", "The fiery sage", "A wise sage famous for his quick temper, whose blessings and curses changed the course of many stories."),
+    ("Ashwatthama", "अश्वत्थामा", "The warrior of the Mahabharata", "The son of the teacher Drona, said to carry a part of Shiva within him."),
+]
+
+ADI_FORMS = [
+    ("Gentle forms", "The Tridevi", '<a href="#saraswati">Saraswati</a> (knowledge), <a href="#lakshmi">Lakshmi</a> (good fortune) and <a href="#parvati">Parvati</a> (love and strength). They work beside Brahma, Vishnu and Shiva.'),
+    ("Fierce forms", "Durga and Kali", 'When demons threaten the world, Mahadevi becomes a warrior. <a href="#durga">Durga</a> rides a lion into battle, and <a href="#kali">Kali</a> springs from her forehead to defeat the demons Chanda and Munda.'),
+    ("Nine forms", "The Navadurga", 'On the nine nights of <a href="{root}festivals/#navratri">Navratri</a>, families honour nine forms of Durga, one each night: Shailaputri, Brahmacharini, Chandraghanta, Kushmanda, Skandamata, Katyayani, Kalaratri, Mahagauri and Siddhidatri.'),
+]
+
+def shiva_avatars_html():
+    cards = "".join(f'<div class="avatar"><span class="n">{i}</span><h4>{nm} <span class="dev">{dv}</span></h4><p class="form">{form}</p><p>{what}</p></div>' for i, (nm, dv, form, what) in enumerate(SHIVA_AVATARS, 1))
+    intro = (f'<div class="avatar-intro">{drawn("shiva", "Shiva, who takes many forms")}<p>Vishnu is famous for his ten avatars, but Shiva takes many forms too. '
+             'The <b>Shiva Purana</b> describes nineteen of them, and the Kurma Purana counts twenty-eight. Unlike Vishnu’s ten, they are not one fixed list, '
+             'and different traditions tell their stories in different ways. Here are eight of the best known.</p></div>')
+    deep = deeper("<p>Shiva also has <b>five faces</b>: Sadyojata, Vamadeva, Aghora, Tatpurusha and Ishana. The Shiva Purana describes them before his other avatars.</p>"
+                  "<p>He is shown in many other famous forms too: <b>Nataraja</b>, the lord of dance, who dances the universe into being and out again; <b>Dakshinamurti</b>, the silent teacher; and <b>Ardhanarishvara</b>, half Shiva and half Parvati, which shows that Shiva and Shakti can never be separated.</p>")
+    return intro + f'<div class="avatar-grid">{cards}</div>' + deep
+
+def adi_shakti_html():
+    from art_figs import adishakti_emblem
+    forms = "".join(f'<div class="adi-card"><p class="form">{a}</p><h4>{b}</h4><p>{c}</p></div>' for a, b, c in ADI_FORMS)
+    return (f'<div class="avatar-intro adi-intro"><div class="adi-emb">{adishakti_emblem(170)}</div>'
+            '<p><b>Mahadevi</b> <span class="dev">(महादेवी)</span> means “the Great Goddess”. She is also called <b>Adi Shakti</b> <span class="dev">(आदि शक्ति)</span>, “the first power”, or simply <b>Devi</b>. '
+            '<b>Shakti</b> is energy: the power that makes the universe move, grow and change. For many Hindus, especially followers of the <b>Shakta</b> tradition, Mahadevi is the supreme being. '
+            'Every goddess is one of her forms, and even Brahma, Vishnu and Shiva draw their power from her.</p></div>'
+            '<div class="callout families"><b class="h">Shiva and Shakti</b><p>A famous saying plays with the Sanskrit letters. Take the little “i” sound out of <span class="dev">शिव</span> (<i>Shiva</i>) and you get <span class="dev">शव</span> (<i>shava</i>), a lifeless body. '
+            'Without Shakti, even Shiva could not move! That is why Shiva and Parvati are sometimes shown as one figure, half man and half woman: Ardhanarishvara.</p></div>'
+            f'<div class="adi-grid">{forms}</div>'
+            '<h3 class="adi-h">Where her stories come from</h3><ul class="adi-src">'
+            '<li><b>Devi Mahatmya</b> (also called the <i>Durga Saptashati</i> or <i>Chandi Path</i>): 700 verses in chapters 81 to 93 of the Markandeya Purana. It tells how the Goddess, made from the radiance of all the gods, defeats Mahishasura and other demons. Families recite it during Navratri.</li>'
+            '<li><b>Devi Bhagavata Purana</b>: twelve books that praise the Goddess as the mother of all and the source of the whole universe.</li>'
+            '<li><b>Lalita Sahasranama</b>: a hymn of a thousand names of the Goddess, from the Brahmanda Purana.</li>'
+            '<li><b>Saundarya Lahari</b>: a much-loved hymn to the Goddess, traditionally said to be by the teacher Adi Shankaracharya.</li></ul>'
+            + deeper('<p>The Devi Mahatmya shows the Goddess as three great powers: <b>Mahakali</b>, <b>Mahalakshmi</b> and <b>Mahasaraswati</b>. Later traditions also honour ten “wisdom goddesses”, the <b>Mahavidyas</b>, beginning with Kali.</p>'
+                     '<p>An old story tells how Sati, Shiva’s first wife, gave up her life, and how pieces of her body fell to Earth in many places. These became the <b>Shakti Peethas</b>, the seats of the Goddess. Famous shrines of the Goddess include <a href="{root}holy-places/#vaishno">Vaishno Devi</a> in the hills of Jammu and Kamakhya in Assam.</p>'))
+
 def build_page():
     cards = "".join(card(d) for d in DEITIES)
-    toc = '<ul class="toc">' + "".join(f'<li><a href="#{d[0]}">{d[1]}</a></li>' for d in DEITIES) + '<li><a href="#avatars">Ten avatars</a></li><li><a href="#when">Who to pray to</a></li></ul>'
+    toc = '<ul class="toc">' + "".join(f'<li><a href="#{d[0]}">{d[1]}</a></li>' for d in DEITIES) + '<li><a href="#avatars">Vishnu’s avatars</a></li><li><a href="#shiva-avatars">Shiva’s avatars</a></li><li><a href="#mahadevi">Mahadevi</a></li><li><a href="#when">Who to pray to</a></li></ul>'
     avatars = "".join(f'<div class="avatar"><span class="n">{n}</span><h4>{nm} <span class="dev">{dv}</span></h4><p class="form">{form}</p><p>{what}</p></div>' for n, nm, dv, form, what in AVATARS)
     when = [
         ("Starting something new: a puja, a journey, a new school year", "Ganesha", "ganesha"),
@@ -228,11 +285,13 @@ def build_page():
 {section("family-tree", "The family tree", tree())}
 {section("meet", "Meet the gods and goddesses", cards)}
 {section("avatars", "Vishnu's ten avatars", f'<div class="avatar-intro">{drawn("vishnu", "Vishnu, who comes to Earth as the avatars")}<p>An <b>avatar</b> is a form God takes when coming down to Earth. The Bhagavad Gita says Vishnu comes “whenever goodness grows weak” (<a href="{root}gita/#v4-7-8">Gita 4.7–8</a>). These ten are called the <b>Dashavatara</b>. They come in different <a href="{root}big-ideas/#yugas">yugas</a>, the great ages of time.</p></div><div class="avatar-grid">{avatars}</div>' + deeper("<p>Some people notice that the order of the avatars looks a little like the story of life on Earth: first a fish in the water, then a turtle that lives in water and on land, then a land animal, a half-animal, a small human, and finally great human heroes. The old texts don't say this themselves, but it is a fun idea to discuss.</p><p>Lists of avatars differ: the Bhagavata Purana names over twenty. The list of ten is the best known.</p>"))}
+{section("shiva-avatars", "Shiva's avatars", shiva_avatars_html())}
+{section("mahadevi", "Mahadevi, the Great Goddess", adi_shakti_html())}
 {section("when", "Who do we pray to, and when?", f'<div class="scroll-x"><table class="plain"><thead><tr><th>When</th><th>Many families pray to</th></tr></thead><tbody>{rows}</tbody></table></div>' + families("<p>This is a general guide, not a rule. Many families have a <i>kul devta</i> or <i>kul devi</i>, a family deity honoured for generations, and some pray mostly to one form of God for everything. Ask your family who your kul devta is.</p>"))}
 {tryit('<p>Ready to test yourself? Play <a href="{root}who-am-i/">Who Am I?</a> and guess each god or goddess from three clues.</p>', "Play the game")}'''
     return page("gods/", "Gods and Goddesses", M, body,
-                lede="Fourteen forms of the divine, a family tree, and Vishnu's ten avatars.",
-                desc="Fourteen Hindu gods and goddesses for children, with a family tree and Vishnu's ten avatars.")
+                lede="Fourteen forms of the divine, a family tree, the avatars of Vishnu and Shiva, and Mahadevi, the Great Goddess.",
+                desc="Fourteen Hindu gods and goddesses for children, with a family tree, the avatars of Vishnu and Shiva, and Mahadevi, the Great Goddess.")
 
 def build():
     return [build_page()]

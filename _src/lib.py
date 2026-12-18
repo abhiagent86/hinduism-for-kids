@@ -78,6 +78,8 @@ def nav(root, current_path, current_menu):
             subs = [_sub_link(root, current_path, "All gods and goddesses", "gods/", "Meet all fourteen"),
                     _sub_link(root, current_path, "The family tree", "gods/#family-tree", "Who is related to whom"),
                     _sub_link(root, current_path, "Vishnu's ten avatars", "gods/#avatars", "The Dashavatara"),
+                    _sub_link(root, current_path, "Shiva's avatars", "gods/#shiva-avatars", "Hanuman, Nandi, Bhairava and more"),
+                    _sub_link(root, current_path, "Mahadevi, the Great Goddess", "gods/#mahadevi", "Durga, Kali and the Navadurga"),
                     _sub_link(root, current_path, "Who to pray to, and when", "gods/#when", "")]
             chips = "".join(f'<a href="{root}gods/#{d[0]}">{esc(d[1])}</a>' for d in DEITIES)
             subs.append(f'<li class="chips" aria-label="Jump to a god or goddess">{chips}</li>')
