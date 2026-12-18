@@ -226,6 +226,7 @@ HAVAN = {
          "tokens": ["prasad", "hands"], "tasks": [
             {"t": "drop", "token": "prasad", "target": "dadi", "ins": "Give <b>prasad</b> to Dadi.", "set": ["pr_dadi"], "pop": "Thank you!"},
             {"t": "drop", "token": "prasad", "target": "dada", "ins": "Now to <b>Dada</b>.", "set": ["pr_dada"], "pop": "Shabash!"},
+            {"t": "drop", "token": "prasad", "target": "mummy", "ins": "Next, <b>Mummy</b>.", "set": ["pr_mummy"], "pop": "Bahut badhiya!"},
             {"t": "drop", "token": "prasad", "target": "papa", "ins": "And to <b>Papa</b>.", "set": ["pr_papa"], "pop": "Wah!"},
             {"t": "drop", "token": "hands", "target": "dadi", "ins": "Touch Dadi’s feet for her blessing: drag <b>your folded hands</b> to Dadi.", "pop": "Khush raho!"},
             {"t": "drop", "token": "hands", "target": "dada", "ins": "And Dada’s feet.", "pop": "Jeete raho!"}]},

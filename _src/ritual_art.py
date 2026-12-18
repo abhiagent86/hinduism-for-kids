@@ -320,9 +320,10 @@ def havan_scene():
          # family arrives after you sit
          on("family", person(345, 290, .7, top="#7a1f6b", hair="bun", hair_col="#b9b9b9", female=True, extra=SAREE("#ffcf3f") + GLASSES)
             + person(455, 290, .7, top="#ffffff", bottom="#f4efe2", hair="grey", hair_col="#d9d9d9", extra=GLASSES + TILAK)
-            + person(585, 372, .85, top="#ffcf3f", bottom="#ffffff", hair="short", extra=TILAK)
-            + on("pr_dadi", place("prasad", 345, 270, 24)) + on("pr_dada", place("prasad", 455, 270, 24)) + on("pr_papa", place("prasad", 585, 345, 26))
-            + '<text x="345" y="213" text-anchor="middle" class="nm">Dadi</text><text x="455" y="213" text-anchor="middle" class="nm">Dada</text><text x="585" y="271" text-anchor="middle" class="nm">Papa</text>'),
+            + person(560, 372, .85, top="#ffcf3f", bottom="#ffffff", hair="short", extra=TILAK)
+            + person(648, 376, .85, top="#c2185b", bottom="#f4efe2", hair="bun", female=True, extra=SAREE("#ffb627"))
+            + on("pr_dadi", place("prasad", 345, 270, 24)) + on("pr_dada", place("prasad", 455, 270, 24)) + on("pr_papa", place("prasad", 560, 345, 26)) + on("pr_mummy", place("prasad", 648, 349, 26))
+            + '<text x="345" y="213" text-anchor="middle" class="nm">Dadi</text><text x="455" y="213" text-anchor="middle" class="nm">Dada</text><text x="560" y="271" text-anchor="middle" class="nm">Papa</text><text x="648" y="275" text-anchor="middle" class="nm">Mummy</text>'),
          on("you", place("asan", 230, 350, 74) + child_side(222, 352)),
          # the havan kund
          f'<ellipse cx="{kx}" cy="{ky+10}" rx="150" ry="60" fill="url(#hglow)" data-on="lit" class="glow"/>',
@@ -367,6 +368,7 @@ def havan_scene():
              + hit("plants", 708, 280, 74, 104, "the tulsi plant", 16)
              + hit("dadi", 316, 216, 60, 76, "Dadi")
              + hit("dada", 426, 216, 60, 76, "Dada")
-             + hit("papa", 550, 276, 72, 98, "Papa")
+             + hit("papa", 524, 276, 72, 98, "Papa")
+             + hit("mummy", 612, 280, 72, 98, "Mummy")
              + '</g></svg>')
     return "".join(s)
