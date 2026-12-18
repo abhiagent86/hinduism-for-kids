@@ -114,7 +114,7 @@ FOOT = '''<footer class="site-foot"><div class="in">
 <p class="byline">Presented by <b>Abhinav Singhal</b></p>
 <p>Hindu families follow many traditions, and the same festival or prayer can look different from home to home. When in doubt, ask your parents, grandparents or your family pandit.</p>
 <p>Paintings and photos come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; each one is credited under the picture. Drawings on this site are original.</p>
-<p><a href="{root}">Home</a> · <a href="{root}stories/">Stories</a> · <a href="{root}quiz/">Quizzes</a> · <a href="https://github.com/abhiagent86/hinduism-for-kids">Source on GitHub</a></p>
+<p><a href="{root}">Home</a> · <a href="{root}stories/">Stories</a> · <a href="{root}quiz/">Quizzes</a></p>
 </div></footer>'''
 
 GAME_PAGES = {"", "stories/", "quiz/", "pandit-ji/", "who-am-i/"}

@@ -200,76 +200,30 @@ def quiz():
     return page("quiz/", "Quizzes", M, body, lede="Test what you know about gods and goddesses, stories, daily life, sacred places and core beliefs, at two levels.",
                 desc="Hinduism quizzes for children at two levels.", scripts=["quiz.js"], emblem=lambda: art.bell("qe"))
 
-# ---------------------------------------------------------------- Pandit-ji
-PANDIT = {
- "puja": {
-  "title": "Ganesh–Lakshmi Puja", "level": "Easy", "badge": "pandit:puja",
-  "intro": "It's Diwali evening, and your family has asked you to lead the Ganesh–Lakshmi Puja. Pandit-ji is here to help!",
-  "thali": {
-   "good": [("🪔", "Diya", "To light up the puja and welcome God."), ("🔴", "Roli (kumkum)", "For the tilak on Ganesha, Lakshmi and everyone's foreheads."),
-            ("🍚", "Akshat (rice grains)", "Unbroken rice, offered with the tilak as a sign of plenty."), ("🌼", "Flowers and a garland", "A gift of beauty, offered with love."),
-            ("🏺", "Kalash with water and mango leaves", "It stands for life, plenty and God's presence."), ("<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M20 37 V15\" stroke=\"#7a4a1c\" stroke-width=\"2.6\"/><path d=\"M20 15 C13 11 27 8 20 3\" stroke=\"#9aa3ab\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"20\" cy=\"15\" r=\"2.4\" fill=\"#f26a1b\"/><rect x=\"11\" y=\"35\" width=\"18\" height=\"3.5\" rx=\"1.7\" fill=\"#c98e45\"/></svg>", "Incense (agarbatti)", "Its fragrance fills the air."),
-            ("🍬", "Sweets and fruit", "Bhog, offered to God and then shared as prasad."), ("🔔", "A small bell", "Rung during the aarti.")],
-   "bad": [("👟", "Shoes", "Shoes stay outside: the puja place is kept clean."), ("📱", "Mobile phone", "Put it away for a few minutes and give God your full attention."),
-           ("🧅", "Onion and garlic", "Many families leave onion and garlic out of food offered to God."), ("⚽", "Football", "Save it for after the prasad!")]},
-  "steps": [
-   ("Bathe and set up the chowki", "Spread a red cloth on a low stool and place Lakshmi and Ganesha on it.", "A puja always begins with a clean body and a clean, prepared space."),
-   ("Place the kalash", "Put the water pot with mango leaves and a coconut beside the deities.", "The kalash invites God's presence and stands for plenty."),
-   ("Light the diya", "With an adult's help, light the lamp.", "The light welcomes God and drives away darkness."),
-   ("Say the sankalp", "Hold a little water and rice, and say what the puja is for.", "Saying your purpose helps your mind focus."),
-   ("Pray to Ganesha first", "Fold your hands and say “Vakratunda Mahakaya…”.", "Ganesha removes obstacles, so he always comes first."),
-   ("Make the offerings", "Offer tilak, rice, flowers, incense and sweets to Lakshmi and Ganesha.", "Each offering is a gift given with love."),
-   ("Sing the aarti", "Wave the diya in circles while everyone sings and rings the bell.", "The aarti celebrates God's light."),
-   ("Share the prasad", "Give everyone a sweet as prasad.", "Blessings are meant to be shared with everyone."),
-  ],
-  "match": [("Vakratunda Mahakaya…", "A prayer to Ganesha before starting"), ("Sankalp", "Saying what the puja is for"), ("Aarti", "Waving a lamp while singing"),
-            ("Prasad", "Blessed food shared after the puja"), ("Swastika in kumkum", "A sign of good fortune drawn at the start")],
- },
- "havan": {
-  "title": "Havan (fire ceremony)", "level": "Challenge", "badge": "pandit:havan",
-  "intro": "Your family is holding a havan for the new year, and you're the junior pandit! In a havan, offerings are made into a sacred fire.",
-  "thali": {
-   "good": [("🔥", "Havan kund", "The square fire pit where the sacred fire is lit."), ("🪵", "Mango wood sticks (samidha)", "The fuel for the sacred fire."),
-            ("🧈", "Ghee", "Clarified butter, offered into the fire with a small spoon."), ("🌿", "Havan samagri", "A mix of herbs, grains and fragrant wood, offered by the pinch."),
-            ("⚪", "Camphor (kapur)", "Used by an adult to light the fire cleanly."), ("🥥", "Dry coconut", "For the purnahuti, the final offering."),
-            ("🏺", "Water pot (kalash)", "For achaman, sipping water to purify yourself."), ("🥄", "Small spoon (sruva)", "For pouring ghee into the fire.")],
-   "bad": [("🍽️", "Plastic plate", "Plastic must never go in the fire: it makes harmful smoke."), ("⛽", "Kerosene", "Never use fuel to light a havan. An adult uses camphor and wood."),
-           ("👟", "Shoes", "Everyone sits barefoot around the havan kund."), ("📱", "Mobile phone", "Put it away; a havan needs everyone's attention.")]},
-  "steps": [
-   ("Sit around the havan kund", "The family sits around the fire pit, ideally facing east.", "East is the direction of the rising sun, a symbol of new light."),
-   ("Achaman", "Sip a little water three times from your right palm.", "It purifies the body, speech and mind before the ceremony."),
-   ("Sankalp", "Say the purpose of the havan, for example a happy new year.", "Saying your intention focuses everyone's mind."),
-   ("Pray to Ganesha", "Begin with a prayer to Ganesha.", "Ganesha is honoured first so that everything goes smoothly."),
-   ("Light the fire", "An adult lights camphor and mango wood while mantras are said.", "Agni, the fire, is the messenger who carries offerings to the gods."),
-   ("Offer ahutis with “Swaha”", "After each mantra, everyone says “Swaha!” and offers ghee or a pinch of samagri.", "Swaha means “I offer this”."),
-   ("Purnahuti", "Everyone stands and offers the coconut, filled with ghee and samagri, into the fire.", "Purnahuti means “the complete offering”, the finish of the havan."),
-   ("Aarti", "Sing an aarti, waving a lamp.", "Thanking God with light and song."),
-   ("Shanti Path", "Chant the peace prayer: “Om Dyauh Shantih…”.", "It asks for peace in the sky, the earth, the waters, the plants and everyone."),
-   ("Prasad and blessings", "Share prasad and touch the elders' feet for blessings.", "The havan ends with sharing and respect."),
-  ],
-  "match": [("Swaha", "Said when making an offering into the fire"), ("Achaman", "Sipping water to purify yourself"), ("Purnahuti", "The final, complete offering"),
-            ("Shanti Path", "A prayer for peace everywhere"), ("Agni", "Fire, the messenger to the gods")],
- },
-}
-
+# ---------------------------------------------------------------- Pandit-ji (hands-on; steps in pandit_data.py, engine in assets/ritual.js)
 def pandit():
+    from pandit_data import game_data
     body = f'''<link rel="stylesheet" href="{root}assets/games.css">
-<div class="game card" id="pandit-app" aria-live="polite">
-  <div class="pandit-row"><div class="pandit-art">{art.pandit()}</div><div class="bubble" id="pj-say">Namaste! I'm Pandit-ji. Shall we lead a puja together? Choose one to begin.</div></div>
+<div class="game card" id="pandit-app">
+  <div class="pandit-row"><div class="pandit-art">{art.pandit()}</div><div class="bubble" id="pj-say" aria-live="polite">Namaste! I'm Pandit-ji. Shall we lead a puja together? Choose one to begin.</div></div>
   <div class="screen" data-screen="start">
     <div class="choice-grid two">
-      <button type="button" class="choice" data-ritual="puja"><span class="ci">🌼</span><b>Ganesh–Lakshmi Puja</b><small>Easy · ages 6–9 · 8 steps</small></button>
-      <button type="button" class="choice" data-ritual="havan"><span class="ci">🔥</span><b>Havan</b><small>Challenge · ages 10–15 · 10 steps</small></button>
+      <button type="button" class="choice" data-ritual="puja"><span class="ci">🪔</span><b>Ganesh–Lakshmi Puja</b><small>Easy · ages 6–9 · 8 steps</small><small>Diwali evening at home</small></button>
+      <button type="button" class="choice" data-ritual="havan"><span class="ci">🔥</span><b>Havan</b><small>Challenge · ages 10–15 · 10 steps</small><small>Sunrise on New Year’s morning</small></button>
     </div>
-    <p class="note">Three rounds: prepare the thali, put the steps in order, and match the words. Win the Junior Pandit badge!</p>
+    <p class="note">First gather what you need, then lead every step yourself: drag things into place, light the lamp (with an adult!), wave the aarti and share the prasad. A wrong choice gets a hint from Pandit-ji, never a restart.</p>
   </div>
-  <div class="screen" data-screen="round" hidden>
-    <div class="qbar"><span id="pj-title"></span><span id="pj-round"></span><span id="pj-score"></span></div>
-    <div class="progress"><i id="pj-progress"></i></div>
-    <h2 id="pj-heading"></h2><p id="pj-instr" class="muted"></p>
-    <div id="pj-stage"></div>
-    <div class="feedback" id="pj-feedback" hidden></div>
-    <div class="btn-row"><button type="button" class="btn" id="pj-check">Check</button><button type="button" class="btn alt" id="pj-next" hidden>Next round</button></div>
+  <div class="screen" data-screen="play" hidden>
+    <div class="qbar"><span id="rt-title"></span><span id="rt-where"></span><span id="rt-miss"></span></div>
+    <div class="progress"><i id="rt-progress"></i></div>
+    <div id="rt-scene"></div>
+    <div class="bubble mini" id="rt-say-m" aria-hidden="true"></div>
+    <p id="rt-ins" aria-live="polite"></p>
+    <div id="rt-choices" hidden></div>
+    <div id="rt-act" hidden></div>
+    <p id="rt-hint"></p>
+    <div id="rt-tray" aria-label="Your tray of puja things"></div>
+    <div class="btn-row"><button type="button" class="btn" id="rt-next" hidden>Next</button><button type="button" class="rt-quit" id="rt-quit">Choose a different one</button></div>
   </div>
   <div class="screen" data-screen="end" hidden>
     <h2 id="pj-end-title"></h2><p class="stars" id="pj-stars" aria-hidden="true"></p><p id="pj-end-text"></p>
@@ -277,11 +231,11 @@ def pandit():
     <div class="btn-row"><button type="button" class="btn" id="pj-again">Play again</button><button type="button" class="btn alt" id="pj-other">Try the other one</button></div>
   </div>
 </div>
-{jdata(PANDIT)}
+{jdata(game_data())}
 {safety("<p>In real life, only adults light and look after a havan fire or a diya. Sit at a safe distance, tie back long hair, and keep sleeves and paper away from flames.</p>")}
 {families('<p>Pujas and havans are done in many different ways. This game uses one common North Indian order. Your family pandit may do things in a different order, add extra steps, or use other mantras, and that is completely normal. Read more on <a href="{root}daily-puja/">Daily Puja and Prayers</a>.</p>')}'''
-    return page("pandit-ji/", "Be the Pandit-ji", M, body, lede="Lead a Ganesh–Lakshmi Puja or a havan: prepare the thali, put the steps in order and match the words.",
-                desc="A game for children: lead a Hindu puja or havan step by step.", scripts=["pandit.js"], emblem=lambda: art.pandit())
+    return page("pandit-ji/", "Be the Pandit-ji", M, body, lede="Lead a Ganesh–Lakshmi Puja or a havan with your own hands: gather what you need, light the lamp, offer flowers, wave the aarti and share the prasad.",
+                desc="A hands-on game for children: lead a Hindu puja or havan step by step, by dragging things into place.", scripts=["ritual.js"], emblem=lambda: art.pandit())
 
 # ---------------------------------------------------------------- Who Am I?
 CLUES = {
