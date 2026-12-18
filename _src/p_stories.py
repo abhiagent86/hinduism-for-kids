@@ -264,6 +264,13 @@ add(slug="shravan-kumar", title="Shravan Kumar", dev="श्रवण कुम�
 
 STORY_CAST = {'kali-raktabija': ['kali', 'durga', 'shiva'], 'sati-shakti-peethas': ['sati', 'shiva'], 'hanuman-sun': ['hanuman'], 'shravan-kumar': ['shravan'], 'krishna-vrindavan': ['krishna', 'radha'], 'mahabharata': ['arjuna'], 'prahlad-holika': ['vishnu'], 'durga-mahishasura': ['durga', 'kali'], 'ganesha-birth': ['parvati', 'ganesha', 'shiva'], 'ganesha-race': ['ganesha', 'kartikeya', 'shiva'], 'ganga-to-earth': ['ganga', 'shiva'], 'churning-ocean': ['vishnu', 'lakshmi', 'shiva'], 'parvati-shiva': ['parvati', 'shiva'], 'dhruva': ['vishnu'], 'ramayana': ['rama', 'sita', 'hanuman']}
 
+# Library order (also used for the Stories menu and the previous/next links)
+STORY_ORDER = ["ramayana", "mahabharata", "krishna-vrindavan", "ganesha-birth", "churning-ocean",
+               "hanuman-sun", "ganesha-race", "durga-mahishasura", "kali-raktabija", "sati-shakti-peethas", "parvati-shiva", "prahlad-holika",
+               "dhruva", "shravan-kumar", "ganga-to-earth"]
+assert sorted(STORY_ORDER) == sorted(x["slug"] for x in STORIES)
+STORIES.sort(key=lambda x: STORY_ORDER.index(x["slug"]))
+
 def story_page(i, s):
     prev_s = STORIES[i - 1] if i > 0 else None
     next_s = STORIES[i + 1] if i < len(STORIES) - 1 else None
