@@ -102,7 +102,7 @@ def holy_places():
     for i, (id_, name, dev, state, lat, lon, img, cap, why, what, fact, links, _off) in enumerate(PLACES, 1):
         l = " · ".join(f'<a href="{h}">{t}</a>' for t, h in links)
         dham = ' dham' if id_ in DHAM else ''
-        cards.append(f'''<article class="card place{dham}" id="{id_}"><div class="place-top">{fig(img, cap, "top" if id_ == "puri" else "", 560)}<div>
+        cards.append(f'''<article class="card place{dham}" id="{id_}"><div class="place-top">{fig(img, cap, "top" if id_ in ("puri", "rameswaram") else "", 560)}<div>
 <span class="tag">{i} · {state}</span><h3>{name} <span class="dev">{dev}</span></h3><p><b>Why it's holy:</b> {why}</p></div></div>
 <p><b>What pilgrims do:</b> {what}</p><p class="small"><b>Did you know?</b> {fact}</p><p class="small"><b>Read:</b> {l}</p></article>''')
     more = "".join(f'<div class="card more-place" id="{i}"><h3>{n}</h3><p class="small muted">{s}</p><p>{t}</p></div>' for i, n, s, t in MORE)
