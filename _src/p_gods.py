@@ -296,7 +296,6 @@ def build_page():
     ]
     rows = "".join(f'<tr><td>{s}</td><td><a href="{("#" + i) if i != "ganga" else root + "stories/ganga-to-earth/"}">{g}</a></td></tr>' for s, g, i in when)
     body = f'''<p class="intro">Hindus believe in one great reality, or supreme power, called <a href="{root}big-ideas/#brahman">Brahman</a>, worshipped in many forms. There are three principal gods, Brahma, Vishnu and Mahesh (Shiva), linked with creation, preservation and transformation. Many Hindus also believe in <a href="#mahadevi">Adi Shakti</a>, the supreme goddess power, and see her forms as the source of all energy. Here are some of the most popular gods and goddesses in Hinduism.</p>
-{TRADITIONS_CALLOUT}
 {legend_strip()}
 {toc}
 {section("family-tree", "The family tree", tree())}
@@ -305,6 +304,7 @@ def build_page():
 {section("shiva-avatars", "Shiva's avatars", shiva_avatars_html())}
 {section("mahadevi", "Mahadevi, the Great Goddess", adi_shakti_html())}
 {section("when", "Who do we pray to, and when?", f'<div class="scroll-x"><table class="plain"><thead><tr><th>When</th><th>Many families pray to</th></tr></thead><tbody>{rows}</tbody></table></div>' + families("<p>This is a general guide, not a rule. Many families have a <i>kul devta</i> or <i>kul devi</i>, a family deity honoured for generations, and some pray mostly to one form of God for everything. Ask your family who your kul devta is.</p>"))}
+{TRADITIONS_CALLOUT}
 {tryit('<p>Ready to test yourself? Play <a href="{root}who-am-i/">Who Am I?</a> and guess each god or goddess from three clues.</p>', "Play the game")}'''
     return page("gods/", "Gods and Goddesses", M, body,
                 lede="Fifteen forms of the divine, a family tree, the avatars of Vishnu and Shiva, and Mahadevi, the Great Goddess.",
