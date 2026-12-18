@@ -1,6 +1,7 @@
 """Core Beliefs: Big Ideas, Sacred Texts, Bhagavad Gita, Symbols."""
 from lib import page, fig, deeper, tryit, families, verse, section, esc, drawn
 import art
+from texts_extra import vedas_html, upanishads_html, puranas_html
 
 M = "Core Beliefs"
 root = "{root}"  # placeholder; page() swaps it for the real relative path
@@ -223,24 +224,24 @@ def big_ideas():
 def sacred_texts():
     shelves = [
         ("Shruti: “what was heard”", "The oldest and holiest texts. Hindus believe ancient sages, called <i>rishis</i>, heard these truths in deep meditation.", [
-            ("Vedas", "वेद", "#7a1f2b", "The four Vedas are among the oldest religious texts in the world, first composed more than 3,000 years ago. The <b>Rig Veda</b> has over 1,000 hymns to nature gods such as Agni (fire) and Surya (sun). The <b>Sama Veda</b> turns hymns into melodies. The <b>Yajur Veda</b> holds the words used in fire ceremonies. The <b>Atharva Veda</b> has prayers for everyday life, health and peace.", "For centuries the Vedas were passed on by memory, from teacher to student, with special techniques that keep every sound exact. UNESCO lists this tradition of Vedic chanting as part of the world's living heritage."),
-            ("Upanishads", "उपनिषद्", "#0f6e7a", "The Upanishads are the wise “thinking” part of the Vedas. They are full of conversations between teachers and students about big questions: Who am I? What is real? What happens after death? They give us the ideas of Brahman and Atman.", "The word Upanishad is often explained as “sitting down near”, because students sat close to their teacher to learn. Tradition counts 108 Upanishads; around a dozen are the most important. The Katha Upanishad tells of a boy called Nachiketa who asks Yama, the god of death, what happens after we die."),
+            ("Vedas", "वेद", "#7a1f2b", "The four Vedas are among the oldest religious texts in the world, first composed more than 3,000 years ago. The <b>Rig Veda</b> has over 1,000 hymns to nature gods such as Agni (fire) and Surya (sun). The <b>Sama Veda</b> turns hymns into melodies. The <b>Yajur Veda</b> holds the words used in fire ceremonies. The <b>Atharva Veda</b> has prayers for everyday life, health and peace.", "For centuries the Vedas were passed on by memory, from teacher to student, with special techniques that keep every sound exact. UNESCO lists this tradition of Vedic chanting as part of the world's living heritage. <a href=\"#vedas\">What each Veda covers</a>."),
+            ("Upanishads", "उपनिषद्", "#0f6e7a", "The Upanishads are the wise “thinking” part of the Vedas. They are full of conversations between teachers and students about big questions: Who am I? What is real? What happens after death? They give us the ideas of Brahman and Atman.", "The word Upanishad is often explained as “sitting down near”, because students sat close to their teacher to learn. Tradition counts 108 Upanishads; around a dozen are the most important. The Katha Upanishad tells of a boy called Nachiketa who asks Yama, the god of death, what happens after we die. <a href=\"#upanishads\">Meet eight famous Upanishads</a>."),
         ]),
         ("Smriti: “what is remembered”", "Texts written down and retold by great teachers and poets. These hold the stories most Hindu children grow up with.", [
             ("Ramayana", "रामायण", "#d9381e", "The story of Prince Rama, his wife Sita, his brother Lakshmana and the loyal Hanuman. The poet <b>Valmiki</b> wrote it in Sanskrit in about 24,000 verses, divided into seven books called <i>kandas</i>.", "Valmiki is honoured as the <i>Adi Kavi</i>, “the first poet”. The Ramayana has been retold in almost every Indian language and across South-East Asia, from Thailand to Bali. <a href=\"{root}stories/ramayana/\">Read our seven-chapter Ramayana</a>."),
             ("Mahabharata", "महाभारत", "#c8922f", "The story of two families of cousins, the Pandavas and the Kauravas, and the great war between them. It is said to have been told by the sage <b>Vyasa</b> and written down by Ganesha himself.", "With roughly 100,000 verses in 18 books, the Mahabharata is one of the longest poems ever composed. The Bhagavad Gita is a small part of it. <a href=\"{root}stories/mahabharata/\">Read the story</a>."),
             ("Bhagavad Gita", "भगवद्गीता", "#3f7d3a", "The “Song of God”: 700 verses in 18 chapters, spoken by Krishna to the warrior Arjuna on the battlefield of Kurukshetra. It explains how to do your duty with courage, love and a calm mind.", "Many Hindus read a little of the Gita every day. It is also one of the most translated books in the world. <a href=\"{root}gita/\">Read 12 verses for young minds</a>."),
-            ("Puranas", "पुराण", "#9b3442", "Books of “ancient stories” about the gods and goddesses, the creation of the world and the avatars of Vishnu. There are 18 major Puranas.", "The <b>Bhagavata Purana</b> tells of Krishna's childhood in Vrindavan. The <b>Devi Mahatmya</b>, part of the Markandeya Purana, tells how Durga defeated Mahishasura."),
+            ("Puranas", "पुराण", "#9b3442", "Books of “ancient stories” about the gods and goddesses, the creation of the world and the avatars of Vishnu. There are 18 major Puranas.", "The <b>Bhagavata Purana</b> tells of Krishna's childhood in Vrindavan. The <b>Devi Mahatmya</b>, part of the Markandeya Purana, tells how Durga defeated Mahishasura. <a href=\"#puranas\">Meet the most popular Puranas</a>."),
             ("Ramcharitmanas", "रामचरितमानस", "#f28c28", "The Ramayana retold in the 1500s by the poet-saint <b>Tulsidas</b>, in Awadhi, a language close to Hindi. It is the best-loved Rama story across North India.", "The Ramlila plays performed before Dussehra are based on it, and many homes read it aloud. The <b>Hanuman Chalisa</b>, 40 verses in praise of Hanuman, is also linked to Tulsidas."),
         ]),
     ]
     out = []
-    for title, intro, books in shelves:
+    for (title, intro, books), sid in zip(shelves, ["shruti", "smriti"]):
         cards = []
         for name, dev, col, simple, deep in books:
             cards.append(f'''<div class="card book" style="border-top:10px solid {col}">
 <h3>{name} <span class="dev">{dev}</span></h3><p>{simple}</p>{deeper(f"<p>{deep}</p>", "More about this book")}</div>''')
-        out.append(f'<section class="section"><h2>{title}</h2><p class="intro">{intro}</p><div class="grid two">{"".join(cards)}</div></section>')
+        out.append(f'<section class="section" id="{sid}"><h2>{title}</h2><p class="intro">{intro}</p><div class="grid two">{"".join(cards)}</div></section>')
     shelf_svg = '''<svg viewBox="0 0 640 150" role="img" aria-label="A bookshelf with the sacred texts on two shelves" class="shelf">
 <rect x="0" y="66" width="640" height="10" rx="3" fill="#7a3b16"/><rect x="0" y="140" width="640" height="10" rx="3" fill="#7a3b16"/>''' + \
         "".join(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{c}"/><text x="{x+w/2}" y="{y+h-10}" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="700" font-size="13" fill="#fff" transform="rotate(-90 {x+w/2} {y+h-10})">{t}</text>'
@@ -252,12 +253,16 @@ def sacred_texts():
         '<text x="360" y="44" font-family="Baloo 2, sans-serif" font-weight="800" font-size="22" fill="#7a1f2b">Shruti · heard</text><text x="360" y="120" font-family="Baloo 2, sans-serif" font-weight="800" font-size="22" fill="#7a1f2b">Smriti · remembered</text></svg>'
     body = f'''<p class="intro">Hindu sacred texts are like a huge family library built up over more than 3,000 years. Hindus sort them onto two shelves: texts that were <b>heard</b> by ancient sages, and texts that are <b>remembered</b> and retold.</p>
 <div class="card" style="margin-bottom:30px">{shelf_svg}</div>
+<ul class="toc"><li><a href="#shruti">Shruti</a></li><li><a href="#smriti">Smriti</a></li><li><a href="#vedas">The four Vedas</a></li><li><a href="#upanishads">Famous Upanishads</a></li><li><a href="#puranas">Popular Puranas</a></li></ul>
 {"".join(out)}
+{section("vedas", "The four Vedas: what each one covers", vedas_html())}
+{section("upanishads", "Famous Upanishads", upanishads_html())}
+{section("puranas", "Popular Puranas", puranas_html())}
 {deeper("<p>Historians usually date the Rig Veda to roughly 1500–1200 BCE, the main Upanishads to about 800–300 BCE, and the epics to a long period of growth over many centuries. Many Hindus hold that the Vedas are far older, or even timeless. Both views are worth knowing.</p><p>For most of history these texts lived in people's voices, not on paper. Priests, storytellers, singers and grandparents kept them alive. Today you will find them in temples, on bookshelves and on phones, in Sanskrit and in translation.</p>", "How old are these texts?")}
 {tryit("<p>Ask the oldest person in your family which story from these books they heard first as a child, and who told it to them.</p>")}'''
     return page("sacred-texts/", "Sacred Texts", M, body,
                 lede="From the ancient Vedas to the Ramcharitmanas: the books that hold Hindu wisdom and stories.",
-                desc="The Vedas, Upanishads, Ramayana, Mahabharata, Bhagavad Gita, Puranas and Ramcharitmanas explained for children.")
+                desc="The Vedas, Upanishads, Ramayana, Mahabharata, Bhagavad Gita, Puranas and Ramcharitmanas explained for children, with what each Veda covers and the most famous Upanishads and Puranas.")
 
 GITA = [
  ("2.14", "When things feel hard", "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः।\nआगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥",

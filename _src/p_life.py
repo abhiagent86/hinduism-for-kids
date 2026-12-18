@@ -211,14 +211,6 @@ DETAIL = {
    "The baby's hair is shaved off, often at a temple or by a holy river such as the Ganga at Haridwar. The hair is offered to God or to the river. Afterwards, the baby's head may be rubbed with sandalwood paste to keep it cool.",
    "It stands for a fresh, clean start in life. Many families also believe it helps healthy new hair grow.",
    "Look at your own baby photos: did you have a mundan?"),
- "karnavedha": ("Karnavedh: ear-piercing", "In early childhood; the age varies by family.",
-   "The baby's ears are pierced, often with a fine gold wire, while the family says prayers. Some families do this for both boys and girls.",
-   "Traditionally, it was believed to protect health and to make the child ready to hear holy words.",
-   "Ask an older relative whether this was done in your family."),
- "vidyarambha": ("Vidyarambh: starting to learn", "Usually around age 4 or 5, often on Basant Panchami or Vijayadashami.",
-   "The child sits in the lap of a parent, grandparent or teacher. Guided by their hand, the child writes their first letters, often <span class=\"dev\">ॐ</span> or “Shri Ganeshaya Namah”, with a finger in a plate of rice or sand. Prayers are said to Ganesha and <a href=\"{root}gods/#saraswati\">Saraswati</a>.",
-   "Learning is sacred in Hinduism. A teacher is honoured almost like God, and knowledge is a lifelong gift.",
-   "Write <span class=\"dev\">ॐ</span> in a tray of rice. It's harder than it looks!"),
  "upanayana": ("Janeu: the sacred thread ceremony", "Traditionally between about 8 and 12 years old, though many families hold it later, often just before a wedding.",
    "The child's head may be shaved, and they wear simple clothes. A pandit or the father places a thread of three strands over the left shoulder and across the body. The child is taught the <a href=\"{root}daily-puja/#mantras\">Gayatri Mantra</a> and promises to study and live well. In the old days, this was the start of life as a student with a guru.",
    "The three strands are often explained as three promises: to respect knowledge, parents and teachers, and society. The ceremony is called a “second birth”, into learning.",
@@ -252,13 +244,13 @@ def samskaras():
 </style>
 <p class="intro">Hindus mark the big moments of life with ceremonies called <b>samskaras</b> <span class="dev">(संस्कार)</span>. The word means something like “shaping” or “polishing”: each one helps shape a good life. Traditional texts list sixteen, from before birth to after death.</p>
 {section("path", "The journey of life: 16 samskaras", "".join(path) + '<p class="note">The old texts don\'t all list exactly the same sixteen, and most families today keep only some of them. This is one common list.</p>' + anchors)}
-{section("closer", "Seven samskaras you might see", "".join(detail_cards))}
+{section("closer", "Five samskaras you might see", "".join(detail_cards))}
 {deeper(f'''<p><b>Antyeshti</b>, “the last offering”, is the samskara at the end of life. Hindus usually cremate the body, often by a river, and the eldest son or another close relative lights the fire. Hindus believe the body returns to the <a href="{root}big-ideas/#elements">five elements</a> it came from, while the soul, the <a href="{root}big-ideas/#atman">Atman</a>, continues its journey. The ashes are later placed in a holy river such as the Ganga.</p>
 <p>For about thirteen days afterwards, the family stays together, prays, and receives visitors who come to comfort them. Each year, many families remember their ancestors with prayers and food offerings called <b>shraddha</b>, especially during the fortnight of <b>Pitru Paksha</b>. These customs help the family to grieve and to remember with love.</p>''', "The last samskara")}
 {families("<p>Which samskaras a family keeps, and how, varies a great deal between regions and communities. Your parents and grandparents are the best people to tell you which ones your family has celebrated, and they may have photos!</p>")}'''
     return page("samskaras/", "Life's Special Moments", "Core Beliefs", body, emblem=lambda: art.kalash("ks"),
-                lede="The 16 samskaras that mark a Hindu life, from before birth to the very end, with seven explained up close.",
-                desc="The 16 Hindu samskaras explained for children, including naming, mundan, Vidyarambh, the sacred thread and the wedding.")
+                lede="The 16 samskaras that mark a Hindu life, from before birth to the very end, with five explained up close.",
+                desc="The 16 Hindu samskaras explained for children, including naming, the first taste of rice, mundan, the sacred thread and the wedding.")
 
 # ---------------------------------------------------------------- Values
 VALUES = [
