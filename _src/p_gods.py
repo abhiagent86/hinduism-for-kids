@@ -288,7 +288,7 @@ def build_page():
         ("Before bathing in a holy river", "Ganga Maa", "ganga"),
     ]
     rows = "".join(f'<tr><td>{s}</td><td><a href="{("#" + i) if i != "ganga" else root + "stories/ganga-to-earth/"}">{g}</a></td></tr>' for s, g, i in when)
-    body = f'''<p class="intro">Hindus believe in one great reality, or supreme power, called <a href="{root}big-ideas/#brahman">Brahman</a>, worshipped in many forms. There are three principal gods, Brahma, Vishnu and Mahesh (Shiva), linked with creation, preservation and transformation. Some Hindus also believe in <a href="#mahadevi">Adi Shakti</a>, the supreme goddess power, and see her forms as the source of all energy. Here are some of the most popular gods and goddesses in Hinduism.</p>
+    body = f'''<p class="intro">Hindus believe in one great reality, or supreme power, called <a href="{root}big-ideas/#brahman">Brahman</a>, worshipped in many forms. There are three principal gods, Brahma, Vishnu and Mahesh (Shiva), linked with creation, preservation and transformation. Many Hindus also believe in <a href="#mahadevi">Adi Shakti</a>, the supreme goddess power, and see her forms as the source of all energy. Here are some of the most popular gods and goddesses in Hinduism.</p>
 {toc}
 {section("family-tree", "The family tree", tree())}
 {section("meet", "Meet the gods and goddesses", cards)}
