@@ -95,7 +95,22 @@ def nav(root, current_path, current_menu):
     return f'''<nav class="site-nav" aria-label="Main"><div class="nav-in">
 <a class="brand" href="{root}">{brand_svg}Hinduism <span>for Kids</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menus">Menu</button>
-<ul class="menus" id="menus">{"".join(items)}</ul></div></nav>'''
+<ul class="menus" id="menus">{"".join(items)}</ul></div></nav>
+{tabs(root, current_path)}'''
+
+def tabs(root, current_path):
+    """A bar under the header with every key section, one tap away (scrolls sideways on phones). Groups never split across lines."""
+    def link(t, p):
+        cur = p == current_path or (p == "stories/" and current_path.startswith("stories/"))
+        dp = f' data-p="{p}"' if p else ""
+        return f'<a href="{root}{p}"{dp}{" aria-current=" + chr(34) + "page" + chr(34) if cur else ""}>{esc(SHORT.get(t, t))}</a>'
+    lis = [f'<li>{link("Home", "")}</li>']
+    for label, target in MENUS:
+        if isinstance(target, str):
+            lis.append(f'<li>{link(label, target)}</li>')
+        else:
+            lis.append(f'<li class="grp"><span class="tab-group" aria-hidden="true">{esc(SHORT.get(label, label))}</span>' + "".join(link(sl, sp) for sl, sp, _ in target) + '</li>')
+    return f'<nav class="tabs" aria-label="Key sections"><ul>{"".join(lis)}</ul></nav>'
 
 SHORT = {"Daily Puja and Prayers": "Daily Puja", "Life's Special Moments": "Samskaras", "Values to Live By": "Values", "Gods and Goddesses": "Gods & Goddesses"}
 

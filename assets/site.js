@@ -64,7 +64,8 @@ window.HFK = (function () {
   HFK.quest = { quests: QS, mode: MODE, stages: Q, isDone: isDone, counts: counts, next: next };
 
   /* Ticks beside pages already read, in the menu dropdowns. */
-  document.querySelectorAll('.site-nav a[data-p]').forEach(function (a) { if (HFK.get('read:' + a.dataset.p, false)) a.classList.add('read'); });
+  document.querySelectorAll('.site-nav a[data-p], .tabs a[data-p]').forEach(function (a) { if (HFK.get('read:' + a.dataset.p, false)) a.classList.add('read'); });
+  (function () { var bar = document.querySelector('.tabs'), cur = bar && bar.querySelector('a[aria-current]'); if (bar && cur && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = cur.offsetLeft - 16; })();
 
   /* Story library: tick stories already read. */
   document.querySelectorAll('.tiles a[href*="stories/"]').forEach(function (a) {
@@ -98,7 +99,7 @@ window.HFK = (function () {
       } else {
         nx.innerHTML = '🎉 You have completed the whole ' + qt + '! <a href="' + ROOT + '#quest">Get your certificate</a>';
       }
-      document.querySelectorAll('.site-nav a[data-p="' + p + '"]').forEach(function (a) { a.classList.toggle('read', on); });
+      document.querySelectorAll('.site-nav a[data-p="' + p + '"], .tabs a[data-p="' + p + '"]').forEach(function (a) { a.classList.toggle('read', on); });
     }
     btn.addEventListener('click', function () { HFK.set('read:' + p, !HFK.get('read:' + p, false)); paint(); });
     paint();
