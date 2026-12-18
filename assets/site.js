@@ -54,6 +54,11 @@ window.HFK = (function () {
   var Q = QS[MODE].stages;
   var css = document.querySelector('link[rel=stylesheet][href*="assets/style.css"]');
   var ROOT = css ? css.getAttribute('href').replace(/assets\/style\.css.*$/, '') : '';
+  var BADGES = window.HFK_BADGES || [];
+  function badgeInfo(k) { for (var i = 0; i < BADGES.length; i++) if (BADGES[i].k === k) return BADGES[i]; return null; }
+  /* The medal picture for a badge key, e.g. 'pandit:puja'; used by the games' winning screens too. */
+  HFK.root = ROOT;
+  HFK.badgeImg = function (k, cls) { var b = badgeInfo(k); return b ? '<img class="' + (cls || 'won-medal') + '" src="' + ROOT + 'assets/badges/' + b.s + '.svg" alt="' + esc(b.name) + ' badge">' : ''; };
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
   function isDone(it) { return it.t === 'read' ? !!HFK.get('read:' + it.p, false) : !!HFK.get('badge:' + it.k, false); }
   function href(it) { return ROOT + (it.t === 'read' ? it.p : it.href); }
@@ -136,8 +141,9 @@ window.HFK = (function () {
       var d = s.items.filter(isDone).length, all = d === s.items.length;
       var isOpen = open[s.id] || (n && n.stage === s);
       var items = s.items.map(function (it) {
-        var ok = isDone(it);
-        return '<li class="' + (ok ? 'ok' : '') + '"><span class="mk" aria-hidden="true">' + (ok ? '✓' : '') + '</span><a href="' + href(it) + '">' + esc(it.label) + '</a>' + (ok ? '<span class="sr"> (done)</span>' : '') + '</li>';
+        var ok = isDone(it), b = it.t === 'badge' && badgeInfo(it.k);
+        var mk = b ? '<img class="mk-b' + (ok ? '' : ' todo') + '" src="' + ROOT + 'assets/badges/' + b.s + '.svg" alt="">' : '<span class="mk" aria-hidden="true">' + (ok ? '✓' : '') + '</span>';
+        return '<li class="' + (ok ? 'ok' : '') + (b ? ' is-badge' : '') + '">' + mk + '<a href="' + href(it) + '">' + esc(it.label) + '</a>' + (ok ? '<span class="sr"> (done)</span>' : '') + '</li>';
       }).join('');
       return '<details class="stage' + (all ? ' complete' : '') + '" data-id="' + s.id + '"' + (isOpen ? ' open' : '') + '><summary>' +
         '<span class="st-n">' + (all ? '✓' : (i + 1)) + '</span><span class="st-ic" aria-hidden="true">' + s.icon + '</span>' +
@@ -145,6 +151,7 @@ window.HFK = (function () {
         '<span class="st-p">' + d + ' / ' + s.items.length + '</span><i class="st-bar"><b style="width:' + (d / s.items.length * 100) + '%"></b></i></summary>' +
         '<ul class="st-items">' + items + '</ul></details>';
     }).join('');
+    renderBadges();
     var nx = document.getElementById('q-next');
     nx.innerHTML = n ? '<b>Your next step:</b> <a class="btn alt" href="' + href(n.item) + '">' + esc(n.item.label) + ' →</a>'
                      : '<b>🎉 ' + esc(QS[MODE].title) + ' complete!</b> ' + (MODE === 'easy' ? '<button class="btn alt" type="button" id="go-hard">Start the Challenge quest →</button>' : 'Every page read and every activity finished.');
@@ -159,6 +166,21 @@ window.HFK = (function () {
       document.getElementById('cert-name').textContent = HFK.get('name', '') || 'A brave young seeker';
       if (QS[MODE].cert) { document.getElementById('cert-text').innerHTML = QS[MODE].cert; document.getElementById('cert-rank').textContent = QS[MODE].certRank; }
     }
+  }
+  var FRESH = null; /* badges won since the last visit to the home page: worked out once per visit */
+  function renderBadges() {
+    var list = document.getElementById('bs-list'); if (!list || !BADGES.length) return;
+    if (FRESH === null) { FRESH = {}; BADGES.forEach(function (b) { if (HFK.get('badge:' + b.k, false) && !HFK.get('badgeSeen:' + b.k, false)) { FRESH[b.k] = 1; HFK.set('badgeSeen:' + b.k, true); } }); }
+    var won = 0;
+    list.innerHTML = BADGES.map(function (b) {
+      var ok = !!HFK.get('badge:' + b.k, false), isNew = ok && !!FRESH[b.k];
+      if (ok) won++;
+      return '<li class="bdg' + (ok ? ' won' : '') + (isNew ? ' new' : '') + '"><a href="' + ROOT + b.href + '">' +
+        (isNew ? '<span class="bdg-new">New!</span>' : '') +
+        '<img src="' + ROOT + 'assets/badges/' + b.s + '.svg" alt=""><b>' + esc(b.name) + '</b><small>' + (ok ? 'Won!' : esc(b.how)) + '</small>' +
+        '<span class="sr">' + (ok ? ' (badge won)' : ' (not won yet)') + '</span></a></li>';
+    }).join('');
+    document.getElementById('bs-count').innerHTML = '<b>' + won + '</b> of ' + BADGES.length + ' won' + (won === BADGES.length ? ' 🎉' : '');
   }
   render();
   var nameIn = document.getElementById('cert-input');

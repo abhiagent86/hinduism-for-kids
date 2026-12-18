@@ -2,6 +2,7 @@
    1. Gather: drag the right things onto the thali or mat (wrong things bounce back, with a reason).
    2. For each step: choose what comes next (a wrong choice gives a hint, never a restart),
       then do it in the scene: drag items onto glowing spots, tap, choose, or circle the aarti. */
+function medal(k) { return (window.HFK && HFK.badgeImg && HFK.badgeImg(k)) || '🏅 '; }
 (function () {
   var app = document.getElementById('pandit-app');
   if (!app) return;
@@ -348,7 +349,7 @@
     $('pj-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
     $('pj-end-title').textContent = R.doneTitle;
     $('pj-end-text').innerHTML = (m === 0 ? 'Not a single mistake!' : 'You made ' + m + ' mistake' + (m > 1 ? 's' : '') + ' along the way.') +
-      '<br>🏅 <b>Junior Pandit badge won</b> for the ' + esc(R.title) + '. It is now on the home page.';
+      medal(R.badge) + '<b>Junior Pandit badge won</b> for the ' + esc(R.title) + '. It is now on the home page.';
     $('pj-why').innerHTML = '<h3>The steps, and why we do them</h3><ul class="why-list">' + R.steps.map(function (s, n) { return '<li><b>' + (n + 1) + '. ' + esc(s.t) + ':</b> ' + esc(s.why) + '</li>'; }).join('') + '</ul>';
     say(R.endSay);
     show('end');

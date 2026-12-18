@@ -492,3 +492,29 @@ figure.drawn figcaption{font:700 .9rem var(--font-display);color:var(--maroon);m
 
 /* Temples around the world: two columns, an odd last card sits centred */
 @media (min-width:760px){.grid.world{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.world>.card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}}
+
+/* Badges: the home-page shelf, medals in the quest map, and the medal on a game's winning screen */
+.badge-shelf{margin-top:14px}
+.bs-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bs-head h3{margin:0;font:800 1.35rem var(--font-display);color:var(--maroon)}
+.bs-head p{margin:0;color:var(--ink-soft)}
+.bs-head p b{color:var(--maroon);font-size:1.15rem}
+.bs-intro{margin:4px 0 12px;color:var(--ink-soft);font-size:.95rem}
+.bs-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+@media (max-width:520px){.bs-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bdg a{padding:8px 4px 10px}.bdg img{width:52px;height:63px}.bdg b{font-size:.82rem}.bdg small{font-size:.72rem}}
+.bdg a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 6px 12px;border-radius:16px;text-decoration:none;color:var(--ink);background:var(--paper-2);border:2px solid transparent;height:100%;box-sizing:border-box}
+.bdg img{width:68px;height:82px;filter:grayscale(1);opacity:.42;transition:transform .2s}
+.bdg b{font:800 .92rem/1.15 var(--font-display);color:var(--ink-soft)}
+.bdg small{font-size:.78rem;line-height:1.25;color:var(--ink-soft)}
+.bdg.won a{background:#fff6dc;border-color:#f2c14e;box-shadow:0 4px 14px rgba(217,146,26,.25)}
+.bdg.won img{filter:none;opacity:1;filter:drop-shadow(0 3px 6px rgba(185,134,31,.45))}
+.bdg.won b{color:var(--maroon)}
+.bdg.won small{color:#2e7d32;font-weight:800}
+.bdg a:hover img,.bdg a:focus-visible img{transform:scale(1.08) rotate(-4deg)}
+.bdg-new{position:absolute;z-index:2;top:6px;right:6px;box-shadow:0 2px 6px rgba(0,0,0,.2);background:var(--vermilion);color:#fff;font:800 .72rem var(--font-display);padding:2px 8px;border-radius:999px}
+.bdg.new img{animation:medal-pop .9s cubic-bezier(.3,1.6,.5,1)}
+.st-items .mk-b{flex:none;width:24px;height:29px;margin:-2px 0}
+.st-items .mk-b.todo{filter:grayscale(1);opacity:.45}
+.won-medal{display:block;width:112px;height:auto;margin:8px auto 6px;filter:drop-shadow(0 4px 10px rgba(185,134,31,.5));animation:medal-pop .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes medal-pop{0%{transform:scale(.3) rotate(-20deg)}70%{transform:scale(1.1) rotate(6deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.won-medal,.bdg.new img{animation:none}}

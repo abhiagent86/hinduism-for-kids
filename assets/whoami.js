@@ -1,4 +1,5 @@
 /* Who Am I? Guess the god or goddess from story, symbol and festival clues. */
+function medal(k) { return (window.HFK && HFK.badgeImg && HFK.badgeImg(k)) || '🏅 '; }
 (function () {
   var app = document.getElementById('who-app');
   if (!app) return;
@@ -98,7 +99,7 @@
     var newBest = store.best('whoami:' + level, score);
     var won = score >= 20;
     if (won) store.set('badge:whoami', true);
-    $('w-end-text').innerHTML = (won ? '🏅 <b>Story Detective badge won!</b> It is now on the home page. ' : 'Score 20 or more to win the Story Detective badge. ') + (newBest ? 'That is your best score so far.' : '');
+    $('w-end-text').innerHTML = (won ? medal('whoami') + '<b>Story Detective badge won!</b> It is now on the home page. ' : 'Score 20 or more to win the Story Detective badge. ') + (newBest ? 'That is your best score so far.' : '');
     show('end');
   }
 })();

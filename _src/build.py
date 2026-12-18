@@ -26,6 +26,8 @@ def write_assets():
             {"src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
             {"src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]},
         indent=1, ensure_ascii=False))
+    import badges
+    badges.write(lib.ROOT_OUT)
     import art_figs
     os.makedirs(os.path.join(a, "gods"), exist_ok=True)
     # head-and-shoulders crops of each full figure, for small round thumbnails

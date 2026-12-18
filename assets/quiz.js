@@ -1,4 +1,5 @@
 /* Quizzes: five topics plus a Grand Quiz, at two levels. */
+function medal(k) { return (window.HFK && HFK.badgeImg && HFK.badgeImg(k)) || '🏅 '; }
 (function () {
   var app = document.getElementById('quiz-app');
   if (!app) return;
@@ -94,7 +95,7 @@
     var badge = pct >= 0.8;
     if (badge) store.set('badge:quiz:' + topic, true);
     $('end-title').textContent = 'You scored ' + score + ' out of ' + n + '!';
-    $('end-text').innerHTML = (badge ? '🏅 <b>Badge won!</b> It is now on the home page. ' : 'Score ' + Math.ceil(n * 0.8) + ' or more to win this badge. ') + (newBest ? 'That is your best score so far.' : '');
+    $('end-text').innerHTML = (badge ? medal('quiz:' + topic) + '<b>Badge won!</b> It is now on the home page. ' : 'Score ' + Math.ceil(n * 0.8) + ' or more to win this badge. ') + (newBest ? 'That is your best score so far.' : '');
     var rev = $('end-review');
     if (missed.length) {
       rev.innerHTML = '<h3>Questions to look at again</h3><ul class="review">' + missed.map(function (m) {
