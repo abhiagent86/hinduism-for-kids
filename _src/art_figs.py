@@ -715,9 +715,64 @@ def yudhishthira():
                   over=_dog(238, 326, 0.95))
 
 
+def _puller(x, yf, f, deva, rope_y):
+    """A small figure pulling the serpent rope. f=+1 faces right (leans back left), f=-1 faces left."""
+    skin, out = ("#f2c8a4", "#b98a64") if deva else ("#6b5fa8", "#463d78")
+    cloth = "#ffcf3f" if deva else "#c8102e"
+    hx, hy = x - 4 * f, yf - 40                      # hips
+    sx, sy = x - 12 * f, yf - 74                     # shoulders, leaning back
+    hd = (x - 15 * f, yf - 90)                       # head
+    hand = (x + 16 * f, rope_y)
+    g = [f'<path d="M{hx} {hy} L{x - 16*f} {yf} M{hx} {hy} L{x + 10*f} {yf - 2}" stroke="{skin}" stroke-width="7" stroke-linecap="round"/>',
+         f'<path d="M{hx - 9} {hy - 4} h18 l-2 16 h-14Z" fill="{cloth}" stroke="{shade(cloth, .7)}" stroke-width="1"/>',
+         f'<path d="M{hx} {hy} L{sx} {sy}" stroke="{skin}" stroke-width="14" stroke-linecap="round"/>',
+         f'<path d="M{sx} {sy + 2} L{hand[0]} {hand[1]}" stroke="{skin}" stroke-width="6" stroke-linecap="round"/>',
+         f'<path d="M{sx - 2*f} {sy + 8} L{hand[0] - 6*f} {hand[1] + 2}" stroke="{shade(skin, .85)}" stroke-width="6" stroke-linecap="round"/>',
+         f'<circle cx="{hd[0]}" cy="{hd[1]}" r="10" fill="{skin}" stroke="{out}" stroke-width="1.4"/>',
+         f'<circle cx="{hd[0] + 4*f}" cy="{hd[1] - 1}" r="1.6" fill="#1d1410"/>']
+    if deva:
+        g.append(f'<path d="M{hd[0]-8} {hd[1]-7} L{hd[0]-6} {hd[1]-20} L{hd[0]-2} {hd[1]-12} L{hd[0]} {hd[1]-22} L{hd[0]+2} {hd[1]-12} L{hd[0]+6} {hd[1]-20} L{hd[0]+8} {hd[1]-7}Z" fill="{GOLD}" stroke="{GOLD_D}" stroke-width="1"/>')
+    else:
+        g.append(f'<path d="M{hd[0]-10} {hd[1]-2} L{hd[0]-14} {hd[1]-14} L{hd[0]-6} {hd[1]-9} L{hd[0]-4} {hd[1]-18} L{hd[0]+1} {hd[1]-10} L{hd[0]+6} {hd[1]-18} L{hd[0]+7} {hd[1]-9} L{hd[0]+14} {hd[1]-14} L{hd[0]+10} {hd[1]-2}Z" fill="#1d1410"/>'
+                 f'<path d="M{hd[0]-7} {hd[1]-8} q-5 -8 -2 -12 M{hd[0]+7} {hd[1]-8} q5 -8 2 -12" stroke="#f4efe2" stroke-width="2.4" fill="none" stroke-linecap="round"/>')
+    return "".join(g)
+
+def manthan():
+    """Samudra Manthan: Vasuki wound round Mount Mandara, asuras pulling the head, devas the tail, over the ocean of milk."""
+    u = "sm"
+    sea = ('<path d="M20 286 C50 278 70 294 100 286 C130 278 170 294 200 286 C230 278 260 294 284 286 V364 H20Z" fill="#f6f2e4"/>'
+           + "".join(f'<path d="M{20 + k*44} {y} q11 -7 22 0 q11 7 22 0" stroke="#bcd9e8" stroke-width="2.4" fill="none"/>' for y in (302, 322, 342) for k in range(6)))
+    shore = ('<path d="M20 280 C40 270 80 272 104 284 L104 298 L20 298Z" fill="#a8977f" stroke="#6b5d4e" stroke-width="1.4"/>'
+             '<path d="M196 284 C220 272 260 270 284 280 L284 298 L196 298Z" fill="#a8977f" stroke="#6b5d4e" stroke-width="1.4"/>')
+    mountain = ('<path d="M150 62 C142 84 132 116 126 156 C120 200 116 248 110 304 L190 304 C184 248 180 200 174 156 C168 116 158 84 150 62Z" fill="#9b8b78" stroke="#6b5d4e" stroke-width="2"/>'
+                '<path d="M150 62 C146 72 142 82 140 92 C146 88 154 88 160 92 C158 82 154 72 150 62Z" fill="#f4f1ea"/>'
+                '<path d="M140 120 l6 10 M158 140 l-5 12 M134 180 l7 8 M164 262 l-6 10 M128 270 l8 6" stroke="#7a6b5a" stroke-width="2"/>'
+                + "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#4f8f3a"/>' for x, y, r in [(142, 108, 5), (160, 124, 4), (132, 150, 5), (170, 168, 4), (124, 274, 5), (178, 280, 5)]))
+    body = ("M50 150 C40 176 52 204 70 204 L126 204 Q150 198 174 188 L128 232 Q152 228 176 222 L262 214")
+    snake_back = (f'<path d="{body}" stroke="#1f5a22" stroke-width="15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>'
+                  f'<path d="{body}" stroke="#3f8f3a" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>'
+                  f'<path d="{body}" stroke="#cfe07a" stroke-width="2.4" stroke-dasharray="4 7" fill="none"/>')
+    front = "M122 205 Q150 198 176 188 M126 233 Q152 228 178 222"
+    snake_front = (f'<path d="{front}" stroke="#1f5a22" stroke-width="15" fill="none" stroke-linecap="round"/>'
+                   f'<path d="{front}" stroke="#3f8f3a" stroke-width="11" fill="none" stroke-linecap="round"/>'
+                   f'<path d="{front}" stroke="#cfe07a" stroke-width="2.4" stroke-dasharray="4 7" fill="none"/>')
+    tail = '<path d="M260 214 C272 212 276 200 270 194" stroke="#1f5a22" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M260 214 C272 212 276 200 270 194" stroke="#3f8f3a" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    head = ('<g transform="translate(52 142)"><path d="M0 -20 C14 -20 18 -4 14 8 C10 16 -10 16 -14 8 C-18 -4 -14 -20 0 -20Z" fill="#3f8f3a" stroke="#1f5a22" stroke-width="2"/>'
+            '<path d="M0 -14 C7 -14 9 -4 7 4 C4 9 -4 9 -7 4 C-9 -4 -7 -14 0 -14Z" fill="#cfe07a"/>'
+            '<circle cx="-4" cy="-6" r="2" fill="#1d1410"/><circle cx="4" cy="-6" r="2" fill="#1d1410"/><path d="M0 10 v6 l-3 3 M0 16 l3 3" stroke="#d0162b" stroke-width="1.6" fill="none"/>'
+            f'<path d="M-9 -20 L-7 -30 L-3 -24 L0 -32 L3 -24 L7 -30 L9 -20Z" fill="{GOLD}" stroke="{GOLD_D}" stroke-width="1"/></g>')
+    pot = (f'<circle cx="150" cy="330" r="26" fill="#fff3b0" opacity=".7"/><path d="M140 322 C130 328 132 344 150 346 C168 344 170 328 160 322Z" fill="{GOLD}" stroke="{GOLD_D}" stroke-width="1.6"/>'
+           f'<rect x="143" y="315" width="14" height="8" rx="2" fill="{GOLD}" stroke="{GOLD_D}"/><ellipse cx="150" cy="315" rx="9" ry="2.6" fill="#ffe9a3"/>')
+    people = (_puller(74, 284, 1, False, 205) + _puller(104, 284, 1, False, 205)
+              + _puller(206, 284, -1, True, 220) + _puller(238, 284, -1, True, 216))
+    return (frame_open(u, "#1f5f8f", "#cfe8f5", "#ffe28a") + sea + shore + snake_back + mountain + snake_front + tail + head + people + pot
+            + '<text x="80" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#463d78" font-family="Baloo 2, sans-serif">ASURAS</text>'
+            + '<text x="226" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#8a6a12" font-family="Baloo 2, sans-serif">DEVAS</text>'
+            + frame_close(u))
+
 FIGS = {"ganesha": ganesha, "shiva": shiva, "parvati": parvati, "vishnu": vishnu, "lakshmi": lakshmi, "brahma": brahma,
         "saraswati": saraswati, "rama": rama, "sita": sita, "hanuman": hanuman, "krishna": krishna, "radha": radha,
-        "durga": durga, "kali": kali, "ganga": ganga, "kartikeya": kartikeya, "shravan": shravan, "sati": sati, "arjuna": arjuna, "bhima": bhima, "karna": karna, "duryodhana": duryodhana, "bhishma": bhishma, "draupadi": draupadi, "yudhishthira": yudhishthira}
+        "durga": durga, "kali": kali, "ganga": ganga, "kartikeya": kartikeya, "shravan": shravan, "sati": sati, "arjuna": arjuna, "bhima": bhima, "karna": karna, "duryodhana": duryodhana, "bhishma": bhishma, "draupadi": draupadi, "yudhishthira": yudhishthira, "manthan": manthan}
 
 
 def adishakti_emblem(size=120):

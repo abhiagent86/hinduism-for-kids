@@ -262,7 +262,7 @@ add(slug="shravan-kumar", title="Shravan Kumar", dev="श्रवण कुम�
            "In India, someone who looks after their parents with great devotion is still called “a real Shravan Kumar”."),
     source="Valmiki Ramayana, Ayodhya Kanda")
 
-STORY_CAST = {'kali-raktabija': ['kali', 'durga', 'shiva'], 'sati-shakti-peethas': ['sati', 'shiva'], 'hanuman-sun': ['hanuman'], 'shravan-kumar': ['shravan'], 'krishna-vrindavan': ['krishna', 'radha'], 'mahabharata': ['arjuna'], 'prahlad-holika': ['vishnu'], 'durga-mahishasura': ['durga', 'kali'], 'ganesha-birth': ['parvati', 'ganesha', 'shiva'], 'ganesha-race': ['ganesha', 'kartikeya', 'shiva'], 'ganga-to-earth': ['ganga', 'shiva'], 'churning-ocean': ['vishnu', 'lakshmi', 'shiva'], 'parvati-shiva': ['parvati', 'shiva'], 'dhruva': ['vishnu'], 'ramayana': ['rama', 'sita', 'hanuman']}
+STORY_CAST = {'kali-raktabija': ['kali', 'durga', 'shiva'], 'sati-shakti-peethas': ['sati', 'shiva'], 'hanuman-sun': ['hanuman'], 'shravan-kumar': ['shravan'], 'krishna-vrindavan': ['krishna', 'radha'], 'mahabharata': ['arjuna'], 'prahlad-holika': ['vishnu'], 'durga-mahishasura': ['durga', 'kali'], 'ganesha-birth': ['parvati', 'ganesha', 'shiva'], 'ganesha-race': ['ganesha', 'kartikeya', 'shiva'], 'ganga-to-earth': ['ganga', 'shiva'], 'churning-ocean': ['manthan'], 'parvati-shiva': ['parvati', 'shiva'], 'dhruva': ['vishnu'], 'ramayana': ['rama', 'sita', 'hanuman']}
 
 # Library order (also used for the Stories menu and the previous/next links)
 STORY_ORDER = ["ramayana", "mahabharata", "krishna-vrindavan", "ganesha-birth", "churning-ocean",
