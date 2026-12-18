@@ -379,9 +379,6 @@ SYMBOLS = [
  ("rudraksha", "Rudraksha", "रुद्राक्ष", art.rudraksha, "Rudraksha beads are the dried seeds of a tree that grows in the foothills of the Himalayas. The name means “the eye of Rudra”, another name for Shiva. An old story says the first rudraksha trees grew from the tears of compassion Shiva shed after a long, deep meditation.",
   "Shiva is often shown wearing rudraksha around his neck and arms, and so are many sadhus and pandits. People use a <i>mala</i> of 108 beads to count prayers such as <i>Om Namah Shivaya</i>: one bead for each time they say it.",
   "Each bead has natural lines running from top to bottom, called <i>mukhi</i> or “faces”. Most beads have five; beads with one face are very rare. A mala usually has 108 beads plus one larger “guru” bead, which you don’t cross: when you reach it, you turn the mala around and go back. 108 is a sacred number in Hinduism."),
- ("ghanta", "Ghanta (bell)", "घंटा", lambda: art.bell("sb"), "Temple visitors ring a bell as they enter. Its clear sound is said to wake up the mind, drive away distracting thoughts and announce that you have come to meet God.",
-  "Big bells hang at temple entrances; small hand bells are rung during aarti at home.",
-  "Many temple bells have a small figure on the handle, often Garuda (Vishnu's eagle) or Nandi (Shiva's bull). Ringing the bell is one of the first steps of a <a href=\"{root}mandir/\">temple visit</a>."),
 ]
 
 def symbols():
@@ -391,12 +388,12 @@ def symbols():
         cards.append(f'''<div class="card sym-card" id="{id_}"><div class="sym-art">{svg}</div>
 <h3>{name} <span class="dev">{dev}</span></h3><p>{what}</p><p class="small"><b>Where you'll see it:</b> {where}</p>{deeper(f"<p>{deep}</p>")}</div>''')
     body = f'''<style>.sym-art{{display:grid;place-items:center;height:130px;background:var(--paper-2);border-radius:14px;margin-bottom:12px}}.sym-art svg{{max-height:110px;width:auto}}</style>
-<p class="intro">Symbols are pictures that hold big ideas. You'll see these eleven everywhere: in temples, at home, at weddings and at festivals.</p>
+<p class="intro">Symbols are pictures that hold big ideas. You'll see these ten everywhere: in temples, at home, at weddings and at festivals.</p>
 <div class="grid">{"".join(cards)}</div>
-{tryit("<p>Go on a symbol hunt around your home or the next temple you visit. How many of these eleven can you spot? Draw the ones you find.</p>", "Symbol hunt")}'''
+{tryit("<p>Go on a symbol hunt around your home or the next temple you visit. How many of these ten can you spot? Draw the ones you find.</p>", "Symbol hunt")}'''
     return page("symbols/", "Symbols", "Day to Day Life", body, emblem=lambda: art.om(),
                 lede="Om, the swastika, the lotus, the tilak, the rudraksha and more: what they mean and where you'll find them.",
-                desc="Eleven Hindu symbols explained for children, from Om and the lotus to the rudraksha mala.")
+                desc="Ten Hindu symbols explained for children, from Om and the lotus to the rudraksha mala.")
 
 def build():
     return [big_ideas(), sacred_texts(), gita(), symbols()]

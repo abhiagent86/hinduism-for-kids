@@ -117,7 +117,7 @@ Q = {
    ("What is the most sacred sound in Hinduism?", ["Om", "Swaha", "Namaste", "Jai"], "Om is the sound of the universe; most mantras begin with it."),
    ("Which flower grows in muddy water but stays clean and beautiful?", ["Lotus", "Rose", "Marigold", "Jasmine"], "The lotus reminds Hindus to stay pure even when life is messy."),
    ("Which sacred beads are linked to Shiva and said to have grown from his tears?", ["Rudraksha", "Tulsi", "Kumkum", "Akshat"], "Rudraksha means “the eye of Rudra”, another name for Shiva."),
-   ("What is the small lamp lit during puja called?", ["Diya", "Kalash", "Shankh", "Ghanta"], "A diya is a little lamp with a wick in oil or ghee."),
+   ("What is the small lamp lit during puja called?", ["Diya", "Kalash", "Shankh", "Tulsi"], "A diya is a little lamp with a wick in oil or ghee."),
    ("Which festival is the festival of lights?", ["Diwali", "Holi", "Lohri", "Raksha Bandhan"], "Diwali celebrates Rama's return to Ayodhya."),
    ("Which festival is celebrated with colours?", ["Holi", "Diwali", "Janmashtami", "Chhath"], "Holi is spring's festival of colours."),
    ("On Raksha Bandhan, what do sisters tie on their brothers' wrists?", ["A rakhi", "A janeu", "A mala", "A garland"], "The rakhi is a thread of love and protection."),
