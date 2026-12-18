@@ -13,21 +13,25 @@ def temple_diagram():
     # Elevation of a North Indian (Nagara) temple with labelled parts.
     ribs = "".join(f'<path d="M{330+i*2.2:.1f} {380-i*22} Q420 {372-i*22} {510-i*2.2:.1f} {380-i*22}" stroke="#b97a35" stroke-width="2" fill="none"/>' for i in range(1, 11))
     mini = "".join(f'<path d="M{x} 380 L{x} 330 Q{x+20} 300 {x+40} 330 L{x+40} 380Z" fill="#e7b36a" stroke="#b97a35" stroke-width="1.5"/>' for x in (300, 500))
+    # Each label: the leader's points (first = the part it names), then where the label sits.
+    # Right-hand labels: a horizontal line out of the drawing, one short bend into the label.
+    # Left-hand labels: a straight vertical line down from under the label to the part.
     labels = [
-        (420, 34, 560, 40, "1", "Dhwaja", "flag"),
-        (420, 74, 560, 82, "2", "Kalash", "golden pot on top"),
-        (420, 96, 560, 124, "3", "Amalaka", "ribbed stone disc"),
-        (470, 220, 560, 200, "4", "Shikhara", "tower, like a mountain peak"),
-        (420, 410, 560, 300, "5", "Garbhagriha", "inner shrine with the murti"),
-        (220, 360, 40, 250, "6", "Mandapa", "hall for prayer and singing"),
-        (110, 412, 40, 330, "7", "Entrance porch", "with the bell"),
-        (300, 486, 40, 410, "8", "Jagati", "raised platform and steps"),
+        ([(436, 40), (530, 40), (555, 30)], 560, 35, "1", "Dhwaja", "flag"),
+        ([(425, 68), (530, 68), (555, 74)], 560, 79, "2", "Kalash", "golden pot on top"),
+        ([(446, 92), (530, 92), (555, 118)], 560, 123, "3", "Amalaka", "ribbed stone disc"),
+        ([(482, 220), (555, 220)], 560, 225, "4", "Shikhara", "tower, like a mountain peak"),
+        ([(440, 306), (530, 306), (555, 330)], 560, 335, "5", "Garbhagriha", "inner shrine with the murti"),
+        ([(520, 412), (555, 412)], 560, 417, "8", "Jagati", "raised platform and steps"),
+        ([(268, 338), (268, 204)], 120, 180, "6", "Mandapa", "hall for prayer and singing"),
+        ([(110, 336), (110, 274)], 24, 250, "7", "Entrance porch", "with the bell"),
     ]
     lab = []
-    for x1, y1, x2, y2, n, name, d in labels:
-        anchor = "start" if x2 > x1 else "start"
-        lab.append(f'<path d="M{x1} {y1} L{x2-6 if x2 > x1 else x2+150} {y2}" stroke="#7a1f2b" stroke-width="1.4" stroke-dasharray="4 3"/>'
-                   f'<circle cx="{x1}" cy="{y1}" r="4" fill="#7a1f2b"/>'
+    for pts, x2, y2, n, name, d in labels:
+        dpath = "M" + " L".join(f"{x} {y}" for x, y in pts)
+        tx, ty = pts[0]
+        lab.append(f'<path d="{dpath}" fill="none" stroke="#7a1f2b" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round"/>'
+                   f'<circle cx="{tx}" cy="{ty}" r="4.5" fill="#7a1f2b" stroke="#fff8ec" stroke-width="1.5"/>'
                    f'<g transform="translate({x2} {y2})"><circle cx="10" cy="-5" r="11" fill="#7a1f2b"/><text x="10" y="0" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Baloo 2, sans-serif">{n}</text>'
                    f'<text x="26" y="0" font-size="16" font-weight="800" fill="#7a1f2b" font-family="Baloo 2, sans-serif">{name}</text><text x="26" y="17" font-size="12.5" fill="#5b4535" font-family="Nunito, sans-serif">{d}</text></g>')
     return f'''<svg viewBox="0 0 760 520" role="img" aria-label="Labelled drawing of a North Indian temple: flag, kalash, amalaka, tower, inner shrine, hall, porch and platform">
@@ -49,10 +53,10 @@ def temple_diagram():
 <rect x="60" y="380" width="480" height="22" fill="#d89a4f"/><rect x="40" y="402" width="520" height="20" fill="#b97a35"/>
 <path d="M60 422 h40 v-8 h-40Z M20 442 L60 422 H100 L80 442Z" fill="#c98e45"/>
 <rect x="20" y="442" width="560" height="14" rx="4" fill="#94602a"/>
-<path d="M340 470 C300 470 260 466 250 456" stroke="#0f6e7a" stroke-width="3" fill="none" stroke-dasharray="7 6" marker-end="url(#arr)"/>
-<path d="M520 456 C510 468 470 474 420 474" stroke="#0f6e7a" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
-<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#0f6e7a"/></marker></defs>
-<text x="390" y="500" text-anchor="middle" font-size="13" fill="#0b4f5c" font-family="Nunito, sans-serif" font-weight="700">Pradakshina: walk around the shrine clockwise</text>
+<defs><marker id="parr" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="7" refY="7" orient="auto"><path d="M1 1.5 L13 7 L1 12.5Z" fill="#0f6e7a"/></marker></defs>
+<path d="M532.8 480.8 A120 14 0 0 1 307.2 480.8" stroke="#0f6e7a" stroke-width="2.6" fill="none" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#parr)"/>
+<path d="M307.2 471.2 A120 14 0 0 1 532.8 471.2" stroke="#0f6e7a" stroke-width="2.6" fill="none" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#parr)" opacity=".55"/>
+<text x="420" y="510" text-anchor="middle" font-size="13" fill="#0b4f5c" font-family="Nunito, sans-serif" font-weight="700">Pradakshina: walk around the shrine clockwise</text>
 {"".join(lab)}
 </svg>'''
 
