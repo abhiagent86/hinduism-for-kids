@@ -18,7 +18,7 @@ def _asset_version():
 V = _asset_version()
 
 # Public address of the site, used for link previews. Change this when a custom domain is set up.
-SITE_URL = "https://abhiagent86.github.io/hinduism-for-kids/"
+SITE_URL = "https://www.hinduquest.com/"
 
 # (menu label, either a path or a list of (label, path, hint))
 MENUS = [
