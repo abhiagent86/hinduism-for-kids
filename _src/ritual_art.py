@@ -241,7 +241,7 @@ def puja_scene():
          # floor: kalash spot, bhog, diya
          on("kalash_placed", place("kalash", 545, 296, 76) + on("coconut_on", place("coconut", 545, 250, 36))),
          on("bhog", place("sweets", 300, 344, 54)),
-         on("diya_placed", f'<circle cx="398" cy="330" r="70" fill="url(#glow)" class="glow" data-on="lit"/>' + place("diya", 398, 342, 50) + on("lit", f'<g class="flicker" style="transform-origin:420px 330px">{place("flame", 420, 326, 34)}</g>')),
+         on("diya_placed", f'<circle cx="412" cy="330" r="70" fill="url(#glow)" class="glow" data-on="lit"/>' + place("diya", 398, 342, 50) + on("lit", f'<g class="flicker">{place("flame", 419, 334.5, 34)}</g>')),
          # thali on the floor (gather here)
          '<ellipse cx="130" cy="408" rx="116" ry="40" fill="url(#pthali)" stroke="#8a6a12" stroke-width="2.4"/><ellipse cx="130" cy="404" rx="96" ry="30" fill="none" stroke="#a7821e" stroke-width="1.4" stroke-dasharray="3 5"/>',
          '<text x="130" y="448" text-anchor="middle" font-size="12" font-weight="800" fill="#fff3d6" font-family="Baloo 2, sans-serif" opacity=".9">PUJA THALI</text>',
