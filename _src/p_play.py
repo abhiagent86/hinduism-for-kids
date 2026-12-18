@@ -86,6 +86,7 @@ Q = {
   "easy": [
    ("How long did Rama live in the forest?", ["14 years", "7 years", "12 years", "40 years"], "Rama kept his father's promise and lived in the forest for fourteen years."),
    ("Who leapt across the ocean to Lanka?", ["Hanuman", "Lakshmana", "Jatayu", "Sugriva"], "Hanuman made the great leap to find Sita."),
+   ("Which fierce goddess sprang from Durga's forehead to fight the demons?", ["Kali", "Lakshmi", "Saraswati", "Sita"], "Kali defeated Chanda, Munda and Raktabija."),
    ("Who was Shiva's first wife, later born again as Parvati?", ["Sati", "Sita", "Radha", "Saraswati"], "Sati was the daughter of King Daksha. She was born again as Parvati."),
    ("What did little Krishna love to steal?", ["Butter", "Mangoes", "Laddoos", "Flowers"], "That's why he's called Makhan Chor, the butter thief."),
    ("What did Krishna lift on his little finger?", ["Govardhan hill", "A chariot", "A lotus", "Mount Kailash"], "He held up the hill like an umbrella during a seven-day storm."),
@@ -97,6 +98,8 @@ Q = {
    ("Who had ten heads?", ["Ravana", "Kamsa", "Mahishasura", "Duryodhana"], "Ravana, the king of Lanka."),
   ],
   "challenge": [
+   ("What was special about the demon Raktabija?", ["Every drop of his blood that touched the ground became a new demon", "He had ten heads", "He could only be defeated at twilight", "He could fly faster than the wind"], "Kali caught every drop before it could touch the ground."),
+   ("Why did Yudhishthira refuse to enter heaven at first?", ["He would not leave his faithful dog behind", "He wanted to wait for Krishna", "He was afraid of Indra", "He wanted one more game of dice"], "The dog was really Dharma, testing him."),
    ("Whose sandals did Bharata place on the throne?", ["Rama's", "Dasharatha's", "Lakshmana's", "Janaka's"], "Bharata ruled only as Rama's helper until he returned."),
    ("Which brave bird fought Ravana to save Sita?", ["Jatayu", "Garuda", "Sampati", "Hamsa"], "Jatayu fought bravely. Sampati was his brother."),
    ("What did the gods and demons use as the churning rope?", ["The serpent Vasuki", "The serpent Kaliya", "A golden chain", "Shiva's hair"], "Vasuki was wrapped around Mount Mandara."),

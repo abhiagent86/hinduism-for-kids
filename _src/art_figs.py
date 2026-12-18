@@ -619,9 +619,105 @@ def sati():
                   arms_front=[([FSL, (112, 190), (138, 184)], "fist"), ([FSR, (188, 190), (162, 184)], "fist")],
                   objects_front=o_lotus(150, 170, 0.8) + fist_s(138, 184, skin) + fist_s(162, 184, skin))
 
+# ---------------------------------------------------------------- Mahabharata cast
+WHITE_BEARD = '<path d="M122 152 C122 196 136 216 150 220 C164 216 178 196 178 152 C170 172 160 178 150 178 C140 178 130 172 122 152Z" fill="#f4f1ea" stroke="#c9c2b4" stroke-width="1.5"/><path d="M134 168 Q150 160 166 168" stroke="#e2ddd2" stroke-width="3" fill="none"/>'
+
+def arjuna():
+    """Arjuna, the great archer, with his bow Gandiva."""
+    u, skin = "aj", "#e2a878"
+    head = std_head(skin, face_kw={"lips": "#a8454f"}, forehead=male_hairline() + tilak_v(108), top=crown_tall(u, 106, 66))
+    lower = dhoti("#f4efe2", "#e2d6bc", border="#c9922f", sash="#d9381e") + feet(skin)
+    upper = thread() + chain() + garland(["#ffd23f", "#ffffff", "#7cc4e8"], bottom=258)
+    return figure(u, outer="#2b4a7a", inner="#e6eefc", glow="#ffcf6b", skin=skin, back=ground("#d9d2b4"),
+                  behind=quiver(110, 112), hair=std_hair(), lower=lower, upper=upper, head=head,
+                  arms_front=[([SL, (96, 186), (106, 158)], "palm"), ([SR, (212, 180), (222, 212)], "fist")],
+                  over=bow(204, 70, 330, 22, "#5a3a1a") + fist_s(222, 212, skin))
+
+def bhima():
+    """Bhima, the strongest Pandava, with his mace."""
+    u, skin = "bh", "#c98a5a"
+    head = std_head(skin, face_kw={"lips": "#8a3a3a"}, forehead=male_hairline() + tilak_v(108) + '<path d="M132 168 Q150 160 168 168" stroke="#1d1410" stroke-width="4" fill="none" stroke-linecap="round"/>', top=crown_small(u, 104))
+    lower = dhoti("#d9381e", "#b52a14", border="#ffcf3f", sash="#ffcf3f") + feet(skin)
+    upper = thread() + chain()
+    return figure(u, outer="#7a1f2b", inner="#ffe6d6", glow="#ffb627", skin=skin, back=ground("#e2c48c"),
+                  hair=std_hair(), lower=lower, upper=upper, head=head,
+                  arms_front=[([SL, (92, 186), (108, 166)], "fist"), ([SR, (222, 128), (214, 84)], "fist")],
+                  objects_front=o_gada(214, 90, 1.05, 28) + fist_s(214, 84, skin) + fist_s(108, 166, skin))
+
+def karna():
+    """Karna, son of the Sun, born with golden armour and earrings."""
+    u, skin = "ka", "#e7b48a"
+    kundala = f'<circle cx="114" cy="160" r="9" fill="{GOLD}" stroke="{GOLD_D}" stroke-width="2"/><circle cx="186" cy="160" r="9" fill="{GOLD}" stroke="{GOLD_D}" stroke-width="2"/><circle cx="114" cy="160" r="3.5" fill="{RED}"/><circle cx="186" cy="160" r="3.5" fill="{RED}"/>'
+    head = std_head(skin, face_kw={"lips": "#a8454f"}, forehead=male_hairline() + tilak_v(108), top=crown_tall(u, 106, 66) + kundala, earrings=False)
+    armour = (f'<path d="M116 150 C130 144 170 144 184 150 L182 204 C170 212 130 212 118 204Z" fill="{GOLD}" stroke="{GOLD_D}" stroke-width="2"/>'
+              f'<circle cx="150" cy="176" r="12" fill="#ffd34d" stroke="{GOLD_D}" stroke-width="1.6"/>'
+              + "".join(f'<path d="M150 176 l{dx} {dy}" stroke="{GOLD_D}" stroke-width="1.4"/>' for dx, dy in [(0, -20), (16, -12), (16, 12), (0, 20), (-16, 12), (-16, -12)]))
+    lower = dhoti("#ffcf3f", "#e0a82a", border="#d9381e", sash="#d9381e") + feet(skin)
+    sun = '<circle cx="150" cy="110" r="96" fill="#ffd34d" opacity=".35"/>' + "".join(f'<path d="M150 110 L{150+120*__import__("math").cos(a/57.3):.0f} {110+120*__import__("math").sin(a/57.3):.0f}" stroke="#ffcf4d" stroke-width="5" opacity=".45"/>' for a in range(0, 360, 30))
+    return figure(u, outer="#b4561d", inner="#fff1d0", glow="#ffd34d", skin=skin, back=sun + ground("#e9c99a"),
+                  behind=quiver(110, 112), hair=std_hair(), lower=lower, upper=armour + chain(), head=head,
+                  arms_front=[([SL, (96, 186), (106, 158)], "palm"), ([SR, (212, 180), (222, 212)], "fist")],
+                  over=bow(204, 70, 330, 22, "#7a3b16") + fist_s(222, 212, skin))
+
+def duryodhana():
+    """Duryodhana, eldest of the Kauravas, proud and jealous, with his mace."""
+    u, skin = "du", "#e2a878"
+    brows = '<path d="M123 124 L146 132 M177 124 L154 132" stroke="#1d1410" stroke-width="4" stroke-linecap="round"/>'
+    head = std_head(skin, face_kw={"lips": "#7a2f45"}, forehead=male_hairline() + brows + '<path d="M144 108 h12" stroke="#d0162b" stroke-width="3"/>', top=crown_tall(u, 106, 70))
+    lower = dhoti("#5b2a86", "#46206a", border="#ffcf3f", sash="#d9381e") + feet(skin)
+    upper = thread() + chain() + garland(["#ffd23f", "#d9381e"], bottom=250)
+    return figure(u, outer="#3d1f4d", inner="#efe4f7", glow="#d9a5ff", skin=skin, back=ground("#d8c8e0"),
+                  hair=std_hair(), lower=lower, upper=upper, head=head,
+                  arms_front=[([SL, (92, 186), (108, 166)], "fist"), ([SR, (222, 128), (214, 84)], "fist")],
+                  objects_front=o_gada(214, 90, 1.05, 28) + fist_s(214, 84, skin) + fist_s(108, 166, skin))
+
+def bhishma():
+    """Bhishma, the grand old warrior who kept his promise all his life."""
+    u, skin = "bs", "#e7b48a"
+    head = std_head(skin, face_kw={"lips": "#a8454f", "beard": WHITE_BEARD}, forehead=male_hairline("#e8e4dc") + tilak_v(108) + '<path d="M134 112 q16 -6 32 0" stroke="#c48a64" stroke-width="1.6" fill="none"/>', top=crown_small(u, 104))
+    lower = dhoti("#ffffff", "#e8e4dc", border="#c9922f", sash="#c9922f") + feet(skin)
+    upper = thread() + chain()
+    return figure(u, outer="#4f6170", inner="#eef2f5", glow="#ffffff", skin=skin, back=ground("#dcd6c8"),
+                  hair=std_hair(col="#e8e4dc"), lower=lower, upper=upper, head=head,
+                  arms_front=[([SL, (96, 186), (106, 158)], "palm"), ([SR, (212, 180), (222, 212)], "fist")],
+                  over=bow(204, 70, 330, 22, "#5a3a1a") + fist_s(222, 212, skin))
+
+def draupadi():
+    """Draupadi, the queen of the Pandavas, born from a sacred fire."""
+    u, skin = "dr", "#b77f5c"
+    head = std_head(skin, female=True, face_kw={"lips": "#b2304a"}, forehead=female_hair(sindoor=True) + bindi(), top=crown_small(u, 100))
+    lower = skirt("#8b1a4a", "#ffcf3f") + feet(skin, y=320, spread=12, w=8)
+    upper = blouse("#f0a830", "#8b1a4a") + pallu("#8b1a4a", "#ffcf3f") + chain(long=True)
+    flames = "".join(f'<path d="M{x} 330 C{x-12} 312 {x-4} 300 {x} 286 C{x+4} 300 {x+12} 312 {x} 330Z" fill="{c}" opacity=".85"/>' for x, c in [(62, "#ff9d1c"), (78, "#ffc21a"), (222, "#ffc21a"), (238, "#ff9d1c")])
+    return figure(u, outer="#6e1f4d", inner="#fde8f2", glow="#ffcf6b", skin=skin, female=True, back=flames + ground("#f0d2c0"),
+                  behind=veil_back("#8b1a4a", "#ffcf3f"), hair=std_hair(female=True), lower=lower, upper=upper, head=head, base=lotus_base(326, 54),
+                  arms_front=[([FSL, (106, 184), (114, 158)], "palm"), ([FSR, (194, 184), (188, 160)], "fist")],
+                  objects_front=o_lotus(188, 148, 0.75))
+
+def _dog(x, y, s=1.0):
+    return (f'<g transform="translate({x} {y}) scale({s})">'
+            '<path d="M-18 0 C-22 -22 -14 -40 0 -44 C10 -46 16 -38 16 -26 L18 0Z" fill="#d9a066" stroke="#8a5a2c" stroke-width="1.6"/>'
+            '<path d="M-20 0 h40" stroke="#8a5a2c" stroke-width="2"/><path d="M14 -4 C26 -6 30 -16 26 -24" stroke="#d9a066" stroke-width="6" fill="none" stroke-linecap="round"/>'
+            '<circle cx="2" cy="-54" r="14" fill="#d9a066" stroke="#8a5a2c" stroke-width="1.6"/><path d="M-10 -62 C-18 -58 -18 -44 -12 -42 C-8 -50 -8 -58 -10 -62Z" fill="#8a5a2c"/>'
+            '<path d="M14 -62 C22 -58 22 -44 16 -42 C12 -50 12 -58 14 -62Z" fill="#8a5a2c"/><ellipse cx="2" cy="-46" rx="7" ry="5" fill="#f4e0c0"/>'
+            '<circle cx="2" cy="-49" r="2.4" fill="#2b1d14"/><circle cx="-4" cy="-56" r="1.8" fill="#2b1d14"/><circle cx="8" cy="-56" r="1.8" fill="#2b1d14"/>'
+            '<path d="M-4 -40 q6 4 12 0" stroke="#8a5a2c" stroke-width="1.4" fill="none"/></g>')
+
+def yudhishthira():
+    """Yudhishthira, the eldest Pandava, who always told the truth, with his faithful dog."""
+    u, skin = "yu", "#e2a878"
+    head = std_head(skin, face_kw={"lips": "#a8454f"}, forehead=male_hairline() + tilak_v(108), top=crown_tall(u, 106, 66))
+    lower = dhoti("#f4efe2", "#e2d6bc", border="#2b6cb0", sash="#2b6cb0") + feet(skin)
+    upper = thread() + chain() + garland(["#ffffff", "#ffd23f"], bottom=256)
+    return figure(u, outer="#14506b", inner="#e3f3f8", glow="#ffffff", skin=skin, back=mountains(250, "#b9cfe0"),
+                  hair=std_hair(), lower=lower, upper=upper, head=head,
+                  arms_front=[([SL, (96, 186), (106, 158)], "palm"), ([SR, (204, 190), (212, 214)], "fist")],
+                  over=_dog(238, 326, 0.95))
+
+
 FIGS = {"ganesha": ganesha, "shiva": shiva, "parvati": parvati, "vishnu": vishnu, "lakshmi": lakshmi, "brahma": brahma,
         "saraswati": saraswati, "rama": rama, "sita": sita, "hanuman": hanuman, "krishna": krishna, "radha": radha,
-        "durga": durga, "kali": kali, "ganga": ganga, "kartikeya": kartikeya, "shravan": shravan, "sati": sati}
+        "durga": durga, "kali": kali, "ganga": ganga, "kartikeya": kartikeya, "shravan": shravan, "sati": sati, "arjuna": arjuna, "bhima": bhima, "karna": karna, "duryodhana": duryodhana, "bhishma": bhishma, "draupadi": draupadi, "yudhishthira": yudhishthira}
 
 
 def adishakti_emblem(size=120):

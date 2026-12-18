@@ -125,7 +125,7 @@ DEITIES = [
   "None: she stands on her own.","A fierce form of Mahadevi, the Great Goddess. In the Devi Mahatmya she springs from the Goddess's forehead to fight the demons. Many also see her as a form of Parvati.",
   ("Kali Puja on Diwali night, especially in Bengal","{root}festivals/#diwali"),"To overcome fear.",
   ("ॐ क्रीं कालिकायै नमः","Om Kreem Kalikayai Namah","Om, I bow to Kali."),
-  [("durga-mahishasura","Durga and the buffalo demon")],
+  [("kali-raktabija","Kali and the demon Raktabija"),("durga-mahishasura","Durga and the buffalo demon")],
   "<p>Kali's name is linked to <i>kala</i>, which means both “time” and “black”. One story says that in the heat of battle she was dancing so wildly that the Earth shook, so Shiva lay down in her path. When she stepped on him, she stuck out her tongue in surprise and grew calm again. Kali looks fierce, but devotees such as the saint Ramakrishna called her simply “Ma”, mother.</p>"),
 ]
 
@@ -240,7 +240,7 @@ SHIVA_AVATARS = [
 
 ADI_FORMS = [
     ("Gentle forms", "The Tridevi", '<a href="#saraswati">Saraswati</a> (knowledge), <a href="#lakshmi">Lakshmi</a> (good fortune) and <a href="#parvati">Parvati</a> (love and strength). They work beside Brahma, Vishnu and Shiva.'),
-    ("Fierce forms", "Durga and Kali", 'When demons threaten the world, Mahadevi becomes a warrior. <a href="#durga">Durga</a> rides a lion into battle, and <a href="#kali">Kali</a> springs from her forehead to defeat the demons Chanda and Munda.'),
+    ("Fierce forms", "Durga and Kali", 'When demons threaten the world, Mahadevi becomes a warrior. <a href="#durga">Durga</a> rides a lion into battle, and <a href="#kali">Kali</a> springs from her forehead to defeat the demons Chanda and Munda. <a href="{root}stories/kali-raktabija/">Read Kali’s story</a>.'),
     ("Nine forms", "The Navadurga", 'On the nine nights of <a href="{root}festivals/#navratri">Navratri</a>, families honour nine forms of Durga, one each night: Shailaputri, Brahmacharini, Chandraghanta, Kushmanda, Skandamata, Katyayani, Kalaratri, Mahagauri and Siddhidatri.'),
 ]
 

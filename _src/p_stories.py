@@ -1,4 +1,4 @@
-"""Stories: a library page and fourteen story pages."""
+"""Stories: a library page and fifteen story pages."""
 from lib import page, fig, deeper, tryit, families, teaches, section, esc, cast
 import art
 
@@ -96,17 +96,20 @@ add(slug="krishna-vrindavan", title="Krishna in Vrindavan", dev="वृन्द
            "When Krishna grew up he returned to Mathura and defeated Kamsa, freeing his parents. Later he became the king of Dwarka and the friend and guide of the Pandavas in the <a href=\"{root}stories/mahabharata/\">Mahabharata</a>."),
     source="Bhagavata Purana, book 10")
 
-add(slug="mahabharata", title="The Mahabharata", dev="महाभारत", short="Two families of cousins, a game of dice, and the battle where Krishna spoke the Gita.", age="8+",
-    img="chariot", cap="Krishna drives Arjuna's chariot at Kurukshetra.",
-    body=P("Long ago in the kingdom of Hastinapura there were two families of cousins. The five <b>Pandava</b> brothers were <b>Yudhishthira</b>, who always told the truth; <b>Bhima</b>, who was enormously strong; <b>Arjuna</b>, the finest archer in the world; and the twins <b>Nakula</b> and <b>Sahadeva</b>. Their hundred cousins, the <b>Kauravas</b>, were led by <b>Duryodhana</b>, who was jealous of the Pandavas from childhood.",
-           "The cousins learned archery from the great teacher <b>Drona</b>. One day he hung a wooden bird in a tree and asked each student what they could see. One said, “The tree, the leaves, the sky.” Another said, “The bird.” Arjuna said, “I can only see the bird's eye.” “Then shoot,” said Drona, and Arjuna hit the eye exactly. Ever since, Arjuna has been a symbol of perfect focus.",
-           "When the Pandavas grew up, Arjuna won the hand of Princess <b>Draupadi</b> in an archery contest, and the Pandavas built a splendid city. Duryodhana was so jealous that he invited Yudhishthira to a game of dice, played with his uncle Shakuni, who cheated. Yudhishthira kept losing, until the Pandavas had lost everything, even their freedom. As their punishment they had to live in the forest for twelve years and spend a thirteenth year in disguise.",
-           "When the thirteen years were over, the Pandavas asked for their kingdom back. Duryodhana refused: “I won't give you even as much land as a needle's point.” Krishna himself went as a messenger of peace, but Duryodhana would not listen. War could not be avoided.",
-           "The two armies met at <b>Kurukshetra</b>. Krishna had promised not to fight, but he agreed to drive Arjuna's chariot. As the battle was about to begin, Arjuna looked across and saw his grandfather Bhishma, his teacher Drona and his cousins. He dropped his bow. “How can I fight my own family?” he cried.",
-           "Right there, between the two armies, Krishna spoke to him. He taught Arjuna about the soul that never dies, about doing your duty without selfishness, and about love for God. This conversation is the <a href=\"{root}gita/\"><b>Bhagavad Gita</b></a>. Arjuna's doubts melted away. The battle lasted eighteen days, and in the end the Pandavas won. Yudhishthira became king and ruled with fairness and kindness."),
-    teaches=["Jealousy and greed can destroy a family (Duryodhana).", "Focus brings success (Arjuna and the bird's eye).", "When you face a hard choice, ask what is right, not what is easy (the Gita)."],
-    links=[("Bhagavad Gita", "{root}gita/"), ("Kurukshetra", "{root}holy-places/#kurukshetra"), ("Meet Krishna", "{root}gods/#krishna")],
-    deep=P("The Mahabharata is said to have been composed by the sage <b>Vyasa</b>, with Ganesha as his scribe. It is one of the longest poems in the world, with about 100,000 verses in 18 books. It also contains many smaller stories, including the tale of Savitri, the princess who out-talked the god of death, and the Bhagavad Gita itself.",
+def mahabharata_body():
+    from mb_chapters import MB_CHAPTERS, MB_CAST
+    chapters = []
+    for i, (title, text) in enumerate(MB_CHAPTERS, 1):
+        chapters.append(f'<section class="chapter" id="ch{i}"><h2>{title}</h2><div class="clearfix"><div class="float-fig">{cast(MB_CAST[i])}</div>{text}</div></section>')
+    toc = '<ul class="toc">' + "".join(f'<li><a href="#ch{i}">{t.split(": ")[0]}</a></li>' for i, (t, _) in enumerate(MB_CHAPTERS, 1)) + '</ul>'
+    return toc + "".join(chapters)
+
+add(slug="mahabharata", title="The Mahabharata", dev="महाभारत", short="Two families of cousins, a game of dice, and the battle where Krishna spoke the Gita, told in eight chapters.", age="8+",
+    img=None, cap="", body=mahabharata_body(),
+    teaches=["Jealousy and greed can destroy a family (Duryodhana).", "Focus and practice bring success (Arjuna and the bird's eye).", "Stand by your friends, but stand for what is right (Karna).",
+             "Never abandon someone who trusts you (Yudhishthira and the dog).", "When you face a hard choice, ask what is right, not what is easy (the Gita)."],
+    links=[("Bhagavad Gita", "{root}gita/"), ("Kurukshetra", "{root}holy-places/#kurukshetra"), ("Meet Krishna", "{root}gods/#krishna"), ("Meet Hanuman", "{root}gods/#hanuman"), ("Values: giving (Karna)", "{root}values/#daan")],
+    deep=P("The Mahabharata is said to have been composed by the sage <b>Vyasa</b>, with Ganesha as his scribe. It is one of the longest poems in the world, with about 100,000 verses in 18 books, called <i>parvas</i>; our eight chapters follow them roughly. It also contains many smaller stories, including the tale of Savitri, the princess who out-talked the god of death, and the Bhagavad Gita itself.",
            "The Mahabharata does not have simple heroes and villains. Good people make mistakes: Yudhishthira gambles away his family, and the Pandavas win some fights by bending the rules. The great warrior <b>Karna</b>, who fought for the Kauravas, was generous and brave but trapped by loyalty. People still argue about who was right, which is part of the epic's power. A well-known saying claims, “Whatever is here may be found elsewhere; what is not here is nowhere.”"),
     source="Mahabharata of Vyasa")
 
@@ -135,6 +138,19 @@ add(slug="durga-mahishasura", title="Durga and the buffalo demon", dev="मह�
     deep=P("This story is told in the <b>Devi Mahatmya</b>, a set of 700 verses in the Markandeya Purana, also called the <i>Durga Saptashati</i>. Many families recite it during Navratri. In later chapters the Goddess defeats other demons, and the fierce goddess <a href=\"{root}gods/#kali\">Kali</a> springs from her forehead to help.",
            "Many people read the demons as our inner enemies: Mahishasura's shape-changing is like anger, pride or laziness, which keep coming back in new forms. Durga's victory shows that they can be beaten."),
     source="Devi Mahatmya (Markandeya Purana)")
+
+add(slug="kali-raktabija", title="Kali and the demon Raktabija", dev="काली और रक्तबीज", short="How fierce, loving Kali Maa saved the world from a demon who kept multiplying.", age="8+",
+    img=None, cap="",
+    body=P("Long ago, two proud demon brothers, <b>Shumbha</b> and <b>Nishumbha</b>, conquered the heavens and chased the gods out of their homes. The gods went up into the Himalayas and prayed to the Goddess. She appeared, shining with light and riding a lion: the Goddess <b>Durga</b>.",
+           "Shumbha sent two of his generals, <b>Chanda</b> and <b>Munda</b>, with a huge army to capture her. When the Goddess saw them coming, her face grew dark with anger, and from her forehead sprang a fierce new goddess: <b>Kali</b>, dark as a rain cloud, with wild hair, a red tongue and a sword in her hand. With a mighty roar, Kali swept through the army and defeated Chanda and Munda. That is why she is also called <b>Chamunda</b>.",
+           "Then came the most dangerous demon of all, <b>Raktabija</b>. His name means “blood-seed”, because he had a strange and terrible power: every drop of his blood that touched the ground grew into another Raktabija! Each time the goddesses struck him, more demons sprang up, until the battlefield was crowded with thousands of Raktabijas.",
+           "Kali knew what to do. She opened her mouth wide, stretched out her long tongue, and caught every single drop before it could touch the earth. No new demons could grow. Soon Raktabija had no copies left, and the Goddess defeated him. Shumbha and Nishumbha were defeated too, and the gods could finally go home.",
+           "Kali was so happy with her victory that she began to dance. Her dance was so wild that the whole world shook, and everyone feared it would break apart. So <b>Shiva</b>, her husband, quietly lay down in her path. When her foot touched him, Kali stopped and looked down. In many tellings, she stuck out her tongue in surprise, and her fierce dance became calm. That is why so many pictures show Kali standing on Shiva, with her tongue out."),
+    teaches=["Some problems keep growing until you stop them at the root (Raktabija).", "Fierce love protects: Kali is terrifying to evil, but a loving mother to her children.", "Even great power needs calm and balance (Kali and Shiva)."],
+    links=[("Meet Kali", "{root}gods/#kali"), ("Mahadevi, the Great Goddess", "{root}gods/#mahadevi"), ("Durga and Mahishasura", "{root}stories/durga-mahishasura/"), ("Navratri", "{root}festivals/#navratri"), ("Diwali", "{root}festivals/#diwali")],
+    deep=P("The battle with Chanda, Munda and Raktabija is told in chapters 7 and 8 of the <b>Devi Mahatmya</b>, part of the Markandeya Purana, which families recite during <a href=\"{root}festivals/#navratri\">Navratri</a>. In it, the Goddess is helped by the <b>Matrikas</b>, seven “mother” goddesses who are the powers of the gods.",
+           "The picture of Kali standing on Shiva comes from later traditions, especially in Bengal, where <b>Kali Puja</b> is celebrated on the night of Diwali. Devotees call her <b>Ma</b>, “Mother”. She looks frightening to evil, but to those who love her she is the most caring mother of all. Her dark colour is often explained as the endless night sky, from which everything comes, and her name is linked to <i>kala</i>, time, which nothing can escape."),
+    source="Devi Mahatmya (Markandeya Purana), chapters 7–8; Bengali tradition")
 
 add(slug="ganesha-birth", title="How Ganesha got his elephant head", dev="गणेश", short="A loyal guard at the door, an angry father and a brand-new head.", age="6+",
     img="parvati", cap="Parvati with baby Ganesha, painted by Abanindranath Tagore.",
@@ -246,13 +262,13 @@ add(slug="shravan-kumar", title="Shravan Kumar", dev="श्रवण कुम�
            "In India, someone who looks after their parents with great devotion is still called “a real Shravan Kumar”."),
     source="Valmiki Ramayana, Ayodhya Kanda")
 
-STORY_CAST = {'sati-shakti-peethas': ['sati', 'shiva'], 'hanuman-sun': ['hanuman'], 'shravan-kumar': ['shravan'], 'krishna-vrindavan': ['krishna', 'radha'], 'mahabharata': ['krishna'], 'prahlad-holika': ['vishnu'], 'durga-mahishasura': ['durga', 'kali'], 'ganesha-birth': ['parvati', 'ganesha', 'shiva'], 'ganesha-race': ['ganesha', 'kartikeya', 'shiva'], 'ganga-to-earth': ['ganga', 'shiva'], 'churning-ocean': ['vishnu', 'lakshmi', 'shiva'], 'parvati-shiva': ['parvati', 'shiva'], 'dhruva': ['vishnu'], 'ramayana': ['rama', 'sita', 'hanuman']}
+STORY_CAST = {'kali-raktabija': ['kali', 'durga', 'shiva'], 'sati-shakti-peethas': ['sati', 'shiva'], 'hanuman-sun': ['hanuman'], 'shravan-kumar': ['shravan'], 'krishna-vrindavan': ['krishna', 'radha'], 'mahabharata': ['arjuna'], 'prahlad-holika': ['vishnu'], 'durga-mahishasura': ['durga', 'kali'], 'ganesha-birth': ['parvati', 'ganesha', 'shiva'], 'ganesha-race': ['ganesha', 'kartikeya', 'shiva'], 'ganga-to-earth': ['ganga', 'shiva'], 'churning-ocean': ['vishnu', 'lakshmi', 'shiva'], 'parvati-shiva': ['parvati', 'shiva'], 'dhruva': ['vishnu'], 'ramayana': ['rama', 'sita', 'hanuman']}
 
 def story_page(i, s):
     prev_s = STORIES[i - 1] if i > 0 else None
     next_s = STORIES[i + 1] if i < len(STORIES) - 1 else None
     top = ""
-    if s["slug"] in STORY_CAST and s["slug"] != "ramayana":
+    if s["slug"] in STORY_CAST and s["slug"] not in ("ramayana", "mahabharata"):
         top = f'<div class="float-fig">{cast(STORY_CAST[s["slug"]])}</div>'
     elif s["img"]:
         top = f'<div class="float-fig">{fig(s["img"], s["cap"], "contain", 560)}</div>'
@@ -283,11 +299,11 @@ def library():
         cards.append(f'''<li><a href="{root}stories/{s["slug"]}/"><img class="{cls}" src="{src}" alt="" loading="lazy" onerror="HFKimg(this)">
 <span class="t">{s["title"]}</span><span class="d">{s["short"]}</span><span class="go">Read · ages {s["age"]}</span></a></li>''')
     body = f'''<style>.tiles .thumb{{width:calc(100% + 32px);max-width:none;margin:-16px -16px 8px;height:170px;object-fit:cover;border-radius:16px 16px 0 0;background:#f4e4c4}}.tiles .drawn-thumb{{object-position:50% 18%}}</style>
-<p class="intro">Fourteen of the best-loved Hindu stories, retold simply. Each one ends with what it teaches, links to the festival or place it belongs to, and a blue “Go deeper” box for older readers.</p>
+<p class="intro">Fifteen of the best-loved Hindu stories, retold simply. Each one ends with what it teaches, links to the festival or place it belongs to, and a blue “Go deeper” box for older readers.</p>
 <ul class="tiles">{"".join(cards)}</ul>
 {tryit('<p>After you read a story, tell it back to someone in your own words, or act it out with your family. Then try <a href="{root}who-am-i/">Who Am I?</a>, where every clue comes from these stories.</p>')}'''
-    return page("stories/", "Stories", M, body, lede="Fourteen stories from the Ramayana, the Mahabharata and the Puranas, retold for young readers.",
-                desc="Fourteen Hindu stories for children: the Ramayana, Krishna, Ganesha, Hanuman, Durga, Prahlad and more.")
+    return page("stories/", "Stories", M, body, lede="Fifteen stories from the Ramayana, the Mahabharata and the Puranas, retold for young readers.",
+                desc="Fifteen Hindu stories for children: the Ramayana and the Mahabharata in chapters, Krishna, Ganesha, Hanuman, Durga, Kali, Prahlad and more.")
 
 def build():
     out = [library()]

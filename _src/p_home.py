@@ -13,7 +13,7 @@ TILE_ART = {
 }
 DESC = {
     "gods/": ("Gods and Goddesses", "Fifteen gods and goddesses, a family tree and Vishnu's ten avatars."),
-    "stories/": ("Stories", "Fourteen stories: the Ramayana, Krishna, Ganesha, Hanuman, Durga, Prahlad and more."),
+    "stories/": ("Stories", "Fifteen stories: the Ramayana, Krishna, Ganesha, Hanuman, Durga, Prahlad and more."),
 }
 
 def tile(path, title, desc, go):
