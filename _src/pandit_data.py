@@ -86,8 +86,8 @@ PUJA = {
         {"t": "Make the offerings", "d": "Tilak, rice, a garland, incense and sweets.",
          "why": "Each offering is a gift given with love.", "hint": "Now give your gifts to Ganesha and Lakshmi.",
          "tasks": [
-            {"t": "drop", "token": "roli", "target": "ganesha", "ins": "Put a <b>tilak</b> of roli on Ganesha.", "set": ["tilak_g"]},
-            {"t": "drop", "token": "roli", "target": "lakshmi", "ins": "Now a <b>tilak</b> for Lakshmi.", "set": ["tilak_l"]},
+            {"t": "drop", "token": "roli", "target": "ganesha", "ins": "Put a <b>tilak</b> of roli on Ganesha. Use the <b>ring finger of your right hand</b> (the <i>anamika</i>, next to your little finger): it is the finger used for tilak in puja.", "set": ["tilak_g"]},
+            {"t": "drop", "token": "roli", "target": "lakshmi", "ins": "Now a <b>tilak</b> for Lakshmi, with the same ring finger.", "set": ["tilak_l"]},
             {"t": "drop", "token": "akshat", "target": "deities", "ins": "Sprinkle <b>akshat</b> (rice) for both of them.", "set": ["rice"]},
             {"t": "drop", "token": "flowers", "target": "lakshmi", "ins": "Offer a <b>garland of flowers</b> to Lakshmi.", "set": ["garland"]},
             {"t": "drop", "token": "incense", "target": "chowki", "ins": "An adult lights the <b>agarbatti</b>. Place it on the chowki.", "set": ["incense"]},
