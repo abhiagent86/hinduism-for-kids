@@ -489,3 +489,6 @@ figure.drawn figcaption{font:700 .9rem var(--font-display);color:var(--maroon);m
 .cert-note{flex-basis:100%;margin:6px 0 0}
 .privacy-tools{margin-top:8px}
 .foot-links a{white-space:nowrap}
+
+/* Temples around the world: two columns, an odd last card sits centred */
+@media (min-width:760px){.grid.world{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.world>.card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}}

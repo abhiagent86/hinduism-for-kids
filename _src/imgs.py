@@ -58,6 +58,7 @@ IMGS = {
  "besakih": "Mother Temple of Besakih.jpg",
  "neasden": "Neasden Temple, London.jpg",
  "abudhabi": "BAPS Abu Dhabi Mandir.jpg",
+ "robbinsville": "Mahamandir-dusk-scaled.jpg",
  "kandariya": "Kandariya Mahadeva Temple, Khajuraho.jpg",
  # festivals
  "f_lohri": "Kites flying on sankranti festival day.JPG",
@@ -130,6 +131,7 @@ CREDITS = {
  "besakih": ("Photo: Xeviro", "CC BY-SA 3.0"),
  "neasden": ("Photo: Mark Ahsmann", "CC BY-SA 3.0"),
  "abudhabi": ("Photo: unknown author", "CC BY-SA 4.0"),
+ "robbinsville": ("Photo: BAPS Swaminarayan Sanstha", "CC BY-SA 4.0"),
  "kandariya": ("Photo: Arun.arunb", "CC BY-SA 4.0"),
  "f_lohri": ("Photo: Bhaskaranaidu", "CC BY-SA 3.0"),
  "f_basant": ("Photo: Ajay Das", "CC BY-SA 4.0"),
@@ -151,6 +153,6 @@ WIDTHS = {
  "chariot":523,"durgabattle":2000,"gangadescent":480,"manthan":735,"shivaparvati":698,
  "savitri":2399,"dhruva":400,"shravan":736,"nachiketa":1988,"varanasi":2592,"ayodhya":922,"vrindavan":2448,"haridwar":768,
  "prayagraj":5584,"holika":3072,"kedarnath":3072,"badrinath":4000,"vaishno":8160,"amarnath":2048,"ujjain":4608,"pushkar":3072,"angkor":4032,"dwarka":640,"puri":790,"rameswaram":6000,"tirupati":4096,
- "besakih":800,"neasden":3264,"abudhabi":800,"kandariya":1600,"f_lohri":1503,"f_basant":2448,
+ "besakih":800,"neasden":3264,"abudhabi":800,"robbinsville":2500,"kandariya":1600,"f_lohri":1503,"f_basant":2448,
  "f_hanuman":5184,"f_rakhi":3000,"f_janmashtami":1024,"f_ganesh":3024,"f_dussehra":2200,"f_diwali":4608,"f_chhath":1730,"f_holi":2895,
 }

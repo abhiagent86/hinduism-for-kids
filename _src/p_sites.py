@@ -100,6 +100,7 @@ WORLD = [
  ("besakih", "Pura Besakih", "Bali, Indonesia", "The “Mother Temple” of Bali, on the slopes of the volcano Mount Agung. Most people in Bali are Hindu, with their own beautiful traditions."),
  ("neasden", "BAPS Shri Swaminarayan Mandir", "London, UK", "Opened in 1995 and built of hand-carved Bulgarian limestone and Italian marble, shipped from India in thousands of pieces."),
  ("abudhabi", "BAPS Hindu Mandir", "Abu Dhabi, UAE", "A hand-carved stone mandir that opened in 2024, with stories from the Ramayana, Mahabharata and other cultures carved on its walls. Dubai also has a Hindu temple in Jebel Ali, opened in 2022."),
+ ("robbinsville", "BAPS Swaminarayan Akshardham", "Robbinsville, New Jersey, USA", "Opened in 2023, it is the largest Hindu temple built outside India in modern times. Its Italian marble and Bulgarian limestone were hand-carved in India, and more than 12,500 volunteers helped to build it."),
 ]
 
 def holy_places():
@@ -137,7 +138,7 @@ def holy_places():
 {section("places", "Twelve holy places across India", "".join(cards))}
 {section("jyotirlingas", "Shiva's twelve jyotirlingas", srcline(JYOTIR_SRC) + jyotirlingas_html(P, deeper))}
 {section("more", "More holy places", '<p>India has thousands of holy places. Here are a few more you may hear about.</p><div class="grid two">' + more + '</div>')}
-{section("world", "Hindu temples around the world", '<p>Hindus live all over the world, and so do their temples. Here are four famous ones.</p><div class="grid two">' + world + '</div>')}
+{section("world", "Hindu temples around the world", '<p>Hindus live all over the world, and so do their temples. Here are five famous ones, from Asia to Europe, the Middle East and America.</p><div class="grid two world">' + world + '</div>')}
 {tryit("<p>Ask your family which holy places they have visited, and find them on the map with your finger. Which one would you most like to visit, and why? Can you find all four Char Dham, one in each corner of India?</p>")}'''
     return page("holy-places/", "Holy Places", M, body,
                 lede="A picture map of twelve pilgrimage places across India, including the four Char Dham and Shiva's twelve jyotirlingas, and famous temples around the world.",
