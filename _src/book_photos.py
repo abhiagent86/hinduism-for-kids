@@ -57,11 +57,13 @@ def fetch(url):
     raise RuntimeError("still throttled after repeated waits")
 
 
-def main(out):
+def main(out, only=None):
     from PIL import Image
     os.makedirs(out, exist_ok=True)
     rows = []
     for key, name in imgs.IMGS.items():
+        if only and key not in only:
+            continue
         dest = os.path.join(out, key + ".jpg")
         got = None
         if os.path.exists(dest):
@@ -97,5 +99,10 @@ def main(out):
 
 
 if __name__ == "__main__":
+    import argparse
     here = os.path.dirname(os.path.abspath(__file__))
-    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "..", "hinduquest-book", "photos"))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("out", nargs="?", default=os.path.join(here, "..", "..", "hinduquest-book", "photos"))
+    ap.add_argument("--only", help="comma-separated keys, e.g. the photos the book uses")
+    a = ap.parse_args()
+    main(a.out, set(a.only.split(",")) if a.only else None)
