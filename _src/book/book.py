@@ -311,8 +311,12 @@ class Book:
                 key = photo_key_from_url(src)
                 local = os.path.join(PHOTOS, f"{key}.jpg") if key else None
                 if local and os.path.exists(local):
-                    rel = os.path.relpath(local, OUT)
-                    img["src"] = rel.replace(os.sep, "/")
+                    # copy next to book.html so the local renderer can serve it
+                    os.makedirs(os.path.join(OUT, "photos"), exist_ok=True)
+                    dst = os.path.join(OUT, "photos", f"{key}.jpg")
+                    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(local):
+                        import shutil; shutil.copy2(local, dst)
+                    img["src"] = f"photos/{key}.jpg"
                     self.photos_used.append((key, "print"))
                 else:
                     # stand-in: the website's own 500px picture would need the network at render time;
