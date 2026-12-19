@@ -22,7 +22,7 @@ function medal(k) { return (window.HFK && HFK.badgeImg && HFK.badgeImg(k)) || 'ð
       var best = store.get('quiz:' + t.key + ':' + level, null);
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'choice';
-      b.innerHTML = '<span class="ci">' + t.icon + '</span><b>' + esc(t.title) + '</b><small>' + n + ' questions</small>' + (best !== null ? '<span class="best">Your best: ' + best + ' / ' + n + '</span>' : '');
+      b.innerHTML = '<span class="ci">' + t.icon + '</span><b>' + esc(t.title) + '</b><small>' + n + ' questions</small>' + (best !== null ? '<span class="best">Your best: ' + (Number(best) || 0) + ' / ' + n + '</span>' : '');
       b.addEventListener('click', function () { start(t.key); });
       box.appendChild(b);
     });

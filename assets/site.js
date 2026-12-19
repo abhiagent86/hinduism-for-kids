@@ -50,7 +50,7 @@ window.HFK = (function () {
 /* ---------- The quest: page ticks, the "I've read this page" button and the home-page quest map ---------- */
 (function () {
   var QS = window.HFK_QUESTS || { hard: { stages: window.HFK_QUEST || [], master: ['Quest Master', 'ज्ञानी Gyani'] } };
-  var MODE = HFK.get('questMode', 'easy'); if (!QS[MODE]) MODE = 'hard';
+  var MODE = HFK.get('questMode', 'easy'); if (!Object.prototype.hasOwnProperty.call(QS, MODE)) MODE = 'hard';
   var Q = QS[MODE].stages;
   var css = document.querySelector('link[rel=stylesheet][href*="assets/style.css"]');
   var ROOT = css ? css.getAttribute('href').replace(/assets\/style\.css.*$/, '') : '';

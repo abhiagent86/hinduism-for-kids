@@ -274,13 +274,13 @@ details.deeper>.body>:last-child{margin-bottom:0}
 .callout b.h{display:block;font:800 1.02rem var(--font-display);margin-bottom:2px}
 .try{background:var(--leaf-soft);border:2px solid #b9d7a7}
 .try::before{content:"✋";background:var(--leaf);color:#fff}
-.try b.h{color:var(--leaf)}
+.try b.h{color:#376f33}
 .families{background:#fff3e0;border:2px dashed var(--saffron)}
 .families::before{content:"ॐ";background:var(--saffron);color:#fff;font-family:var(--font-sanskrit)}
-.families b.h{color:#b45f0e}
+.families b.h{color:#a0540b}
 .safety{background:#fde7e3;border:2px solid #f1a596}
 .safety::before{content:"!";background:var(--vermilion);color:#fff}
-.safety b.h{color:var(--vermilion)}
+.safety b.h{color:#b52a14}
 .teaches{background:var(--paper-2);border-radius:16px;padding:14px 18px;margin:18px 0}
 .teaches h4{color:var(--maroon)}
 
