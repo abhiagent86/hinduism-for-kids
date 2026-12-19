@@ -4,7 +4,7 @@
 # Run after committing on main:  sh _src/deploy.sh
 set -e
 cd "$(dirname "$0")/.."
-git fetch -q origin gh-pages
+git fetch -q origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
 TMP=$(mktemp -d); IDX=$(mktemp -u)
 git archive HEAD | tar -x -C "$TMP"
 rm -rf "$TMP/_src" "$TMP/README.md" "$TMP/LICENSE" "$TMP/.gitignore"
