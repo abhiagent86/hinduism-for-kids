@@ -109,6 +109,7 @@ Q = {
    ("Where does Hanuman’s name come from?", ["Hanu means jaw: Indra’s thunderbolt struck his jaw", "Hanu means monkey", "Hanu means strong", "Hanu means the wind"], "The vajra hit his jaw (hanu) when he swallowed the sun."),
    ("Who brought Ganga down to Earth with years of prayer?", ["Bhagiratha", "Sagara", "Janaka", "Dasharatha"], "That's why a huge effort is called a Bhagiratha effort."),
    ("When baby Hanuman was hurt, what did his father Vayu take away from the world?", ["The air", "The rain", "The light", "The fire"], "Without the wind nobody could breathe, so the gods hurried to help."),
+   ("Whom did Krishna and Balarama free from Kamsa's prison in Mathura?", ["Devaki and Vasudeva", "Yashoda and Nanda", "Kaushalya and Dasharatha", "Sita and Rama"], "Krishna's birth parents had been locked up by Kamsa for years."),
    ("At what time of day did Narasimha defeat Hiranyakashipu?", ["Twilight", "Midnight", "Noon", "Sunrise"], "Twilight is neither day nor night, so the blessing was kept."),
   ]},
  "life": {
