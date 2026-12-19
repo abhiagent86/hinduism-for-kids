@@ -154,7 +154,7 @@ STORY_SRC = {
                   ("retold", "The <b>Lakshman Rekha</b>, and Shabari tasting each berry before offering it, come from later retellings and popular tradition, not from Valmiki's text.")], ""),
     "mahabharata": ([("text", "<b>Mahabharata</b> of Vyasa (Sanskrit): the main events of all eight chapters."),
                      ("retold", "Some well-known details, such as Draupadi calling on Krishna in the dice hall, are found in many popular versions but not in every old manuscript.")], ""),
-    "krishna-vrindavan": ([("text", "<b>Bhagavata Purana</b>, book 10: the butter thief, Kaliya and Govardhan."), ("text", "Also told in the Harivamsha and the Vishnu Purana.")], ""),
+    "krishna-vrindavan": ([("text", "<b>Bhagavata Purana</b>, book 10: the butter thief, Kaliya, Govardhan and the defeat of Kamsa in Mathura."), ("text", "Also told in the Harivamsha and the Vishnu Purana.")], ""),
     "ganesha-birth": ([("text", "<b>Shiva Purana</b> (Rudra Samhita): the version told here."),
                        ("text", "<b>Brahma Vaivarta Purana</b>: a different version, in which the planet Shani's glance causes the loss of his head.")], ""),
     "churning-ocean": ([("text", "<b>Bhagavata Purana</b>, book 8; <b>Vishnu Purana</b>, book 1; and the <b>Mahabharata</b> (Adi Parva).")], ""),
