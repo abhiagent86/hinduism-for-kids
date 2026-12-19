@@ -15,7 +15,7 @@ PLACES = [
   "Badrinath belongs to two famous circuits: the Char Dham of all India and the “little” Char Dham of Uttarakhand.", [("Meet Vishnu", "{root}gods/#vishnu")], (14, -8)),
  ("dwarka", "Dwarka", "द्वारका", "Gujarat · Char Dham, west", 22.24, 68.97, "dwarka", "The Dwarkadhish temple in Dwarka.",
   "The city of <a href=\"{root}gods/#krishna\">Krishna</a>, on the shore of the Arabian Sea. After leaving Mathura, Krishna built his golden kingdom here. The Dwarkadhish temple, the temple of “the king of Dwarka”, is the western home of the all-India Char Dham.",
-  "Pilgrims bathe at Gomti Ghat, where the river Gomti meets the sea, then climb up to the temple. Its tall spire flies a huge flag showing the sun and the moon, and the flag is changed several times every day.",
+  "Pilgrims bathe at Gomti Ghat, where the Gomti creek meets the Arabian Sea. (This is not the Gomti river of Lucknow.) Then they climb 56 steps to the temple’s Swarga Dwar, the “gate of heaven”. A flag made from 52 yards of cloth flies from the tower. It shows the sun and the moon, a sign that Krishna will stay as long as they shine, and it is changed five times a day.",
   "Stories say the sea swallowed Krishna's city after he left the world. Divers have found ancient stone remains under the water off the coast.", [("Meet Krishna", "{root}gods/#krishna"), ("The Mahabharata", "{root}stories/mahabharata/")], (14, 5)),
  ("puri", "Puri", "पुरी", "Odisha · Char Dham, east", 19.80, 85.82, "puri", "Walking to the Jagannath temple in Puri.",
   "Home of <b>Jagannath</b>, “Lord of the universe”, a form of <a href=\"{root}gods/#krishna\">Krishna</a>, worshipped with his brother Balabhadra and sister Subhadra. Puri, beside the Bay of Bengal, is the eastern home of the all-India Char Dham.",
@@ -142,7 +142,7 @@ def pmap():
         short = name.split(" (")[0].replace("Mathura and Vrindavan", "Mathura · Vrindavan")
         dham = id_ in DHAM
         fill, ring = ("#c8922f", '<circle cx="%.1f" cy="%.1f" r="15" fill="none" stroke="#c8922f" stroke-width="2"/>' % (x, y)) if dham else ("#d9381e", "")
-        pins.append(f'<a href="#{id_}" aria-label="{esc(name)}">{ring}<circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="{fill}" stroke="#fff" stroke-width="2.5"/>'
+        pins.append(f'<a href="#{id_}">{ring}<circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="{fill}" stroke="#fff" stroke-width="2.5"/>'
                     f'<text x="{x:.1f}" y="{y+4.5:.1f}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Baloo 2, sans-serif">{i}</text>'
                     f'<text x="{x+dx:.1f}" y="{y+dy:.1f}" font-size="14" font-weight="800" fill="#55121c" font-family="Baloo 2, sans-serif" paint-order="stroke" stroke="#fff8ec" stroke-width="4">{esc(short)}</text></a>')
     lx, ly = project(7.7, 80.85)
@@ -154,7 +154,7 @@ def pmap():
               '<circle cx="4" cy="0" r="8" fill="#d9381e" stroke="#fff" stroke-width="2"/><text x="18" y="4">Holy place</text>'
               '<circle cx="4" cy="24" r="8" fill="#c8922f" stroke="#fff" stroke-width="2"/><circle cx="4" cy="24" r="11.5" fill="none" stroke="#c8922f" stroke-width="1.6"/><text x="18" y="28">Char Dham</text>'
               '<path d="M4 41 L9 48 L4 55 L-1 48Z" fill="#2f6db0" stroke="#fff" stroke-width="1.4"/><text x="18" y="52">Jyotirlinga of Shiva</text></g>')
-    return f'''<svg viewBox="0 0 {W} {H}" role="img" aria-label="Picture map of India showing twelve holy places, the four Char Dham and Shiva's twelve jyotirlingas">
+    return f'''<svg viewBox="0 0 {W} {H}" role="group" aria-label="Picture map of India showing twelve holy places, the four Char Dham and Shiva's twelve jyotirlingas">
 <rect width="{W}" height="{H}" rx="20" fill="#fbecd0"/>
 <path d="{sea}" fill="#cfe6f2"/>
 <path d="{_path(LANKA, True)}" fill="#fbecd0" stroke="#a9cde0" stroke-width="1.5"/>

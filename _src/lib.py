@@ -127,6 +127,9 @@ def subnav(root, current_path, current_menu):
             return f'<ul class="subnav" aria-label="{esc(label)}">{links}</ul>'
     return ""
 
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://upload.wikimedia.org; "
+       "font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests")
+
 FOOT = '''<footer class="site-foot"><div class="in">
 <p><b>HinduQuest</b> · Hinduism for children aged 6 to 15 and their families · written with a North Indian focus.</p>
 <p class="byline">Presented by <b>Abhinav Singhal</b></p>
@@ -134,6 +137,7 @@ FOOT = '''<footer class="site-foot"><div class="in">
 <p>Hindu families follow many traditions, and the same festival or prayer can look different from home to home. Coloured labels show what is <a href="{root}about/#labels">widely shared, from a particular text, regional or the view of one tradition</a>. When in doubt, ask your parents, grandparents or your family pandit.</p>
 <p>Paintings and photos come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; each one is credited under the picture. Drawings on this site are original.</p>
 <p class="foot-links"><a href="{root}">Home</a> · <a href="{root}about/">About this site</a> · <a href="{root}sources/">Sources</a> · <a href="{root}privacy/">Privacy</a> · <a href="{root}about/#feedback">Send feedback</a></p>
+<p class="small">© 2026 Abhinav Singhal. Text and drawings: all rights reserved.</p>
 </div></footer>'''
 
 GAME_PAGES = {"", "stories/", "quiz/", "pandit-ji/", "who-am-i/", "about/", "sources/", "privacy/"}
@@ -171,6 +175,8 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc or lede)}">
@@ -196,7 +202,7 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 <meta name="theme-color" content="#5c1622">
 <meta name="application-name" content="HinduQuest">
 <meta name="apple-mobile-web-app-title" content="HinduQuest">
-<script>window.HFKimg=function(i){{if(!i.dataset.r){{i.dataset.r=1;setTimeout(function(){{i.src=i.dataset.alt||i.src+(i.src.indexOf("?")>-1?"&":"?")+"r=1";}},1200+Math.random()*1800);}}else{{var f=i.closest("figure");if(f)f.hidden=true;else i.remove();}}}};</script>
+<script src="{root}assets/img.js?v={V}"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -213,6 +219,7 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
 </body>
 </html>
 '''
+    doc = fix_heading_levels(doc)
     out_dir = os.path.join(ROOT_OUT, path)
     os.makedirs(out_dir, exist_ok=True)
     import re
@@ -220,6 +227,28 @@ def page(path, title, menu, body, kicker="", lede="", h1=None, desc="", scripts=
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(doc)
     return os.path.join(path, "index.html")
+
+def fix_heading_levels(doc):
+    """Screen readers expect headings not to skip levels (h1 then h4). Where the page's design uses a
+    smaller heading tag, keep the tag (and its look) but tell assistive tech the outline level."""
+    import re
+    a, b = doc.find('<main id="main"'), doc.find('</main>')
+    if a < 0 or b < 0:
+        return doc
+    stack = [(1, 1)]
+    def one(m):
+        if m.group(1):
+            return m.group(0)
+        n, attrs = int(m.group(2)), m.group(3)
+        while stack and stack[-1][0] >= n:
+            stack.pop()
+        eff = stack[-1][1] + 1 if stack else 1
+        stack.append((n, eff))
+        if eff == n or "aria-level" in attrs:
+            return m.group(0)
+        return f'<h{n}{attrs} aria-level="{eff}">'
+    mid = re.sub(r'(<script\b.*?</script>)|<h([1-6])\b([^>]*)>', one, doc[a:b], flags=re.S)
+    return doc[:a] + mid + doc[b:]
 
 # ---------- content helpers ----------
 def img_url(key, width=500):
@@ -248,8 +277,8 @@ def file_url(key):
 def fig(key, caption, cls="", width=640, alt=None):
     credit, lic = CREDITS[key]
     alt = alt or caption.split(".")[0]
-    return (f'<figure class="real {cls}"><img src="{img_url(key, width)}" data-alt="{alt_url(key, width)}" alt="{esc(alt)}" loading="lazy" '
-            f'onerror="HFKimg(this)"><figcaption>{caption} '
+    return (f'<figure class="real {cls}"><img src="{img_url(key, width)}" alt="{esc(alt)}" loading="lazy" '
+            f'crossorigin="anonymous" data-retry><figcaption>{caption} '
             f'<a href="{file_url(key)}">{esc(credit)}, {esc(lic)}</a></figcaption></figure>')
 
 NAMES = {"ganesha": "Ganesha", "shiva": "Shiva", "parvati": "Parvati", "vishnu": "Vishnu", "lakshmi": "Lakshmi", "brahma": "Brahma",

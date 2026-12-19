@@ -36,7 +36,7 @@ def _feedback():
 <form class="card fb" id="fb-form" novalidate>
   <fieldset class="fb-stars"><legend><b>How useful is this site?</b></legend><div class="stars">{stars}</div></fieldset>
   <label for="fb-who"><b>I am a…</b></label>
-  <select id="fb-who"><option value="">Choose (optional)</option><option>Parent or grandparent</option><option>Teacher</option><option>Student</option><option>Other</option></select>
+  <select id="fb-who"><option value="">Choose (optional)</option><option>Parent or grandparent</option><option>Teacher</option><option>Other</option></select>
   <label for="fb-page"><b>Which page is it about?</b> <span class="muted small">(optional)</span></label>
   <input id="fb-page" type="text" maxlength="80" placeholder="For example: Diwali, or the Ramayana">
   <label for="fb-text"><b>Your message</b></label>
@@ -135,13 +135,13 @@ def privacy():
     body = f'''<p class="intro"><b>In short:</b> this site does not collect personal information. There are no accounts, no adverts, no tracking and no cookies. Your quest progress and your certificate name are kept only in your own browser, on your own device.</p>
 <p class="small muted">Last updated {UPDATED}.</p>
 {section("device", "What is saved on your device", P("To remember your quest, the site saves a small note in your browser's own storage (called <i>localStorage</i>). It holds:") +
- '<ul class="ticks"><li>which pages you have ticked off and which games you have finished</li><li>your best quiz scores</li><li>which quest you chose, Easy or Challenge</li><li>the name you type on your certificate, if you type one</li></ul>' +
+ '<ul class="ticks"><li>which pages you have ticked off and which games you have finished</li><li>your best quiz scores</li><li>which quest you chose, Easy or Challenge</li><li>the date you finished each part of the quest</li><li>which badges you have already seen, so new ones can say “New!”</li><li>the name you type on your certificate, if you type one</li></ul>' +
  P("This note never leaves your device. It is not sent to us or to anyone else, and we cannot see it. If someone else uses the same browser on the same device, they could see your progress and your certificate name.") +
  '<div class="card privacy-tools"><p><b>Delete what this site has saved on this device:</b></p><div class="btn-row"><button class="btn alt" type="button" id="pv-name">Forget my certificate name</button><button class="btn ghost" type="button" id="pv-all">Delete all my progress</button></div><p class="small" id="pv-status" role="status" aria-live="polite"></p></div>')}
 {section("certificate", "Certificate names", P("The certificate name is optional. A first name or a nickname is plenty. The name is used only to show and print your certificate on your own device, and you can delete it at any time with the button above. A printed certificate is yours to keep or share as you wish."))}
 {section("others", "What other services see", P("Like every website, some services must receive a visitor's technical details, such as the IP address and browser type, simply to deliver the pages and pictures:") +
  f'<ul class="ticks"><li><b>GitHub Pages</b> hosts the site. See the {_ext("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "GitHub privacy statement")}.</li>'
- f'<li><b>Wikimedia Commons</b> serves the photos and paintings. See the {_ext("https://foundation.wikimedia.org/wiki/Policy:Privacy_policy", "Wikimedia privacy policy")}.</li>'
+ f'<li><b>Wikimedia Commons</b> serves the photos and paintings on three pages: Festivals, Holy Places and Inside a Mandir. The site asks your browser to fetch them without cookies and without saying which page you were on. See the {_ext("https://foundation.wikimedia.org/wiki/Policy:Privacy_policy", "Wikimedia privacy policy")}.</li>'
  '<li>The fonts are served from this site itself, so no font service sees your visit.</li></ul>' +
  P("We do not use analytics, advertising or social-media trackers."))}
 {section("emails", "Feedback emails", P(f'If you choose to send <a href="{{root}}about/#feedback">feedback</a>, it goes by email to the site\'s author. Emails are used only to improve the site. We will not add you to any mailing list or share your email, and we will delete it if you ask. Please don\'t include a child\'s full name, school or address.'))}
