@@ -91,6 +91,10 @@ WEB_WORDING = {
     "Drawings of the gods, maps and games were made for this site.": "Drawings of the gods and the maps were made for HinduQuest.",
     "Drawings on this site are original.": "Drawings in this book are original.",
     " page to see some of India's most famous temples.": " to see some of India's most famous temples.",
+    # the book is evergreen: no exact festival dates (agreed 19 December 2026)
+    "in the order they come in 2027.": "in the order they come through the year.",
+    "Twelve festivals in 2027": "Twelve festivals through the year",
+    "Festival dates follow the Hindu lunar calendar for New Delhi.": "Festivals follow the Hindu lunar calendar, so their exact dates change every year.",
 }
 
 # ---------------------------------------------------------------- helpers
@@ -197,6 +201,31 @@ class Book:
                     new_t = new_t.replace(old, rep)
             if new_t != str(t):
                 t.replace_with(new_t)
+        # festivals: drop the year's exact dates, keep the Hindu month and add its usual Western months
+        if page_path == "festivals/":
+            months = {}
+            cal = frag.find(id=f"p-{pslug}--calendar")
+            if cal is not None:
+                cells = [t for t in cal.stripped_strings]
+                for i, t in enumerate(cells[:-2]):
+                    if re.fullmatch(r"[A-Z][a-z]+", t) and re.fullmatch(r"[A-Z][a-z]{2}\u2013[A-Z][a-z]{2}", cells[i + 2] or ""):
+                        months[t] = cells[i + 2]
+            full = {"Jan": "January", "Feb": "February", "Mar": "March", "Apr": "April", "May": "May", "Jun": "June",
+                    "Jul": "July", "Aug": "August", "Sep": "September", "Oct": "October", "Nov": "November", "Dec": "December"}
+            for d in frag.select("p.date"):
+                d.decompose()
+            for m in frag.find_all("p", class_="small"):
+                txt = m.get_text(" ", strip=True)
+                if not txt.startswith("Hindu month:"):
+                    continue
+                if "(solar)" in txt:
+                    extra = "every year in mid-January"
+                else:
+                    first = re.match(r"Hindu month:\s*([A-Z][a-z]+)", txt)
+                    rng = months.get(first.group(1)) if first else None
+                    extra = ("usually " + "\u2013".join(full[x] for x in rng.split("\u2013"))) if rng else ""
+                if extra:
+                    m.append(" \u00b7 " + extra)
         # drop web-only furniture
         for sel in ["ul.toc", "p.tl-strip", "section.quest-done", "nav.story-nav", "nav", "button", "script", "form", "input"]:
             for el in frag.select(sel):
